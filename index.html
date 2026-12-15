@@ -1,377 +1,1586 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Memory of Dreams — Jurnal Mimpi</title>
-  <script>
-    try {
-      const savedTheme = localStorage.getItem('memory-of-dreams-theme');
-      const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = savedTheme || (prefersDark ? 'dark' : 'light');
-    } catch { document.documentElement.dataset.theme = 'light'; }
-  </script>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <section class="feature-tour" id="featureTour" aria-label="Perkenalan fitur Memory of Dreams" aria-hidden="true">
-    <div class="tour-stage" id="tourStage">
-      <div class="tour-strip" id="tourStrip">
-        <div class="tour-sky" aria-hidden="true"><svg viewBox="0 0 4000 1000" preserveAspectRatio="none"><defs><linearGradient id="dreamSky" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9dcf8"/><stop offset=".22" stop-color="#b9dcf8"/><stop offset=".28" stop-color="#6671ad"/><stop offset=".48" stop-color="#4c559a"/><stop offset=".53" stop-color="#9c9ca0"/><stop offset=".57" stop-color="#f4ed9f"/><stop offset=".72" stop-color="#f4ed9f"/><stop offset=".78" stop-color="#f0d6bc"/><stop offset=".82" stop-color="#f4c9bc"/><stop offset="1" stop-color="#f4c9bc"/></linearGradient></defs><rect width="4000" height="1000" fill="url(#dreamSky)"/><path d="M0 730C280 620 480 850 770 710s455-160 700-4 420 210 700 38 470-174 732-18 680 134 1098-46v320H0Z" fill="#fff" opacity=".22"/><g fill="#fff" opacity=".8"><path d="m465 332 9 20 21 8-21 9-9 20-8-20-21-9 21-8z"/><path d="m1450 277 8 17 18 8-18 7-8 18-7-18-18-7 18-8z"/><path d="m2460 302 10 22 22 9-22 9-10 22-9-22-22-9 22-9z"/><path d="m3450 265 8 19 19 8-19 8-8 19-8-19-19-8 19-8z"/><circle cx="880" cy="400" r="5"/><circle cx="1960" cy="420" r="5"/><circle cx="2910" cy="394" r="5"/></g></svg></div>
-        <article class="tour-slide" aria-label="Halaman 1 dari 4"><div class="tour-inner"><div class="tour-copy"><div class="tour-kicker">Selamat datang di dunia mimpimu</div><h2>Setiap mimpi punya ceritanya.</h2><p>Yuk, simpan potongan cerita dari tidurmu dan temukan kembali saat kamu ingin mengingatnya.</p></div><div class="tour-art" aria-hidden="true"><div class="tour-orbit"></div><div class="tour-emoji">🌙</div><div class="tour-chip top">✨</div><div class="tour-chip bottom">☁️</div></div></div></article>
-        <article class="tour-slide" aria-label="Halaman 2 dari 4"><div class="tour-inner"><div class="tour-copy"><div class="tour-kicker">Sebelum terlupa...</div><h2>Tulis mimpimu.</h2><p>Tambahkan nama, tanggal, dan ceritanya. Jurnalmu akan tersimpan di browser pada perangkat ini.</p></div><div class="tour-art" aria-hidden="true"><div class="tour-orbit"></div><div class="tour-emoji">📔</div><div class="tour-chip top">✍️</div><div class="tour-chip bottom">💭</div></div></div></article>
-        <article class="tour-slide" aria-label="Halaman 3 dari 4"><div class="tour-inner"><div class="tour-copy"><div class="tour-kicker">Penasaran dengan simbolnya?</div><h2>Temukan ruang tafsir.</h2><p>Pilih tombol “Tafsir” di catatanmu untuk membaca asosiasi simbol sebagai bahan refleksi.</p></div><div class="tour-art" aria-hidden="true"><div class="tour-orbit"></div><div class="tour-emoji">🔮</div><div class="tour-chip top">⭐</div><div class="tour-chip bottom">💫</div></div></div></article>
-        <article class="tour-slide" aria-label="Halaman 4 dari 4"><div class="tour-inner"><div class="tour-copy"><div class="tour-kicker">Jurnal kecilmu, kapan saja</div><h2>Simpan. Cari. Kenang lagi.</h2><p>Cari catatan lama, ubah, atau hapus kapan pun. Ekspor jurnal sebagai cadangan agar mudah dipindahkan.</p><button class="tour-start" data-tour-close>Mulai menulis <span aria-hidden="true">→</span></button></div><div class="tour-art" aria-hidden="true"><div class="tour-orbit"></div><div class="tour-emoji">📚</div><div class="tour-chip top">🔎</div><div class="tour-chip bottom">💜</div></div></div></article>
-      </div>
-    </div>
-    <button class="tour-skip" data-tour-close>Lewati ×</button>
-    <button class="tour-arrow prev" id="tourPrev" aria-label="Slide sebelumnya" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
-    <button class="tour-arrow next" id="tourNext" aria-label="Slide berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
-    <div class="tour-dots" id="tourDots" aria-label="Pilih halaman"><button class="tour-dot active" aria-label="Halaman 1"></button><button class="tour-dot" aria-label="Halaman 2"></button><button class="tour-dot" aria-label="Halaman 3"></button><button class="tour-dot" aria-label="Halaman 4"></button></div>
-    <div class="tour-help">Geser, scroll, atau tekan tombol panah</div>
-  </section>
-  <main class="app" id="beranda">
-    <header class="site-header">
-      <a class="brand" href="#beranda" aria-label="Memory of Dreams, beranda">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
-        <span>Memory <span class="brand-light">of Dreams</span></span>
-      </a>
-      <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="#alat">Jurnal</a>
-        <button id="tourBtn" type="button" aria-haspopup="dialog" aria-controls="featureTour">Cara kerja</button>
-        <a href="#tentang">Tentang</a>
-      </nav>
-      <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
-          <svg class="theme-icon" data-theme-icon="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.3A8.8 8.8 0 0 1 8.7 3.8 8.9 8.9 0 1 0 20.2 15.3Z" fill="currentColor"/></svg>
-          <svg class="theme-icon" data-theme-icon="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <span class="theme-toggle-label" data-theme-label>Mode gelap</span>
-        </button>
-      </div>
-    </header>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> JURNAL MIMPI PRIBADI</p>
-        <h1 id="hero-title">Simpan mimpimu,<br>kenali dirimu.</h1>
-        <p class="hero-description">Simpan potongan cerita dari tidurmu, temukan kembali kapan saja, dan kenali hal-hal yang terasa penting bagimu.</p>
-        <div class="hero-actions">
-          <button class="button button-dark" id="startBtn" type="button">Tulis mimpi <span aria-hidden="true">→</span></button>
-          <button class="button button-quiet" id="heroTourBtn" type="button">Pelajari caranya</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Memory of Dreams</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('memory-of-dreams-theme');
+        const prefersDark = window.matchMedia?.(
+          '(prefers-color-scheme: dark)',
+        ).matches;
+        document.documentElement.dataset.theme =
+          savedTheme || (prefersDark ? 'dark' : 'light');
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section
+      class="feature-tour"
+      id="featureTour"
+      aria-label="Perkenalan fitur Memory of Dreams"
+      aria-hidden="true"
+    >
+      <div class="tour-stage" id="tourStage">
+        <div class="tour-strip" id="tourStrip">
+          <div class="tour-sky" aria-hidden="true">
+            <svg viewBox="0 0 4000 1000" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="dreamSky" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#b9dcf8" />
+                  <stop offset=".22" stop-color="#b9dcf8" />
+                  <stop offset=".28" stop-color="#6671ad" />
+                  <stop offset=".48" stop-color="#4c559a" />
+                  <stop offset=".53" stop-color="#9c9ca0" />
+                  <stop offset=".57" stop-color="#f4ed9f" />
+                  <stop offset=".72" stop-color="#f4ed9f" />
+                  <stop offset=".78" stop-color="#f0d6bc" />
+                  <stop offset=".82" stop-color="#f4c9bc" />
+                  <stop offset="1" stop-color="#f4c9bc" />
+                </linearGradient>
+              </defs>
+              <rect width="4000" height="1000" fill="url(#dreamSky)" />
+              <path
+                d="M0 730C280 620 480 850 770 710s455-160 700-4 420 210 700 38 470-174 732-18 680 134 1098-46v320H0Z"
+                fill="#fff"
+                opacity=".22"
+              />
+              <g fill="#fff" opacity=".8">
+                <path d="m465 332 9 20 21 8-21 9-9 20-8-20-21-9 21-8z" />
+                <path d="m1450 277 8 17 18 8-18 7-8 18-7-18-18-7 18-8z" />
+                <path d="m2460 302 10 22 22 9-22 9-10 22-9-22-22-9 22-9z" />
+                <path d="m3450 265 8 19 19 8-19 8-8 19-8-19-19-8 19-8z" />
+                <circle cx="880" cy="400" r="5" />
+                <circle cx="1960" cy="420" r="5" />
+                <circle cx="2910" cy="394" r="5" />
+              </g>
+            </svg>
+          </div>
+          <article class="tour-slide" aria-label="Halaman 1 dari 4">
+            <div class="tour-inner">
+              <div class="tour-copy">
+                <div class="tour-kicker">Selamat datang di dunia mimpimu</div>
+                <h2>Setiap mimpi punya ceritanya.</h2>
+                <p>
+                  Yuk, simpan potongan cerita dari tidurmu dan temukan kembali
+                  saat kamu ingin mengingatnya.
+                </p>
+              </div>
+              <div class="tour-art" aria-hidden="true">
+                <div class="tour-orbit"></div>
+                <div class="tour-emoji">🌙</div>
+                <div class="tour-chip top">✨</div>
+                <div class="tour-chip bottom">☁️</div>
+              </div>
+            </div>
+          </article>
+          <article class="tour-slide" aria-label="Halaman 2 dari 4">
+            <div class="tour-inner">
+              <div class="tour-copy">
+                <div class="tour-kicker">Sebelum terlupa...</div>
+                <h2>Tulis mimpimu.</h2>
+                <p>
+                  Tambahkan nama, tanggal, dan ceritanya. Jurnalmu akan
+                  tersimpan di browser pada perangkat ini.
+                </p>
+              </div>
+              <div class="tour-art" aria-hidden="true">
+                <div class="tour-orbit"></div>
+                <div class="tour-emoji">📔</div>
+                <div class="tour-chip top">✍️</div>
+                <div class="tour-chip bottom">💭</div>
+              </div>
+            </div>
+          </article>
+          <article class="tour-slide" aria-label="Halaman 3 dari 4">
+            <div class="tour-inner">
+              <div class="tour-copy">
+                <div class="tour-kicker">Penasaran dengan simbolnya?</div>
+                <h2>Temukan ruang tafsir.</h2>
+                <p>
+                  Pilih tombol “Tafsir” di catatanmu untuk membaca asosiasi
+                  simbol sebagai bahan refleksi.
+                </p>
+              </div>
+              <div class="tour-art" aria-hidden="true">
+                <div class="tour-orbit"></div>
+                <div class="tour-emoji">🔮</div>
+                <div class="tour-chip top">⭐</div>
+                <div class="tour-chip bottom">💫</div>
+              </div>
+            </div>
+          </article>
+          <article class="tour-slide" aria-label="Halaman 4 dari 4">
+            <div class="tour-inner">
+              <div class="tour-copy">
+                <div class="tour-kicker">Jurnal kecilmu, kapan saja</div>
+                <h2>Simpan. Cari. Kenang lagi.</h2>
+                <p>
+                  Cari catatan lama, ubah, atau hapus kapan pun. Ekspor jurnal
+                  sebagai cadangan agar mudah dipindahkan.
+                </p>
+                <button class="tour-start" data-tour-close>
+                  Mulai menulis <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <div class="tour-art" aria-hidden="true">
+                <div class="tour-orbit"></div>
+                <div class="tour-emoji">📚</div>
+                <div class="tour-chip top">🔎</div>
+                <div class="tour-chip bottom">💜</div>
+              </div>
+            </div>
+          </article>
         </div>
-        <p class="hero-caption"><span class="caption-mark" aria-hidden="true">✓</span> Jurnal tersimpan di browser pada perangkatmu.</p>
       </div>
-      <div class="hero-art" role="img" aria-label="Ilustrasi bulan, bintang, dan buku jurnal terbuka">
-        <span class="art-label art-label-top">SLEEP • REMEMBER</span>
-        <svg class="dream-artwork" viewBox="0 0 540 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="284" cy="186" r="142" fill="var(--art-halo)"/>
-          <circle cx="284" cy="186" r="126" stroke="var(--art-line)" stroke-dasharray="2 8"/>
-          <path d="M379 88a61 61 0 0 1-80 82 62 62 0 1 0 80-82Z" fill="var(--art-accent)"/>
-          <path d="m193 92 5 13 13 5-13 5-5 13-5-13-13-5 13-5 5-13Zm193 131 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="var(--art-ink)"/>
-          <circle cx="169" cy="168" r="3" fill="var(--art-ink)"/><circle cx="409" cy="145" r="3" fill="var(--art-ink)"/><circle cx="246" cy="70" r="2.5" fill="var(--art-ink)"/>
-          <path d="M126 230c12-17 36-17 48 0 4-21 32-30 48-14 11 11 10 28-1 39H136c-14-4-19-15-10-25Z" fill="var(--art-cloud)" stroke="var(--art-line)" stroke-width="1.5"/>
-          <path d="M200 264c24-15 47-18 74-7 26-11 50-8 74 7v58c-25-12-50-13-74-2-24-11-49-10-74 2v-58Z" fill="var(--art-paper)" stroke="var(--art-ink)" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M274 258v56m-57-39c15-5 29-5 43 1m-43 13c15-5 29-5 43 1m29-15c14-6 28-6 43-1m-43 15c14-6 28-6 43-1" stroke="var(--art-line)" stroke-width="2" stroke-linecap="round"/>
-          <path d="M216 342c36 8 80 8 116 0" stroke="var(--art-line)" stroke-width="2" stroke-linecap="round"/>
+      <button class="tour-skip" data-tour-close>Lewati ×</button>
+      <button
+        class="tour-arrow prev"
+        id="tourPrev"
+        aria-label="Slide sebelumnya"
+        disabled
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+        >
+          <path d="m15 18-6-6 6-6" />
         </svg>
-        <span class="art-label art-label-bottom">MEMORY OF DREAMS</span>
+      </button>
+      <button
+        class="tour-arrow next"
+        id="tourNext"
+        aria-label="Slide berikutnya"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+      <div class="tour-dots" id="tourDots" aria-label="Pilih halaman">
+        <button class="tour-dot active" aria-label="Halaman 1"></button
+        ><button class="tour-dot" aria-label="Halaman 2"></button
+        ><button class="tour-dot" aria-label="Halaman 3"></button
+        ><button class="tour-dot" aria-label="Halaman 4"></button>
       </div>
+      <div class="tour-help">Geser, scroll, atau tekan tombol panah</div>
     </section>
-    <section class="capabilities" aria-label="Fitur Memory of Dreams">
-      <p>Mimpi yang dicatat lebih mudah diingat dan direnungkan.</p>
-      <div class="capability-list">
-        <span class="capability"><span class="capability-icon" aria-hidden="true">✎</span><span>Catat cerita dan tanggalnya</span></span>
-        <span class="capability"><span class="capability-icon" aria-hidden="true">⌕</span><span>Cari jurnal kapan saja</span></span>
-        <span class="capability"><span class="capability-icon" aria-hidden="true">✧</span><span>Jelajahi ruang tafsir</span></span>
+    <main class="app" id="beranda">
+      <header class="site-header">
+        <a class="brand" href="#beranda" aria-label="Memory of Dreams, beranda">
+          <span class="brand-mark" aria-hidden="true"
+            ><svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <path
+                d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+              /></svg
+          ></span>
+          <span>Memory <span class="brand-light">of Dreams</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a href="#alat">Jurnal</a>
+          <button
+            id="tourBtn"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="featureTour"
+          >
+            Cara kerja
+          </button>
+          <a href="#tentang">Tentang</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Aktifkan mode gelap"
+            aria-pressed="false"
+          >
+            <svg
+              class="theme-icon"
+              data-theme-icon="moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.2 15.3A8.8 8.8 0 0 1 8.7 3.8 8.9 8.9 0 1 0 20.2 15.3Z"
+                fill="currentColor"
+              />
+            </svg>
+            <svg
+              class="theme-icon"
+              data-theme-icon="sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <path
+                d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="theme-toggle-label" data-theme-label>Mode gelap</span>
+          </button>
+        </div>
+      </header>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot"></span> JURNAL MIMPI PRIBADI
+          </p>
+          <h1 id="hero-title">Simpan mimpimu,<br />kenali dirimu.</h1>
+          <p class="hero-description">
+            Simpan potongan cerita dari tidurmu, temukan kembali kapan saja, dan
+            kenali hal-hal yang terasa penting bagimu.
+          </p>
+          <div class="hero-actions">
+            <button class="button button-dark" id="startBtn" type="button">
+              Tulis mimpi <span aria-hidden="true">→</span>
+            </button>
+            <button class="button button-quiet" id="heroTourBtn" type="button">
+              Pelajari caranya
+            </button>
+          </div>
+          <p class="hero-caption">
+            <span class="caption-mark" aria-hidden="true">✓</span> Jurnal
+            tersimpan di browser pada perangkatmu.
+          </p>
+        </div>
+        <div
+          class="hero-art"
+          role="img"
+          aria-label="Ilustrasi bulan, bintang, dan buku jurnal terbuka"
+        >
+          <span class="art-label art-label-top">SLEEP • REMEMBER</span>
+          <svg
+            class="dream-artwork"
+            viewBox="0 0 540 380"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle cx="284" cy="186" r="142" fill="var(--art-halo)" />
+            <circle
+              cx="284"
+              cy="186"
+              r="126"
+              stroke="var(--art-line)"
+              stroke-dasharray="2 8"
+            />
+            <path
+              d="M379 88a61 61 0 0 1-80 82 62 62 0 1 0 80-82Z"
+              fill="var(--art-accent)"
+            />
+            <path
+              d="m193 92 5 13 13 5-13 5-5 13-5-13-13-5 13-5 5-13Zm193 131 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z"
+              fill="var(--art-ink)"
+            />
+            <circle cx="169" cy="168" r="3" fill="var(--art-ink)" />
+            <circle cx="409" cy="145" r="3" fill="var(--art-ink)" />
+            <circle cx="246" cy="70" r="2.5" fill="var(--art-ink)" />
+            <path
+              d="M126 230c12-17 36-17 48 0 4-21 32-30 48-14 11 11 10 28-1 39H136c-14-4-19-15-10-25Z"
+              fill="var(--art-cloud)"
+              stroke="var(--art-line)"
+              stroke-width="1.5"
+            />
+            <path
+              d="M200 264c24-15 47-18 74-7 26-11 50-8 74 7v58c-25-12-50-13-74-2-24-11-49-10-74 2v-58Z"
+              fill="var(--art-paper)"
+              stroke="var(--art-ink)"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M274 258v56m-57-39c15-5 29-5 43 1m-43 13c15-5 29-5 43 1m29-15c14-6 28-6 43-1m-43 15c14-6 28-6 43-1"
+              stroke="var(--art-line)"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M216 342c36 8 80 8 116 0"
+              stroke="var(--art-line)"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="art-label art-label-bottom">MEMORY OF DREAMS</span>
+        </div>
+      </section>
+      <section class="capabilities" aria-label="Fitur Memory of Dreams">
+        <p>Mimpi yang dicatat lebih mudah diingat dan direnungkan.</p>
+        <div class="capability-list">
+          <span class="capability"
+            ><span class="capability-icon" aria-hidden="true">✎</span
+            ><span>Catat cerita dan tanggalnya</span></span
+          >
+          <span class="capability"
+            ><span class="capability-icon" aria-hidden="true">⌕</span
+            ><span>Cari jurnal kapan saja</span></span
+          >
+          <span class="capability"
+            ><span class="capability-icon" aria-hidden="true">✧</span
+            ><span>Jelajahi ruang tafsir</span></span
+          >
+        </div>
+      </section>
+      <section class="tools-section" aria-labelledby="tools-title">
+        <div class="section-heading" id="alat">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-dot"></span> JURNAL PRIBADI
+            </p>
+            <h2 id="tools-title">Kenang kembali cerita dalam tidurmu.</h2>
+          </div>
+          <p class="section-intro">
+            Tulis yang kamu ingat, lalu simpan untuk dibaca kembali. Catatan
+            tetap ada di browser perangkat ini.
+          </p>
+        </div>
+        <div class="layout" id="jurnal">
+          <section class="panel form-panel" id="formPanel">
+            <p class="card-kicker">MULAI DARI SINI</p>
+            <h2 id="formTitle">Mimpi apa yang kamu ingat?</h2>
+            <p>Tulis sebebasnya. Catatan ini hanya untukmu.</p>
+            <form id="dreamForm">
+              <input type="hidden" id="dreamId" />
+              <div class="field">
+                <label for="name">Namamu</label
+                ><input
+                  id="name"
+                  maxlength="60"
+                  placeholder="Contoh: Rani"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="date">Tanggal mimpi</label
+                ><input id="date" type="date" required />
+                <div class="hint">
+                  Tanggal hari ini terisi otomatis, bisa kamu ubah.
+                </div>
+              </div>
+              <div class="field">
+                <label for="story">Ceritakan mimpimu</label
+                ><textarea
+                  id="story"
+                  maxlength="2000"
+                  placeholder="Apa yang terjadi dalam mimpimu?"
+                  required
+                ></textarea>
+                <div class="hint">Maksimal 2.000 karakter.</div>
+              </div>
+              <button class="primary full" id="saveBtn" type="submit">
+                Simpan ke jurnal <span aria-hidden="true">→</span>
+              </button>
+              <button
+                class="secondary full"
+                id="cancelEdit"
+                type="button"
+                hidden
+                style="margin-top: 8px"
+              >
+                Batal mengubah
+              </button>
+            </form>
+            <div class="privacy">
+              <span aria-hidden="true">⌑</span
+              ><span
+                ><b>Privat di perangkatmu.</b> Jurnal disimpan di browser ini
+                dan tidak dikirim ke server.</span
+              >
+            </div>
+          </section>
+          <section class="panel list-panel" aria-labelledby="journal-title">
+            <div class="section-head">
+              <div>
+                <p class="card-kicker">ARSIP CERITA</p>
+                <h2 id="journal-title">Jurnal mimpimu</h2>
+              </div>
+              <span class="count" id="count">0 mimpi</span>
+            </div>
+            <label class="search-label" for="search"
+              >Cari cerita atau nama</label
+            >
+            <input
+              class="search"
+              id="search"
+              type="search"
+              placeholder="Misalnya: terbang, laut..."
+              aria-label="Cari jurnal mimpi"
+            />
+            <div class="dream-list" id="dreamList"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" id="tentang">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-identity">
+            <a class="brand footer-brand" href="#beranda"
+              ><span class="brand-mark" aria-hidden="true"
+                ><svg viewBox="0 0 32 32" fill="none">
+                  <path
+                    d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <path
+                    d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  /></svg></span
+              ><span>Memory <span class="brand-light">of Dreams</span></span></a
+            >
+            <p>Ruang pribadi untuk menyimpan cerita yang datang saat tidur.</p>
+          </div>
+          <nav class="footer-nav" aria-label="Navigasi footer">
+            <a href="#alat">Tulis mimpi</a
+            ><button id="footerTourBtn" type="button">Cara kerja</button
+            ><a href="#beranda">Kembali ke atas</a>
+          </nav>
+        </div>
+        <div class="footer-columns">
+          <section class="footer-column">
+            <h2>Mulai</h2>
+            <a href="#name">Tulis cerita baru</a
+            ><a href="#search">Cari catatan lama</a
+            ><a href="#alat">Lihat jurnal mimpi</a>
+          </section>
+          <section class="footer-column">
+            <h2>Panduan</h2>
+            <a href="#alat">Simpan dan kenang kembali</a
+            ><button id="exportBtn" type="button">Unduh salinan jurnal</button
+            ><a href="#tentang">Tentang Memory of Dreams</a>
+          </section>
+          <section class="footer-column">
+            <h2>Ruang tafsir</h2>
+            <p>
+              Baca asosiasi simbol dalam mimpi sebagai bahan refleksi. Tafsir
+              bukan makna universal.
+            </p>
+          </section>
+          <section class="footer-column">
+            <h2>Catatan</h2>
+            <p>
+              Jurnal tersimpan di browser perangkat ini. Impor atau ekspor
+              berkas untuk memindahkan catatan.
+            </p>
+            <button id="importBtn" type="button">
+              Pulihkan jurnal dari file</button
+            ><input
+              id="importFile"
+              type="file"
+              accept="application/json,.json"
+              hidden
+            />
+          </section>
+        </div>
+        <p class="footer-note">
+          Memory of Dreams · Catat, simpan, kenang kembali.
+        </p>
       </div>
-    </section>
-    <section class="tools-section" aria-labelledby="tools-title">
-      <div class="section-heading" id="alat">
-        <div><p class="eyebrow"><span class="eyebrow-dot"></span> JURNAL PRIBADI</p><h2 id="tools-title">Kenang kembali cerita dalam tidurmu.</h2></div>
-        <p class="section-intro">Tulis yang kamu ingat, lalu simpan untuk dibaca kembali. Catatan tetap ada di browser perangkat ini.</p>
+    </footer>
+    <dialog id="meaningDialog">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>🔮 Ruang tafsir</h2>
+          <button class="close" data-close aria-label="Tutup">×</button>
+        </div>
+        <p id="meaningStory"></p>
+        <div class="meaning">
+          <span class="badge" id="meaningCategory"></span>
+          <p id="meaningText"></p>
+        </div>
+        <p class="modal-note">
+          Tafsir ini untuk hiburan dan refleksi saja. Tidak ada satu arti
+          universal; makna mimpi dipengaruhi pengalaman pribadi dan budaya.
+        </p>
       </div>
-      <div class="layout" id="jurnal">
-        <section class="panel form-panel" id="formPanel">
-          <p class="card-kicker">MULAI DARI SINI</p>
-          <h2 id="formTitle">Mimpi apa yang kamu ingat?</h2>
-          <p>Tulis sebebasnya. Catatan ini hanya untukmu.</p>
-          <form id="dreamForm">
-            <input type="hidden" id="dreamId">
-            <div class="field"><label for="name">Namamu</label><input id="name" maxlength="60" placeholder="Contoh: Rani" required></div>
-            <div class="field"><label for="date">Tanggal mimpi</label><input id="date" type="date" required><div class="hint">Tanggal hari ini terisi otomatis, bisa kamu ubah.</div></div>
-            <div class="field"><label for="story">Ceritakan mimpimu</label><textarea id="story" maxlength="2000" placeholder="Apa yang terjadi dalam mimpimu?" required></textarea><div class="hint">Maksimal 2.000 karakter.</div></div>
-            <button class="primary full" id="saveBtn" type="submit">Simpan ke jurnal <span aria-hidden="true">→</span></button>
-            <button class="secondary full" id="cancelEdit" type="button" hidden style="margin-top:8px">Batal mengubah</button>
-          </form>
-          <div class="privacy"><span aria-hidden="true">⌑</span><span><b>Privat di perangkatmu.</b> Jurnal disimpan di browser ini dan tidak dikirim ke server.</span></div>
-        </section>
-        <section class="panel list-panel" aria-labelledby="journal-title">
-          <div class="section-head"><div><p class="card-kicker">ARSIP CERITA</p><h2 id="journal-title">Jurnal mimpimu</h2></div><span class="count" id="count">0 mimpi</span></div>
-          <label class="search-label" for="search">Cari cerita atau nama</label>
-          <input class="search" id="search" type="search" placeholder="Misalnya: terbang, laut..." aria-label="Cari jurnal mimpi">
-          <div class="dream-list" id="dreamList"></div>
-        </section>
+    </dialog>
+    <dialog id="editDialog">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>📝 Ubah catatan</h2>
+          <button class="close" data-close aria-label="Tutup">×</button>
+        </div>
+        <p id="editStory"></p>
+        <div class="field">
+          <label for="editName">Nama</label
+          ><input id="editName" maxlength="60" />
+        </div>
+        <div class="field">
+          <label for="editDate">Tanggal</label
+          ><input id="editDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="editText">Cerita mimpi</label
+          ><textarea id="editText" maxlength="2000"></textarea>
+        </div>
+        <button class="primary full" id="updateBtn">Simpan perubahan</button>
       </div>
-    </section>
-  </main>
-  <footer class="site-footer" id="tentang">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <div class="footer-identity"><a class="brand footer-brand" href="#beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z" stroke="currentColor" stroke-width="1.8"/></svg></span><span>Memory <span class="brand-light">of Dreams</span></span></a><p>Ruang pribadi untuk menyimpan cerita yang datang saat tidur.</p></div>
-        <nav class="footer-nav" aria-label="Navigasi footer"><a href="#alat">Tulis mimpi</a><button id="footerTourBtn" type="button">Cara kerja</button><a href="#beranda">Kembali ke atas</a></nav>
-      </div>
-      <div class="footer-columns">
-        <section class="footer-column"><h2>Mulai</h2><a href="#name">Tulis cerita baru</a><a href="#search">Cari catatan lama</a><a href="#alat">Lihat jurnal mimpi</a></section>
-        <section class="footer-column"><h2>Panduan</h2><a href="#alat">Simpan dan kenang kembali</a><button id="exportBtn" type="button">Unduh salinan jurnal</button><a href="#tentang">Tentang Memory of Dreams</a></section>
-        <section class="footer-column"><h2>Ruang tafsir</h2><p>Baca asosiasi simbol dalam mimpi sebagai bahan refleksi. Tafsir bukan makna universal.</p></section>
-        <section class="footer-column"><h2>Catatan</h2><p>Jurnal tersimpan di browser perangkat ini. Impor atau ekspor berkas untuk memindahkan catatan.</p><button id="importBtn" type="button">Pulihkan jurnal dari file</button><input id="importFile" type="file" accept="application/json,.json" hidden></section>
-      </div>
-      <p class="footer-note">Memory of Dreams · Catat, simpan, kenang kembali.</p>
-    </div>
-  </footer>
-  <dialog id="meaningDialog"><div class="modal"><div class="modal-head"><h2>🔮 Ruang tafsir</h2><button class="close" data-close aria-label="Tutup">×</button></div><p id="meaningStory"></p><div class="meaning"><span class="badge" id="meaningCategory"></span><p id="meaningText"></p></div><p class="modal-note">Tafsir ini untuk hiburan dan refleksi saja. Tidak ada satu arti universal; makna mimpi dipengaruhi pengalaman pribadi dan budaya.</p></div></dialog>
-  <dialog id="editDialog"><div class="modal"><div class="modal-head"><h2>📝 Ubah catatan</h2><button class="close" data-close aria-label="Tutup">×</button></div><p id="editStory"></p><div class="field"><label for="editName">Nama</label><input id="editName" maxlength="60"></div><div class="field"><label for="editDate">Tanggal</label><input id="editDate" type="date"></div><div class="field"><label for="editText">Cerita mimpi</label><textarea id="editText" maxlength="2000"></textarea></div><button class="primary full" id="updateBtn">Simpan perubahan</button></div></dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-  const STORAGE_KEY = 'memory-of-dreams-v1';
-  const meanings = {
-    bayi:['Awal yang baru dan menyenangkan.','indah'], menikah:['Kebahagiaan dan keharmonisan.','indah'], uang:['Rezeki atau peluang tak terduga.','indah'], terbang:['Ambisi dan keinginan meraih impian.','indah'], bunga:['Perhatian, kasih sayang, atau hal yang tumbuh.','indah'], laut:['Ketenangan batin dan kedamaian.','indah'], pelangi:['Harapan setelah melewati masa sulit.','indah'], makan:['Kepuasan dan kebersamaan.','indah'], matahari:['Harapan baru dan semangat yang cerah.','indah'], pelukan:['Kehangatan dari orang terdekat.','indah'], pohon:['Pertumbuhan dan kestabilan.','indah'], burung:['Kebebasan dan harapan.','indah'], emas:['Keberuntungan atau sesuatu yang kamu hargai.','indah'], air:['Ketenangan dan keseimbangan batin.','indah'], senyum:['Kebahagiaan sederhana.','indah'], berdoa:['Ketenangan batin dan harapan baru.','indah'], menangis:['Pelepasan beban dan kelegaan.','indah'], tertawa:['Keceriaan dan energi positif.','indah'], pesawat:['Perjalanan atau perubahan besar.','indah'], berenang:['Upaya mengelola emosi dan situasi.','indah'], tenggelam:['Mungkin sedang merasa kewalahan.','buruk'], hantu:['Ketakutan atau kekhawatiran yang belum selesai.','buruk'], ular:['Rasa waspada atau tidak percaya.','buruk'], jatuh:['Kecemasan tentang kegagalan atau kendali.','buruk'], gelap:['Kebingungan atau rasa tidak aman.','buruk'], darah:['Kelelahan atau kehilangan semangat.','buruk'], kematian:['Akhir dari suatu fase; tidak selalu berarti buruk.','buruk'], dikejar:['Tekanan atau urusan yang terasa belum selesai.','buruk'], banjir:['Emosi yang terasa meluap.','buruk'], kecelakaan:['Pengingat untuk berhati-hati.','buruk'], kebakaran:['Emosi kuat atau perubahan yang terasa mendesak.','buruk'], disakiti:['Luka batin yang mungkin perlu diperhatikan.','buruk'], 'gigi copot':['Kecemasan tentang perubahan atau kehilangan.','buruk'], kendaraan:['Arah hidup atau perjalanan yang sedang berubah.','biasa'], sekolah:['Tanggung jawab atau proses belajar.','biasa'], teman:['Kebutuhan akan dukungan dan koneksi.','biasa'], rumah:['Kenyamanan dan kehidupan pribadi.','biasa'], jalan:['Pencarian arah atau tujuan.','biasa'], hujan:['Pembaruan emosi dan perasaan.','biasa'], gunung:['Tantangan yang sedang kamu hadapi.','biasa'], kucing:['Intuisi dan kelembutan.','biasa'], anjing:['Kesetiaan dan perlindungan.','biasa'], cermin:['Refleksi diri dan pencarian jati diri.','biasa'], api:['Semangat atau emosi yang kuat.','biasa'], tidur:['Tubuh atau pikiran mungkin butuh istirahat.','biasa'], berlari:['Keinginan menghindari sesuatu atau mencapai tujuan.','biasa'], kapal:['Perjalanan hidup atau perubahan.','biasa'], kereta:['Proses menuju perubahan.','biasa'], motor:['Ambisi dan arah tujuan.','biasa'], 'mendengar musik':['Suasana hati dan kebutuhan akan ketenangan.','biasa']
-  };
-  // Kata kunci tambahan dan variasinya. Tafsir ini bahan refleksi, bukan ramalan.
-  const extraMeaningGroups = [
-    ['bunuh|membunuh|dibunuh|pembunuhan|membantai','Bisa menggambarkan konflik, kemarahan, atau keinginan mengakhiri suatu situasi. Ingat kembali emosi dalam mimpi.','biasa'],
-    ['mati|meninggal|wafat|mayat|jenazah|pemakaman|kuburan|makam|dikubur','Dapat berkaitan dengan kehilangan, perubahan, kenangan, atau penutupan suatu fase. Tidak berarti seseorang akan meninggal.','biasa'],
-    ['luka|terluka|terpotong|teriris|ditusuk|ditikam|berdarah','Mungkin mencerminkan rasa rentan, lelah, atau ada hal yang terasa menyakitkan.','buruk'],
-    ['mengejar|dikejar|kabur dari|melarikan diri|bersembunyi|diburu','Sering terasa seperti tekanan atau urusan yang ingin dihindari. Apa yang sedang membebani pikiranmu?','buruk'],
-    ['jatuh dari|terjatuh|tergelincir|tersandung|jatuh bebas|jatuh ke jurang','Bisa berhubungan dengan rasa kehilangan kendali, ketidakpastian, atau takut gagal.','buruk'],
-    ['melayang|terbang tinggi|sayap|melompat tinggi','Dapat terasa seperti kebebasan, harapan, atau ingin mengambil jarak dari rutinitas.','indah'],
-    ['gigi tanggal|gigi patah|gigi rontok|gigi ompong','Mungkin berkaitan dengan rasa percaya diri, perubahan, atau kekhawatiran tentang penampilan dan komunikasi.','biasa'],
-    ['rambut|rambut rontok|rambut dipotong|botak|beruban|menyisir rambut','Bisa mengingatkan pada identitas diri, perubahan, atau cara ingin dilihat orang lain.','biasa'],
-    ['telanjang|tanpa baju|tidak berpakaian|pakaian hilang|salah kostum','Mungkin mencerminkan rasa terekspos, malu, atau takut dinilai.','biasa'],
-    ['tersesat|kehilangan arah|salah jalan|jalan buntu|tidak tahu jalan|nyasar','Dapat berkaitan dengan pilihan atau arah hidup yang sedang terasa belum jelas.','biasa'],
-    ['ujian|ujian sekolah|ujian kuliah|terlambat ujian|tidak siap ujian|lupa belajar','Sering berkaitan dengan tekanan, penilaian, atau merasa belum siap menghadapi tanggung jawab.','biasa'],
-    ['terlambat|ketinggalan|melewatkan kereta|melewatkan pesawat|janji terlambat','Bisa mencerminkan kekhawatiran kehilangan kesempatan atau sulit mengejar jadwal.','biasa'],
-    ['rumah lama|rumah masa kecil|rumah baru|pindah rumah|rumah rusak|rumah terbakar|rumah kosong','Rumah dapat mengingatkan pada rasa aman, keluarga, kenangan, atau keadaan diri.','biasa'],
-    ['kamar|kamar tidur|ruang rahasia|loteng|ruang bawah tanah|pintu tersembunyi','Mungkin menggambarkan bagian kehidupan pribadi atau hal yang ingin kamu pahami.','biasa'],
-    ['pintu|pintu terkunci|pintu terbuka|jendela|jendela pecah|kunci|gembok','Dapat berkaitan dengan batas pribadi, peluang, atau rasa ingin tahu.','biasa'],
-    ['naik tangga|turun tangga|lift|elevator|eskalator','Bisa terasa seperti kemajuan, perubahan tahap, atau naik-turunnya semangat.','biasa'],
-    ['menyeberang|menyebrangi sungai|terowongan|lorong|jalan setapak','Mungkin berkaitan dengan masa peralihan atau langkah menuju situasi baru.','biasa'],
-    ['mobil|menyetir|mengemudi|supir|rem blong|mobil rusak|mobil hilang|tabrakan mobil','Kendaraan dapat mengingatkan pada kendali, tujuan, dan kecepatan perjalanan hidupmu.','biasa'],
-    ['sepeda motor|naik motor|helm|sepeda|bersepeda|ban bocor','Bisa mencerminkan kemandirian, keseimbangan, atau cara mencapai tujuan.','biasa'],
-    ['bus|naik bus|halte|terminal|angkot|taksi|ojek|perahu|perahu bocor','Mungkin berkaitan dengan perjalanan bersama orang lain atau arah yang sedang ditempuh.','biasa'],
-    ['stasiun|kereta api|rel kereta|kereta terlambat|kereta melaju','Dapat menggambarkan rutinitas, ritme hidup, atau perjalanan menuju tujuan.','biasa'],
-    ['bandara|pesawat jatuh|naik pesawat|pesawat lepas landas|tiket pesawat|koper hilang','Bisa berhubungan dengan rencana, perubahan, atau harapan untuk memulai sesuatu.','biasa'],
-    ['samudra|ombak|gelombang|pantai|pasir pantai|kapal tenggelam','Air luas dapat mengingatkan pada emosi, ketenangan, atau perasaan yang sulit diukur.','biasa'],
-    ['sungai|arus sungai|danau|kolam|air terjun|mata air','Mungkin mencerminkan aliran emosi, perubahan, atau kebutuhan untuk berhenti sejenak.','biasa'],
-    ['air keruh|air jernih|air kotor|air meluap|kehausan|minum air|air minum','Keadaan air dalam mimpi dapat menjadi bahan refleksi tentang suasana hati dan kebutuhan diri.','biasa'],
-    ['hujan deras|hujan badai|kehujanan|berteduh|payung|banjir bandang|tsunami','Bisa berkaitan dengan perasaan intens, perubahan, atau kebutuhan mencari perlindungan.','biasa'],
-    ['salju|es|membeku|gunung es|hujan es|kedinginan','Mungkin mencerminkan jarak emosional, suasana dingin, atau kebutuhan akan jeda.','biasa'],
-    ['angin kencang|badai|topan|puting beliung|tornado|bencana alam','Dapat menggambarkan perubahan besar atau keadaan yang terasa di luar kendali.','biasa'],
-    ['gempa|gempa bumi|tanah longsor|gunung meletus|letusan gunung|abu vulkanik','Mungkin berkaitan dengan perubahan mendadak atau rasa aman yang sedang terguncang.','biasa'],
-    ['rumah terbakar|hutan terbakar|asap|asap tebal|lilin menyala','Api dapat terasa sebagai semangat, amarah, bahaya, atau energi kuat; perasaanmu membantu memberi konteks.','biasa'],
-    ['petir|kilat|guntur|langit gelap|awan hitam|pelangi muncul','Cuaca dalam mimpi bisa mencerminkan suasana hati atau harapan akan perubahan.','biasa'],
-    ['matahari terbit|matahari terbenam|gerhana|bulan purnama|bulan sabit|bintang jatuh|langit malam','Langit dan benda langit dapat menjadi simbol harapan, kekaguman, atau siklus perubahan pribadi.','biasa'],
-    ['kebun|taman|hutan|pohon tumbang|pohon berbuah|daun gugur|daun hijau','Alam dapat mengingatkan pada pertumbuhan, kebutuhan beristirahat, atau hubungan dengan lingkungan.','biasa'],
-    ['bunga mawar|bunga layu|bunga mekar|memetik bunga|bunga putih|bunga merah','Bunga bisa menghubungkan mimpi dengan kasih sayang, keindahan, atau sesuatu yang sedang berkembang.','biasa'],
-    ['rumput|ladang|sawah|panen|menanam|menyiram tanaman|benih','Dapat menjadi bahan refleksi tentang kesabaran, usaha, dan hal yang sedang kamu rawat.','biasa'],
-    ['ular besar|ular kecil|ular menggigit|digigit ular|ular masuk rumah|ular hijau|ular hitam|ular putih','Ular bisa memiliki arti berbeda antarorang dan budaya; perhatikan apakah kamu merasa takut, tenang, atau penasaran.','biasa'],
-    ['buaya|buaya mengejar|harimau|singa|macan|serigala|rubah|beruang','Hewan buas dapat mencerminkan rasa terancam, kekuatan, atau sifat yang sedang kamu hadapi.','biasa'],
-    ['gajah|kuda|naik kuda|sapi|kerbau|kambing|domba|babi|monyet|gorila','Hewan dapat mengingatkan pada sifat, pengalaman, atau hubungan tertentu yang kamu kaitkan dengannya.','biasa'],
-    ['tikus|kecoak|kutu|lalat|nyamuk|semut|disengat lebah|sarang lebah','Serangga dapat mencerminkan gangguan kecil, kerja sama, atau sesuatu yang terus menarik perhatian.','biasa'],
-    ['kupu-kupu|ulat|laba-laba|jaring laba-laba|kalajengking|cacing|belalang|jangkrik','Makhluk kecil bisa menjadi simbol perubahan, rasa tidak nyaman, atau detail yang terasa penting bagimu.','biasa'],
-    ['ikan besar|ikan mati|memancing|memancing ikan|akuarium|ikan berenang|ikan mas','Ikan dan air dapat dikaitkan dengan emosi, ide yang muncul, atau sesuatu yang terasa penting.','biasa'],
-    ['burung hantu|elang|merpati|gagak|ayam berkokok|telur ayam|sarang burung|burung terbang','Burung bisa terasa sebagai kebebasan, pengamatan, kabar, atau hubungan dengan alam.','biasa'],
-    ['kucing hitam|anak kucing|kucing hilang|kucing menggigit|anjing menggonggong|anjing menggigit|anjing hilang|anak anjing','Kucing dan anjing sering terhubung dengan intuisi, kedekatan, kesetiaan, atau pengalamanmu dengan hewan.','biasa'],
-    ['hewan peliharaan|hewan mati|hewan berbicara|kebun binatang|sirkus|hewan lepas','Hewan dalam mimpi bisa mewakili hubungan, naluri, atau tanggung jawab yang terasa dekat.','biasa'],
-    ['bayi lahir|melahirkan|hamil|kehamilan|menggendong bayi|bayi menangis|bayi hilang','Dapat mengingatkan pada awal baru, tanggung jawab, harapan, atau sesuatu yang sedang tumbuh.','biasa'],
-    ['anak hilang|anak menangis|bermain dengan anak|anak sendiri|anak sekolah','Mungkin berkaitan dengan tanggung jawab, kenangan masa kecil, atau sisi diri yang perlu diperhatikan.','biasa'],
-    ['ibu|ayah|orang tua|nenek|kakek|saudara|kakak|adik|keluarga berkumpul|keluarga bertengkar','Mimpi keluarga bisa mengangkat kenangan, kebutuhan akan kedekatan, atau dinamika hubungan.','biasa'],
-    ['mantan|pacar|pasangan|suami|istri|kekasih|putus cinta|menikah lagi|pernikahan','Bisa mencerminkan perasaan, kenangan, harapan, atau kebutuhan dalam hubungan; bukan ramalan masa depan.','biasa'],
-    ['teman lama|sahabat|teman meninggal|teman bertengkar|bertemu teman|teman mengkhianati','Mungkin terkait rasa terhubung, konflik, dukungan, atau kenangan bersama seseorang.','biasa'],
-    ['orang asing|orang tak dikenal|kerumunan|orang banyak|berbicara di depan umum|dilihat orang','Dapat mencerminkan rasa percaya diri, kebutuhan diterima, atau kekhawatiran tentang penilaian.','biasa'],
-    ['artis|penyanyi|aktor|presiden|raja|ratu|tokoh terkenal|bertemu idola','Tokoh terkenal dapat mewakili kualitas yang kamu kagumi atau ingin kamu kembangkan.','biasa'],
-    ['setan|iblis|jin|monster|zombie|vampir|makhluk aneh|dikejar monster','Sosok menakutkan bisa menjadi gambaran rasa takut atau tekanan; bukan bukti adanya sesuatu yang gaib.','biasa'],
-    ['malaikat|peri|naga|raksasa|makhluk mitologi|burung phoenix|unicorn','Makhluk fantasi bisa menghubungkan imajinasi, kekuatan, harapan, atau cerita yang kamu kenal.','biasa'],
-    ['dokter|rumah sakit|operasi|suntik|obat|sakit|demam|sembuh|ambulans','Mungkin berkaitan dengan perhatian pada kesehatan, kebutuhan merawat diri, atau rasa cemas.','biasa'],
-    ['dokter gigi|gigi sakit|sakit kepala|pingsan|lumpuh|tidak bisa bergerak|sulit bernapas','Sensasi tubuh saat tidur dapat memengaruhi mimpi; perhatikan juga kondisi tubuh setelah bangun.','biasa'],
-    ['polisi|ditangkap|penjara|dipenjara|pengadilan|hakim|dihukum|melanggar hukum','Bisa mencerminkan aturan, batas, rasa bersalah, atau takut kehilangan kebebasan.','biasa'],
-    ['pencuri|kemalingan|dirampok|perampokan|tas hilang|dompet hilang|uang dicuri|barang hilang','Mungkin terkait rasa aman, privasi, kehilangan, atau khawatir sesuatu yang penting terlepas.','biasa'],
-    ['perang|berkelahi|bertengkar|memukul|dipukul|menampar|menendang|menyerang|diserang','Dapat mencerminkan konflik atau frustrasi; konteks hubungan dan perasaan dalam mimpi penting.','biasa'],
-    ['pisau|pedang|senjata|pistol|senapan|bom|ledakan|panah|perisai','Benda berbahaya bisa terasa sebagai perlindungan, ancaman, atau konflik yang perlu dihadapi.','biasa'],
-    ['menyelamatkan orang|menolong orang|menolong teman|menyelamatkan anak|menjadi pahlawan','Bisa mencerminkan kepedulian, rasa tanggung jawab, atau keinginan membantu seseorang.','indah'],
-    ['air mata|sedih|kesepian|ditinggalkan|merasa sendirian|rindu','Mimpi dapat memberi ruang bagi emosi yang belum sempat kamu perhatikan saat terjaga.','biasa'],
-    ['bahagia|gembira|pesta|perayaan|ulang tahun|hadiah|kejutan','Dapat menggambarkan kebutuhan akan kegembiraan, kedekatan, atau apresiasi.','indah'],
-    ['marah|berteriak|menjerit|takut|panik|cemas|malu|gugup|bingung','Emosi yang muncul bisa menjadi petunjuk refleksi tentang hal yang sedang memenuhi pikiran.','biasa'],
-    ['masjid|gereja|pura|vihara|kuil|azan|salat|sembahyang|kitab suci','Makna spiritual sangat personal dan dipengaruhi keyakinan; mimpi ini bisa mengingatkan pada nilai dan sumber ketenanganmu.','biasa'],
-    ['haji|umrah|ziarah|berpuasa|beribadah|bertemu guru spiritual|pemuka agama','Bisa berkaitan dengan pencarian makna, nilai hidup, atau kebutuhan akan ketenangan.','biasa'],
-    ['uang kertas|uang koin|menemukan uang|kehilangan uang|membayar|utang|menang lotre','Dapat mencerminkan rasa aman, penghargaan diri, pilihan, atau kekhawatiran tentang sumber daya.','biasa'],
-    ['berlian|permata|cincin|kalung|perhiasan|harta karun|menemukan harta','Mungkin mewakili sesuatu yang kamu anggap bernilai, pencapaian, atau rasa percaya diri.','biasa'],
-    ['makan nasi|makan bersama|makan sendirian|kelaparan|memasak|dapur|restoran|kue|roti','Makanan dapat terhubung dengan kenyamanan, kebutuhan, kebersamaan, atau kebiasaan sehari-hari.','biasa'],
-    ['apel|pisang|mangga|durian|jeruk|anggur|semangka|sayur|cabai|garam|gula','Makanan tertentu mungkin punya kenangan atau asosiasi pribadi; pikirkan pengalamanmu dengannya.','biasa'],
-    ['minum kopi|minum teh|kopi|teh|susu|minuman|keracunan makanan|makanan basi','Bisa mengingatkan pada rutinitas, kebutuhan energi, atau sesuatu yang terasa tidak nyaman.','biasa'],
-    ['kelas|guru|dosen|murid|belajar|buku|membaca buku|perpustakaan|lulus|wisuda','Dapat berkaitan dengan proses belajar, evaluasi diri, rasa ingin tahu, atau tanggung jawab.','biasa'],
-    ['kantor|pekerjaan|bos|rekan kerja|rapat|dipecat|promosi kerja|wawancara kerja|gaji','Mungkin mencerminkan tekanan, ambisi, hubungan kerja, atau kebutuhan akan keseimbangan.','biasa'],
-    ['menulis|menggambar|melukis|bernyanyi|menari|bermain musik|panggung|konser|bermain gitar','Bisa mewakili kreativitas, ekspresi diri, atau keinginan untuk didengar dan dilihat.','biasa'],
-    ['ponsel|telepon|telepon rusak|pesan|pesan tidak terkirim|internet|komputer|laptop|kamera|foto','Teknologi dalam mimpi bisa berkaitan dengan komunikasi, privasi, atau kebiasaan sehari-hari.','biasa'],
-    ['jam tangan|waktu|waktu berhenti|jam rusak|jam terlambat|kalender|tanggal','Mungkin mengingatkan pada tenggat, perubahan, atau perhatianmu terhadap waktu.','biasa'],
-    ['kartu kredit|kartu identitas|paspor|dokumen|surat|tanda tangan','Dokumen dan benda pribadi bisa berkaitan dengan identitas, tanggung jawab, atau urusan yang belum selesai.','biasa'],
-    ['bayangan diri|wajah berubah|tidak punya wajah|wajah asing|bercermin|foto diri','Dapat mengajak refleksi tentang identitas, kepercayaan diri, dan cara memandang diri sendiri.','biasa'],
-    ['berubah bentuk|berubah menjadi hewan|menjadi orang lain|tidak dikenal diri sendiri|menyamar','Mungkin berhubungan dengan perubahan peran atau sisi diri yang sedang kamu eksplorasi.','biasa'],
-    ['warna merah|warna biru|warna putih|warna hitam|warna hijau|warna kuning|warna ungu|warna emas','Warna tidak punya arti universal; asosiasi pribadi dan suasana mimpi lebih membantu untuk refleksi.','biasa'],
-    ['ombak besar|air pasang|air surut|berenang di laut|menyelam|snorkeling','Bisa menjadi bahan refleksi tentang kedalaman emosi dan rasa nyaman menghadapi perubahan.','biasa'],
-    ['berjalan tanpa alas kaki|sepatu hilang|sepatu baru|sandal|kaus kaki|pakaian baru|baju putih|seragam','Pakaian dan alas kaki dapat berkaitan dengan kesiapan, identitas, atau kenyamanan dalam suatu peran.','biasa'],
-    ['mencari sesuatu|menemukan barang|kehilangan barang|membuka hadiah|mengemas barang|pindah kota','Dapat mencerminkan perubahan, prioritas, atau sesuatu yang ingin kamu temukan dalam hidup.','biasa'],
-    ['bertemu almarhum|berbicara dengan orang meninggal|orang meninggal hidup lagi','Bisa mengangkat rasa rindu, kenangan, atau hal yang belum sempat disampaikan.','biasa'],
-    ['melihat angka|angka berulang|nomor rumah|nomor telepon|angka togel|angka 7|angka 13','Angka dapat berasal dari ingatan dan asosiasi pribadi; jangan anggap sebagai prediksi keberuntungan.','biasa'],
-    ['kiamat|akhir dunia|dunia hancur|serangan alien|alien|piring terbang|meteor jatuh|komet','Mungkin mencerminkan kekhawatiran besar atau perubahan yang terasa sulit dibayangkan.','biasa'],
-    ['terjebak|terkurung|terkunci di ruangan|tidak bisa keluar|terperangkap|ruangan sempit','Bisa berkaitan dengan merasa terbatas atau membutuhkan lebih banyak ruang dan pilihan.','buruk'],
-    ['dilamar|lamaran|mencium|berciuman|berpelukan|berpisah|bercerai','Dapat mencerminkan kebutuhan akan kedekatan, rasa aman, atau pikiran tentang hubungan.','biasa'],
-    ['mendaki gunung|menyeberang|bersepeda jauh|berjalan jauh|berlari jauh','Perjalanan fisik bisa menjadi refleksi tentang usaha, tujuan, dan energi yang kamu miliki.','biasa'],
-    ['menyelam ke laut|menyelam dalam air|hampir tenggelam|menyelamatkan orang tenggelam','Mungkin menggambarkan cara menghadapi emosi intens atau meminta bantuan ketika kewalahan.','biasa'],
-    ['mencuci baju|mandi di sungai|keramas|membersihkan rumah|menyapu|mengepel','Kegiatan membersihkan dapat mengingatkan pada kebutuhan menyegarkan diri atau merapikan sesuatu.','biasa'],
-    ['berkemah|mendaki hutan|tersesat di hutan|berada di pantai|berada di gunung|berada di gua','Tempat alam dapat menjadi cermin kebutuhan akan petualangan, perlindungan, atau waktu sendiri.','biasa'],
-    ['gua|goa|terowongan gelap|sumur|lubang|jurang|tebing|puncak gunung','Tempat tersembunyi atau tinggi bisa berkaitan dengan rasa ingin tahu, tantangan, atau ketidakpastian.','biasa'],
-    ['pengantin|gaun pengantin|menikah dengan mantan|menikah dengan orang asing','Pernikahan dalam mimpi dapat melambangkan komitmen atau perubahan peran, bukan ramalan jodoh.','biasa'],
-    ['diputuskan|ditinggal pasangan|pasangan selingkuh|perselingkuhan|cemburu','Mungkin mencerminkan kekhawatiran, kebutuhan berkomunikasi, atau pengalaman hubungan.','biasa'],
-    ['mencari orang|mencari jalan pulang|tidak menemukan rumah|kehilangan keluarga','Dapat berkaitan dengan kebutuhan akan arah, rasa aman, atau hubungan dengan orang terdekat.','biasa'],
-    ['bertepuk tangan|mendapat penghargaan|menang lomba|kalah lomba|pertandingan|bermain sepak bola|bermain basket','Mungkin mencerminkan kompetisi, kerja sama, keinginan diakui, atau rasa percaya diri.','biasa'],
-    ['menang|juara|kalah|gagal|berhasil|mencapai tujuan|mendapat nilai bagus|nilai buruk','Mimpi ini bisa mengangkat harapan dan kekhawatiran tentang pencapaian atau penilaian.','biasa'],
-    ['mencuri|mencopet|menculik|diculik|disandera|menyandera|ditipu|berbohong','Dapat berhubungan dengan rasa percaya, batas pribadi, atau takut kehilangan kendali.','biasa'],
-    ['ditilang|pemadam kebakaran|evakuasi','Mungkin mencerminkan kebutuhan akan keselamatan atau perhatian pada aturan dan risiko.','biasa'],
-    ['menjadi terkenal|masuk televisi|menjadi viral|berpidato|berbicara di panggung|lupa dialog','Bisa terkait keinginan mengekspresikan diri atau kecemasan menjadi pusat perhatian.','biasa'],
-    ['membaca surat|menerima surat|mengirim surat|surat hilang|membaca pesan rahasia|rahasia terbongkar','Mungkin berkaitan dengan komunikasi, informasi yang ditunggu, atau hal yang belum terungkap.','biasa'],
-    ['bertemu guru|bertemu teman lama|bertemu orang asing|bertemu keluarga|bertemu mantan','Pertemuan dapat membangkitkan kenangan atau kualitas yang kamu hubungkan dengan orang itu.','biasa'],
-    ['mainan|boneka|boneka hidup|bermain ayunan|taman bermain','Bisa mengingatkan pada kenangan masa kecil, kreativitas, atau kebutuhan akan keceriaan.','biasa'],
-    ['bermain game|video game|menonton film|bioskop|menonton berita','Mimpi dapat mengolah cerita, tontonan, atau pengalaman yang baru saja kamu temui.','biasa'],
-    ['berkemas|koper|ransel|tas tertinggal|barang bawaan|perjalanan jauh','Mungkin berkaitan dengan kesiapan, perubahan, atau hal yang kamu bawa dari masa lalu.','biasa'],
-    ['rumah banjir|atap bocor|rumah roboh|renovasi rumah','Rumah dapat menghubungkan mimpi dengan rasa aman, keluarga, atau perubahan dalam kehidupan pribadi.','biasa'],
-    ['membuka pintu|kunci hilang|jendela terbuka|jendela tertutup|masuk rumah','Bisa menjadi bahan refleksi tentang kesempatan, privasi, dan batas yang kamu rasakan.','biasa'],
-    ['berjalan di atas air|air mendidih|air membeku|air berubah warna|minum air laut','Keadaan air yang tidak biasa bisa mencerminkan emosi atau situasi yang terasa berbeda dari biasanya.','biasa'],
-    ['memasak nasi|memasak makanan|makanan gosong|makanan enak|makanan tidak enak|makan buah','Makanan dalam mimpi dapat terkait kenyamanan, kebutuhan tubuh, atau kenangan bersama seseorang.','biasa'],
-    ['musik keras|lagu sedih|lagu bahagia|menari sendiri|menari bersama','Suara dan musik bisa membawa suasana hati atau kenangan yang ingin kamu perhatikan.','biasa'],
-    ['suara tanpa orang|mendengar bisikan|tidak bisa bicara|kehilangan suara|berteriak tanpa suara','Mungkin mencerminkan kesulitan mengungkapkan sesuatu atau kebutuhan untuk didengarkan.','biasa'],
-    ['berjalan di sekolah|kembali ke sekolah|sekolah lama|lupa pelajaran|lupa jawaban|tidak lulus','Dapat berkaitan dengan evaluasi diri, tekanan belajar, atau pengalaman yang masih membekas.','biasa'],
-    ['alarm berbunyi|alarm tidak berbunyi|bangun kesiangan','Bisa mengangkat kekhawatiran tentang waktu, tanggung jawab, atau perubahan rutinitas.','biasa'],
-    ['menjadi kaya|miskin|kehilangan pekerjaan|mendapat pekerjaan|menerima gaji|membayar tagihan','Mungkin mencerminkan rasa aman, tekanan finansial, atau harapan terkait pekerjaan dan masa depan.','biasa'],
-    ['langit cerah|langit merah','Pemandangan langit dapat membawa rasa kagum, harapan, atau suasana yang kamu alami belakangan.','biasa'],
-    ['terbangun di dalam mimpi|mimpi di dalam mimpi|mimpi buruk berulang|mimpi yang sama|mimpi sadar|lucid dream','Mimpi berulang atau sadar bisa menarik untuk dicatat bersama suasana hati dan kejadian sehari-hari.','biasa'],
-    ['tidak bisa bergerak saat tidur|ketindihan|sleep paralysis|terbangun ketakutan','Pengalaman ini dapat terjadi saat transisi tidur-bangun. Jika sering mengganggu, catat polanya dan pertimbangkan berkonsultasi dengan tenaga kesehatan.','biasa'],
-    ['bertemu orang yang sudah meninggal|almarhum tersenyum|almarhum berbicara|mimpi tentang orang tercinta','Bisa menjadi cara pikiran mengingat dan merindukan seseorang; maknanya sangat personal.','biasa'],
-    ['angka tiga|angka sembilan|angka 11|angka 111|angka 222','Angka mungkin terkait tanggal atau pengalaman pribadi; tidak ada arti universal yang dapat dipastikan.','biasa'],
-    ['bayi kembar|anak kembar|dua matahari|dua bulan|dua orang yang sama','Kemunculan ganda dapat mengingatkan pada pilihan, keseimbangan, atau dua hal yang sedang kamu pikirkan.','biasa'],
-    ['makanan basi|makanan beracun|makanan tumpah|minuman tumpah|piring pecah','Benda rusak atau makanan tidak layak dapat mencerminkan kekecewaan atau rasa tidak nyaman.','biasa'],
-    ['membersihkan darah|membuang sampah|sampah menumpuk|rumah berantakan|rumah bersih','Keadaan ruang dapat menjadi refleksi tentang beban, keteraturan, dan kebutuhan menyegarkan suasana.','biasa'],
-    ['mendaki tangga|turun dari gunung|jatuh dari tangga|lift macet|lift jatuh|pintu lift tertutup','Pergerakan naik-turun dapat mencerminkan proses, hambatan, atau perubahan tanggung jawab.','biasa'],
-    ['membunuh ular|membunuh hantu|membunuh monster|membunuh orang jahat|membela diri','Mungkin menggambarkan usaha menghadapi rasa takut atau mengakhiri konflik; bukan petunjuk untuk bertindak.','biasa']
-  ];
-  for (const [keywords, meaning, category] of extraMeaningGroups) {
-    for (const keyword of keywords.split('|')) meanings[keyword] = [meaning, category];
-  }
-  const $ = id => document.getElementById(id);
-  const featureTour = $('featureTour');
-  const tourStage = $('tourStage');
-  const tourStrip = $('tourStrip');
-  const tourSlides = [...tourStrip.querySelectorAll('.tour-slide')];
-  const tourDots = [...document.querySelectorAll('#tourDots .tour-dot')];
-  const themeToggle = $('theme-toggle');
-  function setTheme(theme){
-    const nextTheme = theme === 'dark' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = nextTheme;
-    themeToggle.setAttribute('aria-pressed', nextTheme === 'dark' ? 'true' : 'false');
-    themeToggle.setAttribute('aria-label', nextTheme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
-    $('[data-theme-label]').textContent = nextTheme === 'dark' ? 'Mode terang' : 'Mode gelap';
-  }
-  setTheme(document.documentElement.dataset.theme || 'light');
-  themeToggle.addEventListener('click', () => {
-    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    try { localStorage.setItem('memory-of-dreams-theme', nextTheme); } catch {}
-  });
-  let tourIndex = 0;
-  let tourTargetIndex = 0;
-  let tourWheelDelta = 0;
-  let tourWheelTimer;
-  let tourScrollTimer;
-  function updateTour(){
-    const width = tourStage.clientWidth || window.innerWidth;
-    tourIndex = Math.max(0, Math.min(tourSlides.length - 1, Math.round(tourStrip.scrollLeft / width)));
-    tourSlides.forEach((slide, i) => slide.classList.toggle('active', i === tourIndex));
-    $('tourPrev').disabled = tourTargetIndex === 0;
-    $('tourNext').disabled = tourTargetIndex === tourSlides.length - 1;
-    tourDots.forEach((dot, i) => { dot.classList.toggle('active', i === tourIndex); dot.setAttribute('aria-current', i === tourIndex ? 'step' : 'false'); });
-  }
-  function goToTourPage(index, instant = false){
-    const next = Math.max(0, Math.min(tourSlides.length - 1, index));
-    const width = tourStage.clientWidth || window.innerWidth;
-    tourTargetIndex = next;
-    if (instant){
-      tourStrip.scrollLeft = next * width;
-      updateTour();
-    } else {
-      tourStrip.scrollTo({left:next * width, behavior:'smooth'});
-    }
-  }
-  function openFeatureTour(){
-    featureTour.classList.add('open');
-    featureTour.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    goToTourPage(0, true);
-    tourStrip.focus({preventScroll:true});
-  }
-  function closeFeatureTour(){
-    featureTour.classList.remove('open');
-    featureTour.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    try { localStorage.setItem('memory-of-dreams-intro-v5', 'seen'); } catch {}
-    $('tourBtn').focus({preventScroll:true});
-  }
-  tourStrip.addEventListener('scroll', () => {
-    requestAnimationFrame(updateTour);
-    clearTimeout(tourScrollTimer);
-    tourScrollTimer = setTimeout(() => { tourTargetIndex = tourIndex; updateTour(); }, 140);
-  }, {passive:true});
-  $('tourPrev').addEventListener('click', () => goToTourPage(tourTargetIndex - 1));
-  $('tourNext').addEventListener('click', () => goToTourPage(tourTargetIndex + 1));
-  tourDots.forEach((dot, i) => dot.addEventListener('click', () => goToTourPage(i)));
-  featureTour.querySelectorAll('[data-tour-close]').forEach(button => button.addEventListener('click', closeFeatureTour));
-  $('tourBtn').addEventListener('click', openFeatureTour);
-  $('heroTourBtn').addEventListener('click', openFeatureTour);
-  $('footerTourBtn').addEventListener('click', openFeatureTour);
-  featureTour.addEventListener('wheel', e => {
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (!delta) return;
-    e.preventDefault();
-    tourWheelDelta += delta;
-    clearTimeout(tourWheelTimer);
-    tourWheelTimer = setTimeout(() => {
-      const gesture = tourWheelDelta;
-      tourWheelDelta = 0;
-      if (Math.abs(gesture) >= 12) goToTourPage(tourTargetIndex + (gesture > 0 ? 1 : -1));
-    }, 120);
-  }, {passive:false});
-  featureTour.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){e.preventDefault();goToTourPage(tourTargetIndex+1)}
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp'){e.preventDefault();goToTourPage(tourTargetIndex-1)}
-    if (e.key === 'Escape') closeFeatureTour();
-  });
-  window.addEventListener('resize', () => goToTourPage(tourIndex, true));
-  let dreams = loadDreams();
-  function loadDreams(){ try { const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); return Array.isArray(d)?d.filter(x=>x&&x.id&&x.story):[]; } catch { return []; } }
-  function persist(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(dreams)); }
-  function localToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-  function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function friendlyDate(s){if(!s)return 'Tanggal tidak diketahui';const d=new Date(s+'T00:00:00');return Number.isNaN(+d)?s:new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(d)}
-  function showToast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
-  function render(){const q=$('search').value.trim().toLowerCase();const rows=dreams.filter(d=>(d.story+' '+d.name).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));$('count').textContent=`${dreams.length} ${dreams.length===1?'mimpi':'mimpi'}`;const list=$('dreamList');if(!rows.length){list.innerHTML=`<div class="empty"><span>${dreams.length?'🔎':'🌌'}</span>${dreams.length?'Belum ada cerita yang cocok.':'Belum ada mimpi tersimpan.'}<br>${dreams.length?'Coba kata pencarian lain.':'Yuk, catat mimpi pertamamu!'}</div>`;return}list.innerHTML=rows.map(d=>`<article class="dream-card"><div class="dream-meta"><span>📅 ${escapeHtml(friendlyDate(d.date))}</span><span>oleh ${escapeHtml(d.name)}</span></div><h3>${escapeHtml(d.story)}</h3><div class="card-actions"><button data-action="meaning" data-id="${escapeHtml(d.id)}">🔮 Tafsir</button><button data-action="edit" data-id="${escapeHtml(d.id)}">✏️ Ubah</button><button class="delete" data-action="delete" data-id="${escapeHtml(d.id)}">Hapus</button></div></article>`).join('')}
-  function resetForm(){ $('dreamForm').reset(); $('dreamId').value=''; $('date').value=localToday(); $('formTitle').textContent='Mimpi apa yang kamu ingat?'; $('saveBtn').textContent='Simpan ke jurnal ✨'; $('cancelEdit').hidden=true; }
-  function beginEdit(d){$('dreamId').value=d.id;$('name').value=d.name;$('date').value=d.date;$('story').value=d.story;$('formTitle').textContent='Ubah ceritamu';$('saveBtn').textContent='Simpan perubahan';$('cancelEdit').hidden=false;$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});$('name').focus({preventScroll:true})}
-  $('date').value=localToday();render();
-  $('dreamForm').addEventListener('submit',e=>{e.preventDefault();const id=$('dreamId').value;const item={id:id||crypto.randomUUID(),name:$('name').value.trim(),date:$('date').value,story:$('story').value.trim()};if(!item.name||!item.date||!item.story)return;if(id){dreams=dreams.map(d=>d.id===id?item:d);showToast('Catatan berhasil diperbarui ✨')}else{dreams.push(item);showToast('Mimpi tersimpan di jurnal ✨')}persist();render();resetForm()});
-  $('cancelEdit').addEventListener('click',resetForm);$('search').addEventListener('input',render);$('startBtn').addEventListener('click',()=>{$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('name').focus({preventScroll:true}),220)});
-  $('dreamList').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const d=dreams.find(x=>x.id===b.dataset.id);if(!d)return;if(b.dataset.action==='edit')beginEdit(d);if(b.dataset.action==='delete'){if(confirm('Hapus catatan mimpi ini?')){dreams=dreams.filter(x=>x.id!==d.id);persist();render();showToast('Catatan mimpi dihapus')}}if(b.dataset.action==='meaning'){const text=d.story.toLowerCase();let match=Object.keys(meanings).sort((a,b)=>b.length-a.length).find(k=>text.includes(k));const [meaning,category]=match?meanings[match]:['Belum ada kata kunci yang cocok. Kamu bisa menjadikan mimpi ini bahan refleksi tentang perasaanmu saat ini.','biasa'];$('meaningStory').textContent=d.story;$('meaningText').textContent=meaning;$('meaningCategory').textContent=category==='indah'?'🌟 Mimpi indah':category==='buruk'?'🌧️ Mimpi menantang':'☁️ Mimpi biasa';$('meaningDialog').showModal()}});
-  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
-  $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(dreams,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='memory-of-dreams.json';a.click();URL.revokeObjectURL(a.href);showToast('Salinan jurnal berhasil diunduh')});
-  $('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.some(d=>!d.name||!d.story||!d.date))throw Error();const normalized=data.map(d=>({id:d.id||crypto.randomUUID(),name:String(d.name),story:String(d.story),date:String(d.date)}));if(confirm(`Impor ${normalized.length} catatan? Jurnal di perangkat ini akan digantikan.`)){dreams=normalized;persist();render();showToast('Jurnal berhasil dipulihkan')}}catch{showToast('File tidak valid. Pilih file ekspor Memory of Dreams.')}e.target.value=''});
-</script>
-</body>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      const STORAGE_KEY = 'memory-of-dreams-v1';
+      const meanings = {
+        bayi: ['Awal yang baru dan menyenangkan.', 'indah'],
+        menikah: ['Kebahagiaan dan keharmonisan.', 'indah'],
+        uang: ['Rezeki atau peluang tak terduga.', 'indah'],
+        terbang: ['Ambisi dan keinginan meraih impian.', 'indah'],
+        bunga: ['Perhatian, kasih sayang, atau hal yang tumbuh.', 'indah'],
+        laut: ['Ketenangan batin dan kedamaian.', 'indah'],
+        pelangi: ['Harapan setelah melewati masa sulit.', 'indah'],
+        makan: ['Kepuasan dan kebersamaan.', 'indah'],
+        matahari: ['Harapan baru dan semangat yang cerah.', 'indah'],
+        pelukan: ['Kehangatan dari orang terdekat.', 'indah'],
+        pohon: ['Pertumbuhan dan kestabilan.', 'indah'],
+        burung: ['Kebebasan dan harapan.', 'indah'],
+        emas: ['Keberuntungan atau sesuatu yang kamu hargai.', 'indah'],
+        air: ['Ketenangan dan keseimbangan batin.', 'indah'],
+        senyum: ['Kebahagiaan sederhana.', 'indah'],
+        berdoa: ['Ketenangan batin dan harapan baru.', 'indah'],
+        menangis: ['Pelepasan beban dan kelegaan.', 'indah'],
+        tertawa: ['Keceriaan dan energi positif.', 'indah'],
+        pesawat: ['Perjalanan atau perubahan besar.', 'indah'],
+        berenang: ['Upaya mengelola emosi dan situasi.', 'indah'],
+        tenggelam: ['Mungkin sedang merasa kewalahan.', 'buruk'],
+        hantu: ['Ketakutan atau kekhawatiran yang belum selesai.', 'buruk'],
+        ular: ['Rasa waspada atau tidak percaya.', 'buruk'],
+        jatuh: ['Kecemasan tentang kegagalan atau kendali.', 'buruk'],
+        gelap: ['Kebingungan atau rasa tidak aman.', 'buruk'],
+        darah: ['Kelelahan atau kehilangan semangat.', 'buruk'],
+        kematian: [
+          'Akhir dari suatu fase; tidak selalu berarti buruk.',
+          'buruk',
+        ],
+        dikejar: ['Tekanan atau urusan yang terasa belum selesai.', 'buruk'],
+        banjir: ['Emosi yang terasa meluap.', 'buruk'],
+        kecelakaan: ['Pengingat untuk berhati-hati.', 'buruk'],
+        kebakaran: ['Emosi kuat atau perubahan yang terasa mendesak.', 'buruk'],
+        disakiti: ['Luka batin yang mungkin perlu diperhatikan.', 'buruk'],
+        'gigi copot': ['Kecemasan tentang perubahan atau kehilangan.', 'buruk'],
+        kendaraan: ['Arah hidup atau perjalanan yang sedang berubah.', 'biasa'],
+        sekolah: ['Tanggung jawab atau proses belajar.', 'biasa'],
+        teman: ['Kebutuhan akan dukungan dan koneksi.', 'biasa'],
+        rumah: ['Kenyamanan dan kehidupan pribadi.', 'biasa'],
+        jalan: ['Pencarian arah atau tujuan.', 'biasa'],
+        hujan: ['Pembaruan emosi dan perasaan.', 'biasa'],
+        gunung: ['Tantangan yang sedang kamu hadapi.', 'biasa'],
+        kucing: ['Intuisi dan kelembutan.', 'biasa'],
+        anjing: ['Kesetiaan dan perlindungan.', 'biasa'],
+        cermin: ['Refleksi diri dan pencarian jati diri.', 'biasa'],
+        api: ['Semangat atau emosi yang kuat.', 'biasa'],
+        tidur: ['Tubuh atau pikiran mungkin butuh istirahat.', 'biasa'],
+        berlari: [
+          'Keinginan menghindari sesuatu atau mencapai tujuan.',
+          'biasa',
+        ],
+        kapal: ['Perjalanan hidup atau perubahan.', 'biasa'],
+        kereta: ['Proses menuju perubahan.', 'biasa'],
+        motor: ['Ambisi dan arah tujuan.', 'biasa'],
+        'mendengar musik': [
+          'Suasana hati dan kebutuhan akan ketenangan.',
+          'biasa',
+        ],
+      };
+      // Kata kunci tambahan dan variasinya. Tafsir ini bahan refleksi, bukan ramalan.
+      const extraMeaningGroups = [
+        [
+          'bunuh|membunuh|dibunuh|pembunuhan|membantai',
+          'Bisa menggambarkan konflik, kemarahan, atau keinginan mengakhiri suatu situasi. Ingat kembali emosi dalam mimpi.',
+          'biasa',
+        ],
+        [
+          'mati|meninggal|wafat|mayat|jenazah|pemakaman|kuburan|makam|dikubur',
+          'Dapat berkaitan dengan kehilangan, perubahan, kenangan, atau penutupan suatu fase. Tidak berarti seseorang akan meninggal.',
+          'biasa',
+        ],
+        [
+          'luka|terluka|terpotong|teriris|ditusuk|ditikam|berdarah',
+          'Mungkin mencerminkan rasa rentan, lelah, atau ada hal yang terasa menyakitkan.',
+          'buruk',
+        ],
+        [
+          'mengejar|dikejar|kabur dari|melarikan diri|bersembunyi|diburu',
+          'Sering terasa seperti tekanan atau urusan yang ingin dihindari. Apa yang sedang membebani pikiranmu?',
+          'buruk',
+        ],
+        [
+          'jatuh dari|terjatuh|tergelincir|tersandung|jatuh bebas|jatuh ke jurang',
+          'Bisa berhubungan dengan rasa kehilangan kendali, ketidakpastian, atau takut gagal.',
+          'buruk',
+        ],
+        [
+          'melayang|terbang tinggi|sayap|melompat tinggi',
+          'Dapat terasa seperti kebebasan, harapan, atau ingin mengambil jarak dari rutinitas.',
+          'indah',
+        ],
+        [
+          'gigi tanggal|gigi patah|gigi rontok|gigi ompong',
+          'Mungkin berkaitan dengan rasa percaya diri, perubahan, atau kekhawatiran tentang penampilan dan komunikasi.',
+          'biasa',
+        ],
+        [
+          'rambut|rambut rontok|rambut dipotong|botak|beruban|menyisir rambut',
+          'Bisa mengingatkan pada identitas diri, perubahan, atau cara ingin dilihat orang lain.',
+          'biasa',
+        ],
+        [
+          'telanjang|tanpa baju|tidak berpakaian|pakaian hilang|salah kostum',
+          'Mungkin mencerminkan rasa terekspos, malu, atau takut dinilai.',
+          'biasa',
+        ],
+        [
+          'tersesat|kehilangan arah|salah jalan|jalan buntu|tidak tahu jalan|nyasar',
+          'Dapat berkaitan dengan pilihan atau arah hidup yang sedang terasa belum jelas.',
+          'biasa',
+        ],
+        [
+          'ujian|ujian sekolah|ujian kuliah|terlambat ujian|tidak siap ujian|lupa belajar',
+          'Sering berkaitan dengan tekanan, penilaian, atau merasa belum siap menghadapi tanggung jawab.',
+          'biasa',
+        ],
+        [
+          'terlambat|ketinggalan|melewatkan kereta|melewatkan pesawat|janji terlambat',
+          'Bisa mencerminkan kekhawatiran kehilangan kesempatan atau sulit mengejar jadwal.',
+          'biasa',
+        ],
+        [
+          'rumah lama|rumah masa kecil|rumah baru|pindah rumah|rumah rusak|rumah terbakar|rumah kosong',
+          'Rumah dapat mengingatkan pada rasa aman, keluarga, kenangan, atau keadaan diri.',
+          'biasa',
+        ],
+        [
+          'kamar|kamar tidur|ruang rahasia|loteng|ruang bawah tanah|pintu tersembunyi',
+          'Mungkin menggambarkan bagian kehidupan pribadi atau hal yang ingin kamu pahami.',
+          'biasa',
+        ],
+        [
+          'pintu|pintu terkunci|pintu terbuka|jendela|jendela pecah|kunci|gembok',
+          'Dapat berkaitan dengan batas pribadi, peluang, atau rasa ingin tahu.',
+          'biasa',
+        ],
+        [
+          'naik tangga|turun tangga|lift|elevator|eskalator',
+          'Bisa terasa seperti kemajuan, perubahan tahap, atau naik-turunnya semangat.',
+          'biasa',
+        ],
+        [
+          'menyeberang|menyebrangi sungai|terowongan|lorong|jalan setapak',
+          'Mungkin berkaitan dengan masa peralihan atau langkah menuju situasi baru.',
+          'biasa',
+        ],
+        [
+          'mobil|menyetir|mengemudi|supir|rem blong|mobil rusak|mobil hilang|tabrakan mobil',
+          'Kendaraan dapat mengingatkan pada kendali, tujuan, dan kecepatan perjalanan hidupmu.',
+          'biasa',
+        ],
+        [
+          'sepeda motor|naik motor|helm|sepeda|bersepeda|ban bocor',
+          'Bisa mencerminkan kemandirian, keseimbangan, atau cara mencapai tujuan.',
+          'biasa',
+        ],
+        [
+          'bus|naik bus|halte|terminal|angkot|taksi|ojek|perahu|perahu bocor',
+          'Mungkin berkaitan dengan perjalanan bersama orang lain atau arah yang sedang ditempuh.',
+          'biasa',
+        ],
+        [
+          'stasiun|kereta api|rel kereta|kereta terlambat|kereta melaju',
+          'Dapat menggambarkan rutinitas, ritme hidup, atau perjalanan menuju tujuan.',
+          'biasa',
+        ],
+        [
+          'bandara|pesawat jatuh|naik pesawat|pesawat lepas landas|tiket pesawat|koper hilang',
+          'Bisa berhubungan dengan rencana, perubahan, atau harapan untuk memulai sesuatu.',
+          'biasa',
+        ],
+        [
+          'samudra|ombak|gelombang|pantai|pasir pantai|kapal tenggelam',
+          'Air luas dapat mengingatkan pada emosi, ketenangan, atau perasaan yang sulit diukur.',
+          'biasa',
+        ],
+        [
+          'sungai|arus sungai|danau|kolam|air terjun|mata air',
+          'Mungkin mencerminkan aliran emosi, perubahan, atau kebutuhan untuk berhenti sejenak.',
+          'biasa',
+        ],
+        [
+          'air keruh|air jernih|air kotor|air meluap|kehausan|minum air|air minum',
+          'Keadaan air dalam mimpi dapat menjadi bahan refleksi tentang suasana hati dan kebutuhan diri.',
+          'biasa',
+        ],
+        [
+          'hujan deras|hujan badai|kehujanan|berteduh|payung|banjir bandang|tsunami',
+          'Bisa berkaitan dengan perasaan intens, perubahan, atau kebutuhan mencari perlindungan.',
+          'biasa',
+        ],
+        [
+          'salju|es|membeku|gunung es|hujan es|kedinginan',
+          'Mungkin mencerminkan jarak emosional, suasana dingin, atau kebutuhan akan jeda.',
+          'biasa',
+        ],
+        [
+          'angin kencang|badai|topan|puting beliung|tornado|bencana alam',
+          'Dapat menggambarkan perubahan besar atau keadaan yang terasa di luar kendali.',
+          'biasa',
+        ],
+        [
+          'gempa|gempa bumi|tanah longsor|gunung meletus|letusan gunung|abu vulkanik',
+          'Mungkin berkaitan dengan perubahan mendadak atau rasa aman yang sedang terguncang.',
+          'biasa',
+        ],
+        [
+          'rumah terbakar|hutan terbakar|asap|asap tebal|lilin menyala',
+          'Api dapat terasa sebagai semangat, amarah, bahaya, atau energi kuat; perasaanmu membantu memberi konteks.',
+          'biasa',
+        ],
+        [
+          'petir|kilat|guntur|langit gelap|awan hitam|pelangi muncul',
+          'Cuaca dalam mimpi bisa mencerminkan suasana hati atau harapan akan perubahan.',
+          'biasa',
+        ],
+        [
+          'matahari terbit|matahari terbenam|gerhana|bulan purnama|bulan sabit|bintang jatuh|langit malam',
+          'Langit dan benda langit dapat menjadi simbol harapan, kekaguman, atau siklus perubahan pribadi.',
+          'biasa',
+        ],
+        [
+          'kebun|taman|hutan|pohon tumbang|pohon berbuah|daun gugur|daun hijau',
+          'Alam dapat mengingatkan pada pertumbuhan, kebutuhan beristirahat, atau hubungan dengan lingkungan.',
+          'biasa',
+        ],
+        [
+          'bunga mawar|bunga layu|bunga mekar|memetik bunga|bunga putih|bunga merah',
+          'Bunga bisa menghubungkan mimpi dengan kasih sayang, keindahan, atau sesuatu yang sedang berkembang.',
+          'biasa',
+        ],
+        [
+          'rumput|ladang|sawah|panen|menanam|menyiram tanaman|benih',
+          'Dapat menjadi bahan refleksi tentang kesabaran, usaha, dan hal yang sedang kamu rawat.',
+          'biasa',
+        ],
+        [
+          'ular besar|ular kecil|ular menggigit|digigit ular|ular masuk rumah|ular hijau|ular hitam|ular putih',
+          'Ular bisa memiliki arti berbeda antarorang dan budaya; perhatikan apakah kamu merasa takut, tenang, atau penasaran.',
+          'biasa',
+        ],
+        [
+          'buaya|buaya mengejar|harimau|singa|macan|serigala|rubah|beruang',
+          'Hewan buas dapat mencerminkan rasa terancam, kekuatan, atau sifat yang sedang kamu hadapi.',
+          'biasa',
+        ],
+        [
+          'gajah|kuda|naik kuda|sapi|kerbau|kambing|domba|babi|monyet|gorila',
+          'Hewan dapat mengingatkan pada sifat, pengalaman, atau hubungan tertentu yang kamu kaitkan dengannya.',
+          'biasa',
+        ],
+        [
+          'tikus|kecoak|kutu|lalat|nyamuk|semut|disengat lebah|sarang lebah',
+          'Serangga dapat mencerminkan gangguan kecil, kerja sama, atau sesuatu yang terus menarik perhatian.',
+          'biasa',
+        ],
+        [
+          'kupu-kupu|ulat|laba-laba|jaring laba-laba|kalajengking|cacing|belalang|jangkrik',
+          'Makhluk kecil bisa menjadi simbol perubahan, rasa tidak nyaman, atau detail yang terasa penting bagimu.',
+          'biasa',
+        ],
+        [
+          'ikan besar|ikan mati|memancing|memancing ikan|akuarium|ikan berenang|ikan mas',
+          'Ikan dan air dapat dikaitkan dengan emosi, ide yang muncul, atau sesuatu yang terasa penting.',
+          'biasa',
+        ],
+        [
+          'burung hantu|elang|merpati|gagak|ayam berkokok|telur ayam|sarang burung|burung terbang',
+          'Burung bisa terasa sebagai kebebasan, pengamatan, kabar, atau hubungan dengan alam.',
+          'biasa',
+        ],
+        [
+          'kucing hitam|anak kucing|kucing hilang|kucing menggigit|anjing menggonggong|anjing menggigit|anjing hilang|anak anjing',
+          'Kucing dan anjing sering terhubung dengan intuisi, kedekatan, kesetiaan, atau pengalamanmu dengan hewan.',
+          'biasa',
+        ],
+        [
+          'hewan peliharaan|hewan mati|hewan berbicara|kebun binatang|sirkus|hewan lepas',
+          'Hewan dalam mimpi bisa mewakili hubungan, naluri, atau tanggung jawab yang terasa dekat.',
+          'biasa',
+        ],
+        [
+          'bayi lahir|melahirkan|hamil|kehamilan|menggendong bayi|bayi menangis|bayi hilang',
+          'Dapat mengingatkan pada awal baru, tanggung jawab, harapan, atau sesuatu yang sedang tumbuh.',
+          'biasa',
+        ],
+        [
+          'anak hilang|anak menangis|bermain dengan anak|anak sendiri|anak sekolah',
+          'Mungkin berkaitan dengan tanggung jawab, kenangan masa kecil, atau sisi diri yang perlu diperhatikan.',
+          'biasa',
+        ],
+        [
+          'ibu|ayah|orang tua|nenek|kakek|saudara|kakak|adik|keluarga berkumpul|keluarga bertengkar',
+          'Mimpi keluarga bisa mengangkat kenangan, kebutuhan akan kedekatan, atau dinamika hubungan.',
+          'biasa',
+        ],
+        [
+          'mantan|pacar|pasangan|suami|istri|kekasih|putus cinta|menikah lagi|pernikahan',
+          'Bisa mencerminkan perasaan, kenangan, harapan, atau kebutuhan dalam hubungan; bukan ramalan masa depan.',
+          'biasa',
+        ],
+        [
+          'teman lama|sahabat|teman meninggal|teman bertengkar|bertemu teman|teman mengkhianati',
+          'Mungkin terkait rasa terhubung, konflik, dukungan, atau kenangan bersama seseorang.',
+          'biasa',
+        ],
+        [
+          'orang asing|orang tak dikenal|kerumunan|orang banyak|berbicara di depan umum|dilihat orang',
+          'Dapat mencerminkan rasa percaya diri, kebutuhan diterima, atau kekhawatiran tentang penilaian.',
+          'biasa',
+        ],
+        [
+          'artis|penyanyi|aktor|presiden|raja|ratu|tokoh terkenal|bertemu idola',
+          'Tokoh terkenal dapat mewakili kualitas yang kamu kagumi atau ingin kamu kembangkan.',
+          'biasa',
+        ],
+        [
+          'setan|iblis|jin|monster|zombie|vampir|makhluk aneh|dikejar monster',
+          'Sosok menakutkan bisa menjadi gambaran rasa takut atau tekanan; bukan bukti adanya sesuatu yang gaib.',
+          'biasa',
+        ],
+        [
+          'malaikat|peri|naga|raksasa|makhluk mitologi|burung phoenix|unicorn',
+          'Makhluk fantasi bisa menghubungkan imajinasi, kekuatan, harapan, atau cerita yang kamu kenal.',
+          'biasa',
+        ],
+        [
+          'dokter|rumah sakit|operasi|suntik|obat|sakit|demam|sembuh|ambulans',
+          'Mungkin berkaitan dengan perhatian pada kesehatan, kebutuhan merawat diri, atau rasa cemas.',
+          'biasa',
+        ],
+        [
+          'dokter gigi|gigi sakit|sakit kepala|pingsan|lumpuh|tidak bisa bergerak|sulit bernapas',
+          'Sensasi tubuh saat tidur dapat memengaruhi mimpi; perhatikan juga kondisi tubuh setelah bangun.',
+          'biasa',
+        ],
+        [
+          'polisi|ditangkap|penjara|dipenjara|pengadilan|hakim|dihukum|melanggar hukum',
+          'Bisa mencerminkan aturan, batas, rasa bersalah, atau takut kehilangan kebebasan.',
+          'biasa',
+        ],
+        [
+          'pencuri|kemalingan|dirampok|perampokan|tas hilang|dompet hilang|uang dicuri|barang hilang',
+          'Mungkin terkait rasa aman, privasi, kehilangan, atau khawatir sesuatu yang penting terlepas.',
+          'biasa',
+        ],
+        [
+          'perang|berkelahi|bertengkar|memukul|dipukul|menampar|menendang|menyerang|diserang',
+          'Dapat mencerminkan konflik atau frustrasi; konteks hubungan dan perasaan dalam mimpi penting.',
+          'biasa',
+        ],
+        [
+          'pisau|pedang|senjata|pistol|senapan|bom|ledakan|panah|perisai',
+          'Benda berbahaya bisa terasa sebagai perlindungan, ancaman, atau konflik yang perlu dihadapi.',
+          'biasa',
+        ],
+        [
+          'menyelamatkan orang|menolong orang|menolong teman|menyelamatkan anak|menjadi pahlawan',
+          'Bisa mencerminkan kepedulian, rasa tanggung jawab, atau keinginan membantu seseorang.',
+          'indah',
+        ],
+        [
+          'air mata|sedih|kesepian|ditinggalkan|merasa sendirian|rindu',
+          'Mimpi dapat memberi ruang bagi emosi yang belum sempat kamu perhatikan saat terjaga.',
+          'biasa',
+        ],
+        [
+          'bahagia|gembira|pesta|perayaan|ulang tahun|hadiah|kejutan',
+          'Dapat menggambarkan kebutuhan akan kegembiraan, kedekatan, atau apresiasi.',
+          'indah',
+        ],
+        [
+          'marah|berteriak|menjerit|takut|panik|cemas|malu|gugup|bingung',
+          'Emosi yang muncul bisa menjadi petunjuk refleksi tentang hal yang sedang memenuhi pikiran.',
+          'biasa',
+        ],
+        [
+          'masjid|gereja|pura|vihara|kuil|azan|salat|sembahyang|kitab suci',
+          'Makna spiritual sangat personal dan dipengaruhi keyakinan; mimpi ini bisa mengingatkan pada nilai dan sumber ketenanganmu.',
+          'biasa',
+        ],
+        [
+          'haji|umrah|ziarah|berpuasa|beribadah|bertemu guru spiritual|pemuka agama',
+          'Bisa berkaitan dengan pencarian makna, nilai hidup, atau kebutuhan akan ketenangan.',
+          'biasa',
+        ],
+        [
+          'uang kertas|uang koin|menemukan uang|kehilangan uang|membayar|utang|menang lotre',
+          'Dapat mencerminkan rasa aman, penghargaan diri, pilihan, atau kekhawatiran tentang sumber daya.',
+          'biasa',
+        ],
+        [
+          'berlian|permata|cincin|kalung|perhiasan|harta karun|menemukan harta',
+          'Mungkin mewakili sesuatu yang kamu anggap bernilai, pencapaian, atau rasa percaya diri.',
+          'biasa',
+        ],
+        [
+          'makan nasi|makan bersama|makan sendirian|kelaparan|memasak|dapur|restoran|kue|roti',
+          'Makanan dapat terhubung dengan kenyamanan, kebutuhan, kebersamaan, atau kebiasaan sehari-hari.',
+          'biasa',
+        ],
+        [
+          'apel|pisang|mangga|durian|jeruk|anggur|semangka|sayur|cabai|garam|gula',
+          'Makanan tertentu mungkin punya kenangan atau asosiasi pribadi; pikirkan pengalamanmu dengannya.',
+          'biasa',
+        ],
+        [
+          'minum kopi|minum teh|kopi|teh|susu|minuman|keracunan makanan|makanan basi',
+          'Bisa mengingatkan pada rutinitas, kebutuhan energi, atau sesuatu yang terasa tidak nyaman.',
+          'biasa',
+        ],
+        [
+          'kelas|guru|dosen|murid|belajar|buku|membaca buku|perpustakaan|lulus|wisuda',
+          'Dapat berkaitan dengan proses belajar, evaluasi diri, rasa ingin tahu, atau tanggung jawab.',
+          'biasa',
+        ],
+        [
+          'kantor|pekerjaan|bos|rekan kerja|rapat|dipecat|promosi kerja|wawancara kerja|gaji',
+          'Mungkin mencerminkan tekanan, ambisi, hubungan kerja, atau kebutuhan akan keseimbangan.',
+          'biasa',
+        ],
+        [
+          'menulis|menggambar|melukis|bernyanyi|menari|bermain musik|panggung|konser|bermain gitar',
+          'Bisa mewakili kreativitas, ekspresi diri, atau keinginan untuk didengar dan dilihat.',
+          'biasa',
+        ],
+        [
+          'ponsel|telepon|telepon rusak|pesan|pesan tidak terkirim|internet|komputer|laptop|kamera|foto',
+          'Teknologi dalam mimpi bisa berkaitan dengan komunikasi, privasi, atau kebiasaan sehari-hari.',
+          'biasa',
+        ],
+        [
+          'jam tangan|waktu|waktu berhenti|jam rusak|jam terlambat|kalender|tanggal',
+          'Mungkin mengingatkan pada tenggat, perubahan, atau perhatianmu terhadap waktu.',
+          'biasa',
+        ],
+        [
+          'kartu kredit|kartu identitas|paspor|dokumen|surat|tanda tangan',
+          'Dokumen dan benda pribadi bisa berkaitan dengan identitas, tanggung jawab, atau urusan yang belum selesai.',
+          'biasa',
+        ],
+        [
+          'bayangan diri|wajah berubah|tidak punya wajah|wajah asing|bercermin|foto diri',
+          'Dapat mengajak refleksi tentang identitas, kepercayaan diri, dan cara memandang diri sendiri.',
+          'biasa',
+        ],
+        [
+          'berubah bentuk|berubah menjadi hewan|menjadi orang lain|tidak dikenal diri sendiri|menyamar',
+          'Mungkin berhubungan dengan perubahan peran atau sisi diri yang sedang kamu eksplorasi.',
+          'biasa',
+        ],
+        [
+          'warna merah|warna biru|warna putih|warna hitam|warna hijau|warna kuning|warna ungu|warna emas',
+          'Warna tidak punya arti universal; asosiasi pribadi dan suasana mimpi lebih membantu untuk refleksi.',
+          'biasa',
+        ],
+        [
+          'ombak besar|air pasang|air surut|berenang di laut|menyelam|snorkeling',
+          'Bisa menjadi bahan refleksi tentang kedalaman emosi dan rasa nyaman menghadapi perubahan.',
+          'biasa',
+        ],
+        [
+          'berjalan tanpa alas kaki|sepatu hilang|sepatu baru|sandal|kaus kaki|pakaian baru|baju putih|seragam',
+          'Pakaian dan alas kaki dapat berkaitan dengan kesiapan, identitas, atau kenyamanan dalam suatu peran.',
+          'biasa',
+        ],
+        [
+          'mencari sesuatu|menemukan barang|kehilangan barang|membuka hadiah|mengemas barang|pindah kota',
+          'Dapat mencerminkan perubahan, prioritas, atau sesuatu yang ingin kamu temukan dalam hidup.',
+          'biasa',
+        ],
+        [
+          'bertemu almarhum|berbicara dengan orang meninggal|orang meninggal hidup lagi',
+          'Bisa mengangkat rasa rindu, kenangan, atau hal yang belum sempat disampaikan.',
+          'biasa',
+        ],
+        [
+          'melihat angka|angka berulang|nomor rumah|nomor telepon|angka togel|angka 7|angka 13',
+          'Angka dapat berasal dari ingatan dan asosiasi pribadi; jangan anggap sebagai prediksi keberuntungan.',
+          'biasa',
+        ],
+        [
+          'kiamat|akhir dunia|dunia hancur|serangan alien|alien|piring terbang|meteor jatuh|komet',
+          'Mungkin mencerminkan kekhawatiran besar atau perubahan yang terasa sulit dibayangkan.',
+          'biasa',
+        ],
+        [
+          'terjebak|terkurung|terkunci di ruangan|tidak bisa keluar|terperangkap|ruangan sempit',
+          'Bisa berkaitan dengan merasa terbatas atau membutuhkan lebih banyak ruang dan pilihan.',
+          'buruk',
+        ],
+        [
+          'dilamar|lamaran|mencium|berciuman|berpelukan|berpisah|bercerai',
+          'Dapat mencerminkan kebutuhan akan kedekatan, rasa aman, atau pikiran tentang hubungan.',
+          'biasa',
+        ],
+        [
+          'mendaki gunung|menyeberang|bersepeda jauh|berjalan jauh|berlari jauh',
+          'Perjalanan fisik bisa menjadi refleksi tentang usaha, tujuan, dan energi yang kamu miliki.',
+          'biasa',
+        ],
+        [
+          'menyelam ke laut|menyelam dalam air|hampir tenggelam|menyelamatkan orang tenggelam',
+          'Mungkin menggambarkan cara menghadapi emosi intens atau meminta bantuan ketika kewalahan.',
+          'biasa',
+        ],
+        [
+          'mencuci baju|mandi di sungai|keramas|membersihkan rumah|menyapu|mengepel',
+          'Kegiatan membersihkan dapat mengingatkan pada kebutuhan menyegarkan diri atau merapikan sesuatu.',
+          'biasa',
+        ],
+        [
+          'berkemah|mendaki hutan|tersesat di hutan|berada di pantai|berada di gunung|berada di gua',
+          'Tempat alam dapat menjadi cermin kebutuhan akan petualangan, perlindungan, atau waktu sendiri.',
+          'biasa',
+        ],
+        [
+          'gua|goa|terowongan gelap|sumur|lubang|jurang|tebing|puncak gunung',
+          'Tempat tersembunyi atau tinggi bisa berkaitan dengan rasa ingin tahu, tantangan, atau ketidakpastian.',
+          'biasa',
+        ],
+        [
+          'pengantin|gaun pengantin|menikah dengan mantan|menikah dengan orang asing',
+          'Pernikahan dalam mimpi dapat melambangkan komitmen atau perubahan peran, bukan ramalan jodoh.',
+          'biasa',
+        ],
+        [
+          'diputuskan|ditinggal pasangan|pasangan selingkuh|perselingkuhan|cemburu',
+          'Mungkin mencerminkan kekhawatiran, kebutuhan berkomunikasi, atau pengalaman hubungan.',
+          'biasa',
+        ],
+        [
+          'mencari orang|mencari jalan pulang|tidak menemukan rumah|kehilangan keluarga',
+          'Dapat berkaitan dengan kebutuhan akan arah, rasa aman, atau hubungan dengan orang terdekat.',
+          'biasa',
+        ],
+        [
+          'bertepuk tangan|mendapat penghargaan|menang lomba|kalah lomba|pertandingan|bermain sepak bola|bermain basket',
+          'Mungkin mencerminkan kompetisi, kerja sama, keinginan diakui, atau rasa percaya diri.',
+          'biasa',
+        ],
+        [
+          'menang|juara|kalah|gagal|berhasil|mencapai tujuan|mendapat nilai bagus|nilai buruk',
+          'Mimpi ini bisa mengangkat harapan dan kekhawatiran tentang pencapaian atau penilaian.',
+          'biasa',
+        ],
+        [
+          'mencuri|mencopet|menculik|diculik|disandera|menyandera|ditipu|berbohong',
+          'Dapat berhubungan dengan rasa percaya, batas pribadi, atau takut kehilangan kendali.',
+          'biasa',
+        ],
+        [
+          'ditilang|pemadam kebakaran|evakuasi',
+          'Mungkin mencerminkan kebutuhan akan keselamatan atau perhatian pada aturan dan risiko.',
+          'biasa',
+        ],
+        [
+          'menjadi terkenal|masuk televisi|menjadi viral|berpidato|berbicara di panggung|lupa dialog',
+          'Bisa terkait keinginan mengekspresikan diri atau kecemasan menjadi pusat perhatian.',
+          'biasa',
+        ],
+        [
+          'membaca surat|menerima surat|mengirim surat|surat hilang|membaca pesan rahasia|rahasia terbongkar',
+          'Mungkin berkaitan dengan komunikasi, informasi yang ditunggu, atau hal yang belum terungkap.',
+          'biasa',
+        ],
+        [
+          'bertemu guru|bertemu teman lama|bertemu orang asing|bertemu keluarga|bertemu mantan',
+          'Pertemuan dapat membangkitkan kenangan atau kualitas yang kamu hubungkan dengan orang itu.',
+          'biasa',
+        ],
+        [
+          'mainan|boneka|boneka hidup|bermain ayunan|taman bermain',
+          'Bisa mengingatkan pada kenangan masa kecil, kreativitas, atau kebutuhan akan keceriaan.',
+          'biasa',
+        ],
+        [
+          'bermain game|video game|menonton film|bioskop|menonton berita',
+          'Mimpi dapat mengolah cerita, tontonan, atau pengalaman yang baru saja kamu temui.',
+          'biasa',
+        ],
+        [
+          'berkemas|koper|ransel|tas tertinggal|barang bawaan|perjalanan jauh',
+          'Mungkin berkaitan dengan kesiapan, perubahan, atau hal yang kamu bawa dari masa lalu.',
+          'biasa',
+        ],
+        [
+          'rumah banjir|atap bocor|rumah roboh|renovasi rumah',
+          'Rumah dapat menghubungkan mimpi dengan rasa aman, keluarga, atau perubahan dalam kehidupan pribadi.',
+          'biasa',
+        ],
+        [
+          'membuka pintu|kunci hilang|jendela terbuka|jendela tertutup|masuk rumah',
+          'Bisa menjadi bahan refleksi tentang kesempatan, privasi, dan batas yang kamu rasakan.',
+          'biasa',
+        ],
+        [
+          'berjalan di atas air|air mendidih|air membeku|air berubah warna|minum air laut',
+          'Keadaan air yang tidak biasa bisa mencerminkan emosi atau situasi yang terasa berbeda dari biasanya.',
+          'biasa',
+        ],
+        [
+          'memasak nasi|memasak makanan|makanan gosong|makanan enak|makanan tidak enak|makan buah',
+          'Makanan dalam mimpi dapat terkait kenyamanan, kebutuhan tubuh, atau kenangan bersama seseorang.',
+          'biasa',
+        ],
+        [
+          'musik keras|lagu sedih|lagu bahagia|menari sendiri|menari bersama',
+          'Suara dan musik bisa membawa suasana hati atau kenangan yang ingin kamu perhatikan.',
+          'biasa',
+        ],
+        [
+          'suara tanpa orang|mendengar bisikan|tidak bisa bicara|kehilangan suara|berteriak tanpa suara',
+          'Mungkin mencerminkan kesulitan mengungkapkan sesuatu atau kebutuhan untuk didengarkan.',
+          'biasa',
+        ],
+        [
+          'berjalan di sekolah|kembali ke sekolah|sekolah lama|lupa pelajaran|lupa jawaban|tidak lulus',
+          'Dapat berkaitan dengan evaluasi diri, tekanan belajar, atau pengalaman yang masih membekas.',
+          'biasa',
+        ],
+        [
+          'alarm berbunyi|alarm tidak berbunyi|bangun kesiangan',
+          'Bisa mengangkat kekhawatiran tentang waktu, tanggung jawab, atau perubahan rutinitas.',
+          'biasa',
+        ],
+        [
+          'menjadi kaya|miskin|kehilangan pekerjaan|mendapat pekerjaan|menerima gaji|membayar tagihan',
+          'Mungkin mencerminkan rasa aman, tekanan finansial, atau harapan terkait pekerjaan dan masa depan.',
+          'biasa',
+        ],
+        [
+          'langit cerah|langit merah',
+          'Pemandangan langit dapat membawa rasa kagum, harapan, atau suasana yang kamu alami belakangan.',
+          'biasa',
+        ],
+        [
+          'terbangun di dalam mimpi|mimpi di dalam mimpi|mimpi buruk berulang|mimpi yang sama|mimpi sadar|lucid dream',
+          'Mimpi berulang atau sadar bisa menarik untuk dicatat bersama suasana hati dan kejadian sehari-hari.',
+          'biasa',
+        ],
+        [
+          'tidak bisa bergerak saat tidur|ketindihan|sleep paralysis|terbangun ketakutan',
+          'Pengalaman ini dapat terjadi saat transisi tidur-bangun. Jika sering mengganggu, catat polanya dan pertimbangkan berkonsultasi dengan tenaga kesehatan.',
+          'biasa',
+        ],
+        [
+          'bertemu orang yang sudah meninggal|almarhum tersenyum|almarhum berbicara|mimpi tentang orang tercinta',
+          'Bisa menjadi cara pikiran mengingat dan merindukan seseorang; maknanya sangat personal.',
+          'biasa',
+        ],
+        [
+          'angka tiga|angka sembilan|angka 11|angka 111|angka 222',
+          'Angka mungkin terkait tanggal atau pengalaman pribadi; tidak ada arti universal yang dapat dipastikan.',
+          'biasa',
+        ],
+        [
+          'bayi kembar|anak kembar|dua matahari|dua bulan|dua orang yang sama',
+          'Kemunculan ganda dapat mengingatkan pada pilihan, keseimbangan, atau dua hal yang sedang kamu pikirkan.',
+          'biasa',
+        ],
+        [
+          'makanan basi|makanan beracun|makanan tumpah|minuman tumpah|piring pecah',
+          'Benda rusak atau makanan tidak layak dapat mencerminkan kekecewaan atau rasa tidak nyaman.',
+          'biasa',
+        ],
+        [
+          'membersihkan darah|membuang sampah|sampah menumpuk|rumah berantakan|rumah bersih',
+          'Keadaan ruang dapat menjadi refleksi tentang beban, keteraturan, dan kebutuhan menyegarkan suasana.',
+          'biasa',
+        ],
+        [
+          'mendaki tangga|turun dari gunung|jatuh dari tangga|lift macet|lift jatuh|pintu lift tertutup',
+          'Pergerakan naik-turun dapat mencerminkan proses, hambatan, atau perubahan tanggung jawab.',
+          'biasa',
+        ],
+        [
+          'membunuh ular|membunuh hantu|membunuh monster|membunuh orang jahat|membela diri',
+          'Mungkin menggambarkan usaha menghadapi rasa takut atau mengakhiri konflik; bukan petunjuk untuk bertindak.',
+          'biasa',
+        ],
+      ];
+      for (const [keywords, meaning, category] of extraMeaningGroups) {
+        for (const keyword of keywords.split('|'))
+          meanings[keyword] = [meaning, category];
+      }
+      const $ = (id) => document.getElementById(id);
+      const featureTour = $('featureTour');
+      const tourStage = $('tourStage');
+      const tourStrip = $('tourStrip');
+      const tourSlides = [...tourStrip.querySelectorAll('.tour-slide')];
+      const tourDots = [...document.querySelectorAll('#tourDots .tour-dot')];
+      const themeToggle = $('theme-toggle');
+      function setTheme(theme) {
+        const nextTheme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = nextTheme;
+        themeToggle.setAttribute(
+          'aria-pressed',
+          nextTheme === 'dark' ? 'true' : 'false',
+        );
+        themeToggle.setAttribute(
+          'aria-label',
+          nextTheme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap',
+        );
+        $('[data-theme-label]').textContent =
+          nextTheme === 'dark' ? 'Mode terang' : 'Mode gelap';
+      }
+      setTheme(document.documentElement.dataset.theme || 'light');
+      themeToggle.addEventListener('click', () => {
+        const nextTheme =
+          document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(nextTheme);
+        try {
+          localStorage.setItem('memory-of-dreams-theme', nextTheme);
+        } catch {}
+      });
+      let tourIndex = 0;
+      let tourTargetIndex = 0;
+      let tourWheelDelta = 0;
+      let tourWheelTimer;
+      let tourScrollTimer;
+      function updateTour() {
+        const width = tourStage.clientWidth || window.innerWidth;
+        tourIndex = Math.max(
+          0,
+          Math.min(
+            tourSlides.length - 1,
+            Math.round(tourStrip.scrollLeft / width),
+          ),
+        );
+        tourSlides.forEach((slide, i) =>
+          slide.classList.toggle('active', i === tourIndex),
+        );
+        $('tourPrev').disabled = tourTargetIndex === 0;
+        $('tourNext').disabled = tourTargetIndex === tourSlides.length - 1;
+        tourDots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === tourIndex);
+          dot.setAttribute('aria-current', i === tourIndex ? 'step' : 'false');
+        });
+      }
+      function goToTourPage(index, instant = false) {
+        const next = Math.max(0, Math.min(tourSlides.length - 1, index));
+        const width = tourStage.clientWidth || window.innerWidth;
+        tourTargetIndex = next;
+        if (instant) {
+          tourStrip.scrollLeft = next * width;
+          updateTour();
+        } else {
+          tourStrip.scrollTo({ left: next * width, behavior: 'smooth' });
+        }
+      }
+      function openFeatureTour() {
+        featureTour.classList.add('open');
+        featureTour.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        goToTourPage(0, true);
+        tourStrip.focus({ preventScroll: true });
+      }
+      function closeFeatureTour() {
+        featureTour.classList.remove('open');
+        featureTour.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        try {
+          localStorage.setItem('memory-of-dreams-intro-v5', 'seen');
+        } catch {}
+        $('tourBtn').focus({ preventScroll: true });
+      }
+      tourStrip.addEventListener(
+        'scroll',
+        () => {
+          requestAnimationFrame(updateTour);
+          clearTimeout(tourScrollTimer);
+          tourScrollTimer = setTimeout(() => {
+            tourTargetIndex = tourIndex;
+            updateTour();
+          }, 140);
+        },
+        { passive: true },
+      );
+      $('tourPrev').addEventListener('click', () =>
+        goToTourPage(tourTargetIndex - 1),
+      );
+      $('tourNext').addEventListener('click', () =>
+        goToTourPage(tourTargetIndex + 1),
+      );
+      tourDots.forEach((dot, i) =>
+        dot.addEventListener('click', () => goToTourPage(i)),
+      );
+      featureTour
+        .querySelectorAll('[data-tour-close]')
+        .forEach((button) =>
+          button.addEventListener('click', closeFeatureTour),
+        );
+      $('tourBtn').addEventListener('click', openFeatureTour);
+      $('heroTourBtn').addEventListener('click', openFeatureTour);
+      $('footerTourBtn').addEventListener('click', openFeatureTour);
+      featureTour.addEventListener(
+        'wheel',
+        (e) => {
+          const delta =
+            Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          if (!delta) return;
+          e.preventDefault();
+          tourWheelDelta += delta;
+          clearTimeout(tourWheelTimer);
+          tourWheelTimer = setTimeout(() => {
+            const gesture = tourWheelDelta;
+            tourWheelDelta = 0;
+            if (Math.abs(gesture) >= 12)
+              goToTourPage(tourTargetIndex + (gesture > 0 ? 1 : -1));
+          }, 120);
+        },
+        { passive: false },
+      );
+      featureTour.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          goToTourPage(tourTargetIndex + 1);
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          goToTourPage(tourTargetIndex - 1);
+        }
+        if (e.key === 'Escape') closeFeatureTour();
+      });
+      window.addEventListener('resize', () => goToTourPage(tourIndex, true));
+      let dreams = loadDreams();
+      function loadDreams() {
+        try {
+          const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          return Array.isArray(d) ? d.filter((x) => x && x.id && x.story) : [];
+        } catch {
+          return [];
+        }
+      }
+      function persist() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dreams));
+      }
+      function localToday() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function escapeHtml(s = '') {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              '&': '&amp;',
+              '<': '&lt;',
+              '>': '&gt;',
+              '"': '&quot;',
+              "'": '&#39;',
+            })[c],
+        );
+      }
+      function friendlyDate(s) {
+        if (!s) return 'Tanggal tidak diketahui';
+        const d = new Date(s + 'T00:00:00');
+        return Number.isNaN(+d)
+          ? s
+          : new Intl.DateTimeFormat('id-ID', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            }).format(d);
+      }
+      function showToast(msg) {
+        $('toast').textContent = msg;
+        $('toast').classList.add('show');
+        setTimeout(() => $('toast').classList.remove('show'), 2300);
+      }
+      function render() {
+        const q = $('search').value.trim().toLowerCase();
+        const rows = dreams
+          .filter((d) => (d.story + ' ' + d.name).toLowerCase().includes(q))
+          .sort((a, b) => b.date.localeCompare(a.date));
+        $('count').textContent =
+          `${dreams.length} ${dreams.length === 1 ? 'mimpi' : 'mimpi'}`;
+        const list = $('dreamList');
+        if (!rows.length) {
+          list.innerHTML = `<div class="empty"><span>${dreams.length ? '🔎' : '🌌'}</span>${dreams.length ? 'Belum ada cerita yang cocok.' : 'Belum ada mimpi tersimpan.'}<br>${dreams.length ? 'Coba kata pencarian lain.' : 'Yuk, catat mimpi pertamamu!'}</div>`;
+          return;
+        }
+        list.innerHTML = rows
+          .map(
+            (d) =>
+              `<article class="dream-card"><div class="dream-meta"><span>📅 ${escapeHtml(friendlyDate(d.date))}</span><span>oleh ${escapeHtml(d.name)}</span></div><h3>${escapeHtml(d.story)}</h3><div class="card-actions"><button data-action="meaning" data-id="${escapeHtml(d.id)}">🔮 Tafsir</button><button data-action="edit" data-id="${escapeHtml(d.id)}">✏️ Ubah</button><button class="delete" data-action="delete" data-id="${escapeHtml(d.id)}">Hapus</button></div></article>`,
+          )
+          .join('');
+      }
+      function resetForm() {
+        $('dreamForm').reset();
+        $('dreamId').value = '';
+        $('date').value = localToday();
+        $('formTitle').textContent = 'Mimpi apa yang kamu ingat?';
+        $('saveBtn').textContent = 'Simpan ke jurnal ✨';
+        $('cancelEdit').hidden = true;
+      }
+      function beginEdit(d) {
+        $('dreamId').value = d.id;
+        $('name').value = d.name;
+        $('date').value = d.date;
+        $('story').value = d.story;
+        $('formTitle').textContent = 'Ubah ceritamu';
+        $('saveBtn').textContent = 'Simpan perubahan';
+        $('cancelEdit').hidden = false;
+        $('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('name').focus({ preventScroll: true });
+      }
+      $('date').value = localToday();
+      render();
+      $('dreamForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = $('dreamId').value;
+        const item = {
+          id: id || crypto.randomUUID(),
+          name: $('name').value.trim(),
+          date: $('date').value,
+          story: $('story').value.trim(),
+        };
+        if (!item.name || !item.date || !item.story) return;
+        if (id) {
+          dreams = dreams.map((d) => (d.id === id ? item : d));
+          showToast('Catatan berhasil diperbarui ✨');
+        } else {
+          dreams.push(item);
+          showToast('Mimpi tersimpan di jurnal ✨');
+        }
+        persist();
+        render();
+        resetForm();
+      });
+      $('cancelEdit').addEventListener('click', resetForm);
+      $('search').addEventListener('input', render);
+      $('startBtn').addEventListener('click', () => {
+        $('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => $('name').focus({ preventScroll: true }), 220);
+      });
+      $('dreamList').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-action]');
+        if (!b) return;
+        const d = dreams.find((x) => x.id === b.dataset.id);
+        if (!d) return;
+        if (b.dataset.action === 'edit') beginEdit(d);
+        if (b.dataset.action === 'delete') {
+          if (confirm('Hapus catatan mimpi ini?')) {
+            dreams = dreams.filter((x) => x.id !== d.id);
+            persist();
+            render();
+            showToast('Catatan mimpi dihapus');
+          }
+        }
+        if (b.dataset.action === 'meaning') {
+          const text = d.story.toLowerCase();
+          let match = Object.keys(meanings)
+            .sort((a, b) => b.length - a.length)
+            .find((k) => text.includes(k));
+          const [meaning, category] = match
+            ? meanings[match]
+            : [
+                'Belum ada kata kunci yang cocok. Kamu bisa menjadikan mimpi ini bahan refleksi tentang perasaanmu saat ini.',
+                'biasa',
+              ];
+          $('meaningStory').textContent = d.story;
+          $('meaningText').textContent = meaning;
+          $('meaningCategory').textContent =
+            category === 'indah'
+              ? '🌟 Mimpi indah'
+              : category === 'buruk'
+                ? '🌧️ Mimpi menantang'
+                : '☁️ Mimpi biasa';
+          $('meaningDialog').showModal();
+        }
+      });
+      document
+        .querySelectorAll('[data-close]')
+        .forEach((b) =>
+          b.addEventListener('click', () => b.closest('dialog').close()),
+        );
+      document.querySelectorAll('dialog').forEach((d) =>
+        d.addEventListener('click', (e) => {
+          if (e.target === d) d.close();
+        }),
+      );
+      $('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(dreams, null, 2)], {
+          type: 'application/json',
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'memory-of-dreams.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Salinan jurnal berhasil diunduh');
+      });
+      $('importBtn').addEventListener('click', () => $('importFile').click());
+      $('importFile').addEventListener('change', async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+          const data = JSON.parse(await f.text());
+          if (
+            !Array.isArray(data) ||
+            data.some((d) => !d.name || !d.story || !d.date)
+          )
+            throw Error();
+          const normalized = data.map((d) => ({
+            id: d.id || crypto.randomUUID(),
+            name: String(d.name),
+            story: String(d.story),
+            date: String(d.date),
+          }));
+          if (
+            confirm(
+              `Impor ${normalized.length} catatan? Jurnal di perangkat ini akan digantikan.`,
+            )
+          ) {
+            dreams = normalized;
+            persist();
+            render();
+            showToast('Jurnal berhasil dipulihkan');
+          }
+        } catch {
+          showToast('File tidak valid. Pilih file ekspor Memory of Dreams.');
+        }
+        e.target.value = '';
+      });
+    </script>
+  </body>
 </html>
