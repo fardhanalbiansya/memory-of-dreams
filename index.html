@@ -3,8 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f2ff">
+  <meta name="theme-color" content="#ffffff">
   <title>Memory of Dreams — Jurnal Mimpi</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('memory-of-dreams-theme');
+      const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = savedTheme || (prefersDark ? 'dark' : 'light');
+    } catch { document.documentElement.dataset.theme = 'light'; }
+  </script>
   <style>
     :root{--ink:#292642;--muted:#77748d;--paper:#fff;--bg:#f7f5fc;--purple:#7658cf;--purple-dark:#6042b7;--lav:#eee9ff;--line:#ece9f4;--pink:#ffe9f0;--shadow:0 14px 40px #38286712}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}button,input,textarea{font:inherit}button{cursor:pointer}
@@ -42,6 +49,153 @@
     .tour-strip::-webkit-scrollbar{display:none}.tour-strip.dragging{cursor:grabbing}
     .tour-sky{width:400%}.tour-slide{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always}
     @media(prefers-reduced-motion:reduce){.tour-strip{scroll-behavior:auto}}
+
+    /* Main layout follows the clean, editorial reference while retaining the journal UI. */
+    :root{color-scheme:light;--ink:#171717;--muted:#6b6b6b;--paper:#fff;--bg:#fff;--line:#e4e4e4;--line-dark:#cfcfcf;--accent:#262626;--accent-dark:#111;--accent-soft:#f0f0f0;--soft:#f5f5f5;--shadow:0 8px 25px rgba(0,0,0,.045);--art-halo:#f5f5f5;--art-line:#cfcfcf;--art-ink:#303030;--art-accent:#d8d8d8;--art-cloud:#fff;--art-paper:#fff}
+    html[data-theme="dark"]{color-scheme:dark;--ink:#eef0f4;--muted:#aeb2bc;--paper:#191b21;--bg:#111318;--line:#383b45;--line-dark:#50545e;--accent:#e5e7eb;--accent-dark:#fff;--accent-soft:#292c34;--soft:#252831;--shadow:0 8px 25px rgba(0,0,0,.22);--art-halo:#20232a;--art-line:#555a65;--art-ink:#e2e4e9;--art-accent:#686d79;--art-cloud:#252831;--art-paper:#20232a}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+    html::-webkit-scrollbar{display:none;width:0;height:0}
+    body{min-height:100vh;margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .25s ease,color .25s ease}
+    body.tutorial-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(0,0,0,.23);outline-offset:3px}
+    .app{width:100%;max-width:none;min-height:100vh;margin:0;padding:0 clamp(18px,4vw,64px) 70px;background:var(--bg)}
+    .site-header{min-height:78px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:22px;border-bottom:1px solid var(--line)}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:700;letter-spacing:-.65px;white-space:nowrap}
+    .brand-mark{display:inline-flex;width:25px;height:25px;align-items:center;justify-content:center;color:var(--accent)}
+    .brand-mark svg{width:100%;height:100%}
+    .brand-light{color:var(--accent);font-weight:500}
+    .main-nav{grid-column:2;display:flex;align-items:center;justify-self:center;gap:31px}
+    .main-nav a,.main-nav button,.footer-nav a,.footer-nav button{padding:0;border:0;color:var(--muted);background:transparent;font-size:13px;cursor:pointer;transition:color .18s ease}
+    .main-nav a:hover,.main-nav button:hover,.footer-nav a:hover,.footer-nav button:hover{color:var(--ink)}
+    .header-actions{grid-column:3;display:flex;align-items:center;justify-self:end;gap:9px}
+    .theme-toggle{position:relative;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px 0 36px;border:1px solid var(--line-dark);border-radius:999px;color:var(--ink);background:transparent;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+    .theme-toggle:hover{background:var(--soft)}
+    .theme-icon{position:absolute;top:50%;left:12px;width:16px;height:16px;transform:translateY(-50%);opacity:0;pointer-events:none}
+    .theme-icon[data-theme-icon="moon"]{opacity:1}
+    html[data-theme="dark"] .theme-icon[data-theme-icon="moon"]{opacity:0}
+    html[data-theme="dark"] .theme-icon[data-theme-icon="sun"]{opacity:1}
+    .icon-btn{min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;border:1px solid var(--line-dark);border-radius:999px;color:var(--ink);background:transparent;font-size:12px;font-weight:600;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+    .icon-btn:hover{background:var(--soft);transform:translateY(-1px)}
+    .icon-btn>span:first-child{font-size:16px;line-height:1}
+    .hero{min-height:458px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px;padding:38px 0 37px;background:transparent;border:0;border-radius:0;margin:0;position:relative;overflow:visible}
+    .hero:after{content:none}
+    .hero-copy{position:relative;z-index:1;padding:8px 0 10px}
+    .eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 20px;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:1.2px}
+    .eyebrow-dot{width:7px;height:7px;flex:0 0 7px;background:var(--accent);border-radius:50%}
+    .hero h1{max-width:700px;margin:0;color:var(--ink);font-size:clamp(42px,5vw,61px);line-height:.99;font-weight:500;letter-spacing:-3.6px}
+    .hero-description{max-width:520px;margin:20px 0 25px;color:var(--muted);font-size:16px;line-height:1.7}
+    .hero-actions{display:flex;align-items:center;gap:10px}
+    .button{min-height:47px;padding:0 19px;display:inline-flex;justify-content:center;align-items:center;gap:18px;border:1px solid transparent;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+    .button:hover{transform:translateY(-1px)}
+    .button-dark{color:#fff;background:var(--accent);border-color:var(--accent)}
+    .button-dark:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+    .button-quiet{color:var(--ink);background:var(--soft)}
+    .button-quiet:hover{background:var(--accent-soft)}
+    .hero-caption{display:flex;align-items:center;gap:8px;margin:25px 0 0;color:var(--muted);font-size:12px}
+    .caption-mark{width:18px;height:18px;display:inline-grid;place-items:center;border:1px solid var(--line-dark);border-radius:50%;color:var(--accent);font-size:10px}
+    .hero-art{min-width:0;position:relative;display:grid;place-items:center;min-height:380px;background:transparent}
+    .dream-artwork{display:block;width:min(100%,620px);height:auto;overflow:visible}
+    .art-label{position:absolute;display:flex;align-items:center;gap:9px;color:#999;font-size:8px;font-weight:700;letter-spacing:1.1px}
+    .art-label-top{top:18%;right:4%}
+    .art-label-bottom{bottom:10%;left:2%}
+    .capabilities{display:flex;min-height:130px;flex-direction:column;justify-content:center;gap:16px;padding:18px 25px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+    .capabilities>p{width:100%;margin:0;color:var(--muted);font-size:13px;text-align:center}
+    .capability-list{width:min(100%,1160px);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(24px,5.5vw,72px);transform:translateY(4px)}
+    .capability{display:inline-flex;align-items:center;justify-self:center;gap:10px;padding:7px 12px 7px 8px;border-radius:999px;color:var(--muted);background:var(--paper);font-size:14px;font-weight:600;letter-spacing:-.15px;transition:background .18s ease,color .18s ease,transform .18s ease}
+    .capability:hover{color:var(--ink);transform:translateY(-2px)}
+    .capability-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--ink);background:var(--paper);font-size:18px}
+    .tools-section{padding:86px 0 24px}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:27px;scroll-margin-top:24px}
+    .section-heading .eyebrow{margin-bottom:13px}
+    .section-heading h2{max-width:720px;margin:0;font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-1.3px}
+    .section-intro{max-width:350px;margin:0 0 2px;color:var(--muted);font-size:14px;line-height:1.7}
+    .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start}
+    .panel{min-width:0;padding:29px 30px 28px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:var(--shadow)}
+    .form-panel{grid-row:auto}
+    .card-kicker{margin:0 0 12px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.15px}
+    .form-panel h2,.section-head h2{margin:0;color:var(--ink);font-size:22px;line-height:1.2;letter-spacing:-.55px}
+    .form-panel>p:not(.card-kicker){margin:8px 0 23px;color:var(--muted);font-size:13px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+    .section-head .card-kicker{margin-bottom:9px}
+    .count{padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}
+    .search-label,.field label{display:block;margin-bottom:7px;color:var(--ink);font-size:12px;font-weight:600}
+    .search-label{margin-top:0}
+    .search{width:100%;min-height:44px;margin:0 0 16px;padding:11px 13px;border:1px solid var(--line-dark);border-radius:7px;color:var(--ink);background:var(--paper);outline:none;font-size:13px}
+    .search::placeholder,.field input::placeholder,.field textarea::placeholder{color:#a1a1a1}
+    .field{margin-bottom:17px}
+    .field label{margin-bottom:7px}
+    .field input,.field textarea{display:block;width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line-dark);border-radius:7px;color:var(--ink);background:var(--paper);outline:none;font-size:13px;transition:border-color .18s ease,box-shadow .18s ease}
+    .field textarea{min-height:130px;resize:vertical;line-height:1.6}
+    .field input:focus,.field textarea:focus,.search:focus{border-color:#777;box-shadow:0 0 0 3px rgba(0,0,0,.07)}
+    .hint{margin-top:6px;color:var(--muted);font-size:11px;line-height:1.5}
+    .primary{min-height:44px;padding:0 16px;border:1px solid var(--accent);border-radius:6px;color:#fff;background:var(--accent);font-size:13px;font-weight:600;cursor:pointer;box-shadow:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+    .primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+    .primary.full,.secondary.full{width:100%}
+    .secondary{min-height:42px;padding:0 14px;border:1px solid var(--line-dark);border-radius:6px;color:var(--ink);background:var(--paper);font-size:12px;font-weight:600;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+    .secondary:hover{border-color:var(--ink);background:var(--soft)}
+    .privacy{display:flex;gap:9px;align-items:flex-start;margin-top:17px;padding:13px;border:1px solid var(--line);border-radius:8px;color:var(--muted);background:var(--soft);font-size:12px}
+    .privacy>b,.privacy b{color:var(--ink)}
+    .dream-list{display:grid;gap:10px}
+    .dream-card{padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--paper);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    .dream-card:hover{border-color:var(--line-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.04)}
+    .dream-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+    .dream-card h3{margin:10px 0 5px;color:var(--ink);font-size:14px;line-height:1.55;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+    .dream-card .owner{color:var(--muted);font-size:12px}
+    .card-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+    .card-actions button{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:var(--paper);font-size:11px;font-weight:600;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+    .card-actions button:hover{border-color:var(--line-dark);background:var(--soft)}
+    .card-actions .delete{color:#8f3b44;background:transparent}
+    .empty{padding:36px 14px;color:var(--muted);font-size:13px;text-align:center}
+    .empty span{display:block;margin-bottom:8px;font-size:32px}
+    .site-footer{margin-top:32px;padding:48px clamp(18px,4vw,64px) 22px;color:#dedede;background:#111}
+    .footer-inner{max-width:1440px;margin:0 auto}
+    .footer-top{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:28px;border-bottom:1px solid #343434}
+    .footer-brand{color:#fff}
+    .footer-brand .brand-light{color:#c9c9c9}
+    .footer-identity>p{margin:10px 0 0;color:#999;font-size:12px}
+    .footer-nav{display:flex;flex-wrap:wrap;gap:24px}
+    .footer-nav a,.footer-nav button{color:#c5c5c5;font-size:12px}
+    .footer-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:25px 0 22px}
+    .footer-column h2{margin:0 0 10px;color:#fff;font-size:12px;font-weight:600}
+    .footer-column p,.footer-column a,.footer-column button{display:block;margin:0 0 7px;padding:0;border:0;color:#999;background:transparent;font-size:11px;line-height:1.7;text-align:left}
+    .footer-column a:hover,.footer-column button:hover{color:#fff;cursor:pointer}
+    .footer-note{margin:0;padding-top:16px;border-top:1px solid #343434;color:#777;font-size:10px}
+    .toast{position:fixed;z-index:40;bottom:22px;left:50%;padding:11px 17px;border-radius:6px;color:#fff;background:#222;box-shadow:0 12px 28px rgba(0,0,0,.2);pointer-events:none;opacity:0;transform:translate(-50%,20px);transition:opacity .2s ease,transform .2s ease}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    dialog{width:min(520px,calc(100% - 28px));padding:0;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--paper);box-shadow:0 24px 90px rgba(0,0,0,.2)}
+    dialog::backdrop{background:rgba(15,15,18,.42);backdrop-filter:blur(3px)}
+    .modal{padding:24px}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .modal-head h2{margin:0;font-size:20px}
+    .close{width:35px;height:35px;border:1px solid var(--line);border-radius:50%;color:var(--ink);background:var(--soft);font-size:19px;cursor:pointer}
+    .meaning{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+    .meaning p{margin:6px 0}
+    .badge{display:inline-flex;padding:4px 10px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:var(--paper);font-size:11px;font-weight:700}
+    .modal-note{color:var(--muted);font-size:12px}
+    html[data-theme="dark"] body,html[data-theme="dark"] .app{background:var(--bg)}
+    html[data-theme="dark"] .site-header{border-color:var(--line)}
+    html[data-theme="dark"] .hero-description,html[data-theme="dark"] .section-intro,html[data-theme="dark"] .form-panel>p:not(.card-kicker){color:var(--muted)}
+    html[data-theme="dark"] .capabilities{border-color:var(--line);background:#191b21}
+    html[data-theme="dark"] .capability{color:#c7c9d0}
+    html[data-theme="dark"] .panel,html[data-theme="dark"] .dream-card{background:var(--paper)}
+    html[data-theme="dark"] .field input,html[data-theme="dark"] .field textarea,html[data-theme="dark"] .search{border-color:#454954;background:#20232a}
+    html[data-theme="dark"] .field input:focus,html[data-theme="dark"] .field textarea:focus,html[data-theme="dark"] .search:focus{border-color:#8a8f9c;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+    html[data-theme="dark"] .privacy{border-color:var(--line);background:#20232a}
+    html[data-theme="dark"] .count,html[data-theme="dark"] .card-actions button,html[data-theme="dark"] .secondary{border-color:#454954;background:#20232a;color:#e8eaf0}
+    html[data-theme="dark"] .primary{border-color:#e5e7eb;color:#171717;background:#e5e7eb}
+    html[data-theme="dark"] .primary:hover{background:#fff}
+    html[data-theme="dark"] .card-actions .delete{color:#f2b8bd}
+    html[data-theme="dark"] .site-footer{background:#0d0f13}
+    html[data-theme="dark"] .close{border-color:var(--line);background:#242730}
+    html[data-theme="dark"] ::selection{color:#121419;background:#c1c8d5}
+    @media(max-width:1050px){.site-header{grid-template-columns:minmax(0,1fr) auto}.main-nav{grid-column:1/-1;grid-row:2;padding:0 0 13px}.header-actions{grid-column:2;grid-row:1}.hero{grid-template-columns:1.05fr .95fr}.hero h1{font-size:clamp(42px,6vw,56px)}.layout{grid-template-columns:1fr 1fr}.panel{padding:24px}}
+    @media(max-width:760px){.app{padding-inline:20px}.site-header{min-height:0;padding:16px 0 0;grid-template-columns:minmax(0,1fr) auto;gap:12px}.main-nav{grid-column:1/-1;grid-row:2;justify-self:start;gap:25px;padding:3px 0 14px}.header-actions{grid-column:2;grid-row:1;gap:6px}.icon-btn{padding:0 9px}.icon-btn .label{display:none}.theme-toggle{width:40px;min-height:38px;padding:0}.theme-icon{left:11px}.theme-toggle-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.hero{min-height:0;grid-template-columns:1fr;gap:0;padding:54px 0 30px}.hero-copy{padding:0}.hero h1{max-width:600px;font-size:clamp(43px,10vw,58px);letter-spacing:-2.8px}.hero-description{max-width:560px;margin:18px 0 22px;font-size:15px}.hero-art{min-height:300px;grid-row:2}.dream-artwork{width:min(100%,470px)}.art-label-top{top:13%;right:5%}.art-label-bottom{bottom:8%;left:6%}.capabilities{padding:18px 16px}.capability-list{grid-template-columns:1fr;gap:5px;transform:none}.capability{justify-self:start;font-size:13px}.capability-icon{width:30px;height:30px;flex-basis:30px}.tools-section{padding:62px 0 20px}.section-heading{display:block;margin-bottom:20px}.section-heading h2{font-size:30px}.section-intro{margin-top:12px}.layout{grid-template-columns:1fr;gap:14px}.panel{padding:22px}.list-panel{grid-row:auto}.footer-top{align-items:flex-start;flex-direction:column}.footer-nav{gap:18px}.footer-columns{grid-template-columns:1fr 1fr;gap:20px}}
+    @media(max-width:480px){.app{padding-inline:16px}.brand{font-size:15px;gap:7px}.brand-mark{width:22px;height:22px}.header-actions{gap:5px}.icon-btn{min-height:34px;padding:0 8px;font-size:11px}.theme-toggle{width:36px;min-height:34px}.theme-icon{left:9px}.main-nav{gap:19px}.main-nav a,.main-nav button{font-size:12px}.hero{padding-top:42px}.hero h1{font-size:43px}.hero-actions{align-items:stretch;flex-wrap:wrap}.button{min-height:44px;padding:0 14px;gap:10px;font-size:12px}.hero-art{min-height:250px}.capabilities>p{font-size:12px}.capability-list{gap:3px}.tools-section{padding-top:50px}.section-heading h2{font-size:27px}.panel{padding:18px}.section-head{align-items:flex-start}.form-panel h2,.section-head h2{font-size:19px}.footer-columns{grid-template-columns:1fr}.site-footer{padding:35px 18px 20px}.footer-nav{display:grid;gap:10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.icon-btn,.theme-toggle,.dream-card{transition:none}}
   </style>
 </head>
 <body>
@@ -61,43 +215,106 @@
     <div class="tour-dots" id="tourDots" aria-label="Pilih halaman"><button class="tour-dot active" aria-label="Halaman 1"></button><button class="tour-dot" aria-label="Halaman 2"></button><button class="tour-dot" aria-label="Halaman 3"></button><button class="tour-dot" aria-label="Halaman 4"></button></div>
     <div class="tour-help">Geser, scroll, atau tekan tombol panah</div>
   </section>
-  <main class="app">
-    <header class="topbar">
-      <div class="brand"><div class="brand-icon">🌙</div><span>Memory of Dreams</span></div>
-      <div class="top-actions">
-        <button class="icon-btn" id="tourBtn" title="Lihat perkenalan fitur" aria-label="Lihat perkenalan fitur">✨ <span class="label">Perkenalan</span></button>
-        <button class="icon-btn" id="exportBtn" title="Unduh salinan jurnal">⬇️ <span class="label">Ekspor</span></button>
-        <button class="icon-btn" id="importBtn" title="Pulihkan jurnal dari file">⬆️ <span class="label">Impor</span></button>
+  <main class="app" id="beranda">
+    <header class="site-header">
+      <a class="brand" href="#beranda" aria-label="Memory of Dreams, beranda">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M21.8 5.4a11 11 0 1 0 5 20.3A12.8 12.8 0 0 1 21.8 5.4Z" stroke="currentColor" stroke-width="1.8"/><path d="m10 8 .8 2.2L13 11l-2.2.8L10 14l-.8-2.2L7 11l2.2-.8L10 8Zm14 9 .6 1.5 1.4.5-1.4.6L24 21l-.6-1.4L22 19l1.4-.5L24 17Z" fill="currentColor"/></svg></span>
+        <span>Memory <span class="brand-light">of Dreams</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#alat">Jurnal</a>
+        <button id="tourBtn" type="button" aria-haspopup="dialog" aria-controls="featureTour">Cara kerja</button>
+        <a href="#tentang">Tentang</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
+          <svg class="theme-icon" data-theme-icon="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.3A8.8 8.8 0 0 1 8.7 3.8 8.9 8.9 0 1 0 20.2 15.3Z" fill="currentColor"/></svg>
+          <svg class="theme-icon" data-theme-icon="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="theme-toggle-label" data-theme-label>Mode gelap</span>
+        </button>
+        <button class="icon-btn" id="exportBtn" type="button" title="Unduh salinan jurnal"><span aria-hidden="true">↓</span><span class="label">Ekspor</span></button>
+        <button class="icon-btn" id="importBtn" type="button" title="Pulihkan jurnal dari file"><span aria-hidden="true">↑</span><span class="label">Impor</span></button>
         <input id="importFile" type="file" accept="application/json,.json" hidden>
       </div>
     </header>
-    <section class="hero">
-      <div class="eyebrow">Ruang kecil untuk cerita besarmu</div>
-      <h1>Simpan mimpimu,<br>kenali dirimu. ✨</h1>
-      <p>Catat hal-hal yang kamu alami saat tidur dan lihat kembali kapan saja. Semua jurnal tersimpan di perangkatmu.</p>
-      <button class="primary" id="startBtn">＋ Tulis mimpi</button>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> RUANG KECIL UNTUK CERITA BESARMU</p>
+        <h1 id="hero-title">Setiap mimpi<br>punya ceritanya.</h1>
+        <p class="hero-description">Simpan potongan cerita dari tidurmu, temukan kembali kapan saja, dan kenali hal-hal yang terasa penting bagimu.</p>
+        <div class="hero-actions">
+          <button class="button button-dark" id="startBtn" type="button">Tulis mimpi <span aria-hidden="true">→</span></button>
+          <button class="button button-quiet" id="heroTourBtn" type="button">Pelajari caranya</button>
+        </div>
+        <p class="hero-caption"><span class="caption-mark" aria-hidden="true">✓</span> Jurnal tersimpan di browser pada perangkatmu.</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustrasi bulan, bintang, dan buku jurnal terbuka">
+        <span class="art-label art-label-top">SLEEP • REMEMBER</span>
+        <svg class="dream-artwork" viewBox="0 0 540 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="284" cy="186" r="142" fill="var(--art-halo)"/>
+          <circle cx="284" cy="186" r="126" stroke="var(--art-line)" stroke-dasharray="2 8"/>
+          <path d="M379 88a61 61 0 0 1-80 82 62 62 0 1 0 80-82Z" fill="var(--art-accent)"/>
+          <path d="m193 92 5 13 13 5-13 5-5 13-5-13-13-5 13-5 5-13Zm193 131 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="var(--art-ink)"/>
+          <circle cx="169" cy="168" r="3" fill="var(--art-ink)"/><circle cx="409" cy="145" r="3" fill="var(--art-ink)"/><circle cx="246" cy="70" r="2.5" fill="var(--art-ink)"/>
+          <path d="M126 230c12-17 36-17 48 0 4-21 32-30 48-14 11 11 10 28-1 39H136c-14-4-19-15-10-25Z" fill="var(--art-cloud)" stroke="var(--art-line)" stroke-width="1.5"/>
+          <path d="M200 264c24-15 47-18 74-7 26-11 50-8 74 7v58c-25-12-50-13-74-2-24-11-49-10-74 2v-58Z" fill="var(--art-paper)" stroke="var(--art-ink)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M274 258v56m-57-39c15-5 29-5 43 1m-43 13c15-5 29-5 43 1m29-15c14-6 28-6 43-1m-43 15c14-6 28-6 43-1" stroke="var(--art-line)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M216 342c36 8 80 8 116 0" stroke="var(--art-line)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="art-label art-label-bottom">MEMORY OF DREAMS</span>
+      </div>
     </section>
-    <div class="layout">
-      <section class="panel list-panel">
-        <div class="section-head"><h2>Jurnal mimpimu</h2><span class="count" id="count">0 mimpi</span></div>
-        <input class="search" id="search" type="search" placeholder="Cari cerita atau nama..." aria-label="Cari jurnal mimpi">
-        <div class="dream-list" id="dreamList"></div>
-      </section>
-      <section class="panel form-panel" id="formPanel">
-        <h2 id="formTitle">Mimpi apa yang kamu ingat?</h2>
-        <p>Tulis sebebasnya. Catatan ini hanya untukmu.</p>
-        <form id="dreamForm">
-          <input type="hidden" id="dreamId">
-          <div class="field"><label for="name">Namamu</label><input id="name" maxlength="60" placeholder="Contoh: Rani" required></div>
-          <div class="field"><label for="date">Tanggal mimpi</label><input id="date" type="date" required><div class="hint">Tanggal hari ini terisi otomatis, bisa kamu ubah.</div></div>
-          <div class="field"><label for="story">Ceritakan mimpimu</label><textarea id="story" maxlength="2000" placeholder="Apa yang terjadi dalam mimpimu?" required></textarea><div class="hint">Maksimal 2.000 karakter.</div></div>
-          <button class="primary full" id="saveBtn" type="submit">Simpan ke jurnal ✨</button>
-          <button class="secondary full" id="cancelEdit" type="button" hidden style="margin-top:8px">Batal mengubah</button>
-        </form>
-        <div class="privacy"><span>🔒</span><span><b>Privat di perangkatmu.</b> Jurnal disimpan di browser ini dan tidak dikirim ke server.</span></div>
-      </section>
-    </div>
+    <section class="capabilities" aria-label="Fitur Memory of Dreams">
+      <p>Mimpi yang dicatat lebih mudah diingat dan direnungkan.</p>
+      <div class="capability-list">
+        <span class="capability"><span class="capability-icon" aria-hidden="true">✎</span><span>Catat cerita dan tanggalnya</span></span>
+        <span class="capability"><span class="capability-icon" aria-hidden="true">⌕</span><span>Cari jurnal kapan saja</span></span>
+        <span class="capability"><span class="capability-icon" aria-hidden="true">✧</span><span>Jelajahi ruang tafsir</span></span>
+      </div>
+    </section>
+    <section class="tools-section" aria-labelledby="tools-title">
+      <div class="section-heading" id="alat">
+        <div><p class="eyebrow"><span class="eyebrow-dot"></span> JURNAL PRIBADI</p><h2 id="tools-title">Kenang kembali cerita dalam tidurmu.</h2></div>
+        <p class="section-intro">Tulis yang kamu ingat, lalu simpan untuk dibaca kembali. Catatan tetap ada di browser perangkat ini.</p>
+      </div>
+      <div class="layout" id="jurnal">
+        <section class="panel form-panel" id="formPanel">
+          <p class="card-kicker">MULAI DARI SINI</p>
+          <h2 id="formTitle">Mimpi apa yang kamu ingat?</h2>
+          <p>Tulis sebebasnya. Catatan ini hanya untukmu.</p>
+          <form id="dreamForm">
+            <input type="hidden" id="dreamId">
+            <div class="field"><label for="name">Namamu</label><input id="name" maxlength="60" placeholder="Contoh: Rani" required></div>
+            <div class="field"><label for="date">Tanggal mimpi</label><input id="date" type="date" required><div class="hint">Tanggal hari ini terisi otomatis, bisa kamu ubah.</div></div>
+            <div class="field"><label for="story">Ceritakan mimpimu</label><textarea id="story" maxlength="2000" placeholder="Apa yang terjadi dalam mimpimu?" required></textarea><div class="hint">Maksimal 2.000 karakter.</div></div>
+            <button class="primary full" id="saveBtn" type="submit">Simpan ke jurnal <span aria-hidden="true">→</span></button>
+            <button class="secondary full" id="cancelEdit" type="button" hidden style="margin-top:8px">Batal mengubah</button>
+          </form>
+          <div class="privacy"><span aria-hidden="true">⌑</span><span><b>Privat di perangkatmu.</b> Jurnal disimpan di browser ini dan tidak dikirim ke server.</span></div>
+        </section>
+        <section class="panel list-panel" aria-labelledby="journal-title">
+          <div class="section-head"><div><p class="card-kicker">ARSIP CERITA</p><h2 id="journal-title">Jurnal mimpimu</h2></div><span class="count" id="count">0 mimpi</span></div>
+          <label class="search-label" for="search">Cari cerita atau nama</label>
+          <input class="search" id="search" type="search" placeholder="Misalnya: terbang, laut..." aria-label="Cari jurnal mimpi">
+          <div class="dream-list" id="dreamList"></div>
+        </section>
+      </div>
+    </section>
   </main>
+  <footer class="site-footer" id="tentang">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-identity"><a class="brand footer-brand" href="#beranda"><span class="brand-mark" aria-hidden="true">☾</span><span>Memory <span class="brand-light">of Dreams</span></span></a><p>Ruang pribadi untuk menyimpan cerita yang datang saat tidur.</p></div>
+        <nav class="footer-nav" aria-label="Navigasi footer"><a href="#alat">Tulis mimpi</a><button id="footerTourBtn" type="button">Cara kerja</button><a href="#beranda">Kembali ke atas</a></nav>
+      </div>
+      <div class="footer-columns">
+        <section class="footer-column"><h2>Jurnal</h2><a href="#name">Tulis cerita baru</a><a href="#search">Cari catatan lama</a><button id="footerExportBtn" type="button">Unduh salinan jurnal</button></section>
+        <section class="footer-column"><h2>Ruang tafsir</h2><p>Baca asosiasi simbol dalam mimpi sebagai bahan refleksi. Tafsir bukan makna universal.</p></section>
+        <section class="footer-column"><h2>Privasi</h2><p>Catatan disimpan di browser perangkat ini. Ekspor berkas untuk membuat salinan cadangan.</p></section>
+      </div>
+      <p class="footer-note">Memory of Dreams · Catat, simpan, kenang kembali.</p>
+    </div>
+  </footer>
   <dialog id="meaningDialog"><div class="modal"><div class="modal-head"><h2>🔮 Ruang tafsir</h2><button class="close" data-close aria-label="Tutup">×</button></div><p id="meaningStory"></p><div class="meaning"><span class="badge" id="meaningCategory"></span><p id="meaningText"></p></div><p class="modal-note">Tafsir ini untuk hiburan dan refleksi saja. Tidak ada satu arti universal; makna mimpi dipengaruhi pengalaman pribadi dan budaya.</p></div></dialog>
   <dialog id="editDialog"><div class="modal"><div class="modal-head"><h2>📝 Ubah catatan</h2><button class="close" data-close aria-label="Tutup">×</button></div><p id="editStory"></p><div class="field"><label for="editName">Nama</label><input id="editName" maxlength="60"></div><div class="field"><label for="editDate">Tanggal</label><input id="editDate" type="date"></div><div class="field"><label for="editText">Cerita mimpi</label><textarea id="editText" maxlength="2000"></textarea></div><button class="primary full" id="updateBtn">Simpan perubahan</button></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -242,6 +459,20 @@
   const tourStrip = $('tourStrip');
   const tourSlides = [...tourStrip.querySelectorAll('.tour-slide')];
   const tourDots = [...document.querySelectorAll('#tourDots .tour-dot')];
+  const themeToggle = $('theme-toggle');
+  function setTheme(theme){
+    const nextTheme = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = nextTheme;
+    themeToggle.setAttribute('aria-pressed', nextTheme === 'dark' ? 'true' : 'false');
+    themeToggle.setAttribute('aria-label', nextTheme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+    $('[data-theme-label]').textContent = nextTheme === 'dark' ? 'Mode terang' : 'Mode gelap';
+  }
+  setTheme(document.documentElement.dataset.theme || 'light');
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    try { localStorage.setItem('memory-of-dreams-theme', nextTheme); } catch {}
+  });
   let tourIndex = 0;
   let tourTargetIndex = 0;
   let tourWheelDelta = 0;
@@ -290,6 +521,8 @@
   tourDots.forEach((dot, i) => dot.addEventListener('click', () => goToTourPage(i)));
   featureTour.querySelectorAll('[data-tour-close]').forEach(button => button.addEventListener('click', closeFeatureTour));
   $('tourBtn').addEventListener('click', openFeatureTour);
+  $('heroTourBtn').addEventListener('click', openFeatureTour);
+  $('footerTourBtn').addEventListener('click', openFeatureTour);
   featureTour.addEventListener('wheel', e => {
     const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     if (!delta) return;
@@ -308,7 +541,6 @@
     if (e.key === 'Escape') closeFeatureTour();
   });
   window.addEventListener('resize', () => goToTourPage(tourIndex, true));
-  try { if (!localStorage.getItem('memory-of-dreams-intro-v5')) setTimeout(openFeatureTour, 300); } catch { setTimeout(openFeatureTour, 300); }
   let dreams = loadDreams();
   function loadDreams(){ try { const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); return Array.isArray(d)?d.filter(x=>x&&x.id&&x.story):[]; } catch { return []; } }
   function persist(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(dreams)); }
@@ -321,10 +553,11 @@
   function beginEdit(d){$('dreamId').value=d.id;$('name').value=d.name;$('date').value=d.date;$('story').value=d.story;$('formTitle').textContent='Ubah ceritamu';$('saveBtn').textContent='Simpan perubahan';$('cancelEdit').hidden=false;$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});$('name').focus({preventScroll:true})}
   $('date').value=localToday();render();
   $('dreamForm').addEventListener('submit',e=>{e.preventDefault();const id=$('dreamId').value;const item={id:id||crypto.randomUUID(),name:$('name').value.trim(),date:$('date').value,story:$('story').value.trim()};if(!item.name||!item.date||!item.story)return;if(id){dreams=dreams.map(d=>d.id===id?item:d);showToast('Catatan berhasil diperbarui ✨')}else{dreams.push(item);showToast('Mimpi tersimpan di jurnal ✨')}persist();render();resetForm()});
-  $('cancelEdit').addEventListener('click',resetForm);$('search').addEventListener('input',render);$('startBtn').addEventListener('click',()=>$('name').focus());
+  $('cancelEdit').addEventListener('click',resetForm);$('search').addEventListener('input',render);$('startBtn').addEventListener('click',()=>{$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('name').focus({preventScroll:true}),220)});
   $('dreamList').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const d=dreams.find(x=>x.id===b.dataset.id);if(!d)return;if(b.dataset.action==='edit')beginEdit(d);if(b.dataset.action==='delete'){if(confirm('Hapus catatan mimpi ini?')){dreams=dreams.filter(x=>x.id!==d.id);persist();render();showToast('Catatan mimpi dihapus')}}if(b.dataset.action==='meaning'){const text=d.story.toLowerCase();let match=Object.keys(meanings).sort((a,b)=>b.length-a.length).find(k=>text.includes(k));const [meaning,category]=match?meanings[match]:['Belum ada kata kunci yang cocok. Kamu bisa menjadikan mimpi ini bahan refleksi tentang perasaanmu saat ini.','biasa'];$('meaningStory').textContent=d.story;$('meaningText').textContent=meaning;$('meaningCategory').textContent=category==='indah'?'🌟 Mimpi indah':category==='buruk'?'🌧️ Mimpi menantang':'☁️ Mimpi biasa';$('meaningDialog').showModal()}});
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
   $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(dreams,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='memory-of-dreams.json';a.click();URL.revokeObjectURL(a.href);showToast('Salinan jurnal berhasil diunduh')});
+  $('footerExportBtn').addEventListener('click',()=>$('exportBtn').click());
   $('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.some(d=>!d.name||!d.story||!d.date))throw Error();const normalized=data.map(d=>({id:d.id||crypto.randomUUID(),name:String(d.name),story:String(d.story),date:String(d.date)}));if(confirm(`Impor ${normalized.length} catatan? Jurnal di perangkat ini akan digantikan.`)){dreams=normalized;persist();render();showToast('Jurnal berhasil dipulihkan')}}catch{showToast('File tidak valid. Pilih file ekspor Memory of Dreams.')}e.target.value=''});
 </script>
 </body>
