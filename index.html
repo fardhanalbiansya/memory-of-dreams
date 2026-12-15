@@ -51,28 +51,28 @@
     @media(prefers-reduced-motion:reduce){.tour-strip{scroll-behavior:auto}}
 
     /* Main layout follows the clean, editorial reference while retaining the journal UI. */
-    :root{color-scheme:light;--ink:#171717;--muted:#6b6b6b;--paper:#fff;--bg:#fff;--line:#e4e4e4;--line-dark:#cfcfcf;--accent:#262626;--accent-dark:#111;--accent-soft:#f0f0f0;--soft:#f5f5f5;--shadow:0 8px 25px rgba(0,0,0,.045);--art-halo:#f5f5f5;--art-line:#cfcfcf;--art-ink:#303030;--art-accent:#d8d8d8;--art-cloud:#fff;--art-paper:#fff}
+    :root{color-scheme:light;--shell-gutter:clamp(18px,4vw,64px);--ink:#171717;--muted:#6b6b6b;--paper:#fff;--bg:#fff;--line:#e4e4e4;--line-dark:#cfcfcf;--accent:#262626;--accent-dark:#111;--accent-soft:#f0f0f0;--soft:#f5f5f5;--shadow:0 8px 25px rgba(0,0,0,.045);--art-halo:#f5f5f5;--art-line:#cfcfcf;--art-ink:#303030;--art-accent:#d8d8d8;--art-cloud:#fff;--art-paper:#fff}
     html[data-theme="dark"]{color-scheme:dark;--ink:#eef0f4;--muted:#aeb2bc;--paper:#191b21;--bg:#111318;--line:#383b45;--line-dark:#50545e;--accent:#e5e7eb;--accent-dark:#fff;--accent-soft:#292c34;--soft:#252831;--shadow:0 8px 25px rgba(0,0,0,.22);--art-halo:#20232a;--art-line:#555a65;--art-ink:#e2e4e9;--art-accent:#686d79;--art-cloud:#252831;--art-paper:#20232a}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
     html::-webkit-scrollbar{display:none;width:0;height:0}
-    body{min-height:100vh;margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .25s ease,color .25s ease}
+    body{min-height:100vh;margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:normal;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .25s ease,color .25s ease}
     body.tutorial-open{overflow:hidden}
     a{color:inherit;text-decoration:none}
     button,input,textarea{font:inherit}
     button,a{-webkit-tap-highlight-color:transparent}
     a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(0,0,0,.23);outline-offset:3px}
-    .app{width:100%;max-width:none;min-height:100vh;margin:0;padding:0 clamp(18px,4vw,64px) 70px;background:var(--bg)}
-    .site-header{min-height:78px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:22px;border-bottom:1px solid var(--line)}
+    .app{width:100%;max-width:none;min-height:100vh;margin:0;padding:0 var(--shell-gutter);background:var(--bg)}
+    .site-header{height:78px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line)}
     .brand{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:700;letter-spacing:-.65px;white-space:nowrap}
-    .brand-mark{display:inline-flex;width:25px;height:25px;align-items:center;justify-content:center;color:var(--accent)}
+    .brand-mark{display:inline-flex;width:23px;height:23px;align-items:center;justify-content:center;color:var(--accent)}
     .brand-mark svg{width:100%;height:100%}
     .brand-light{color:var(--accent);font-weight:500}
     .main-nav{grid-column:2;display:flex;align-items:center;justify-self:center;gap:31px}
     .main-nav a,.main-nav button,.footer-nav a,.footer-nav button{padding:0;border:0;color:var(--muted);background:transparent;font-size:13px;cursor:pointer;transition:color .18s ease}
     .main-nav a:hover,.main-nav button:hover,.footer-nav a:hover,.footer-nav button:hover{color:var(--ink)}
     .header-actions{grid-column:3;display:flex;align-items:center;justify-self:end;gap:9px}
-    .theme-toggle{position:relative;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px 0 36px;border:1px solid var(--line-dark);border-radius:999px;color:var(--ink);background:transparent;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+    .theme-toggle{position:relative;width:120px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px 0 36px;border:1px solid var(--line-dark);border-radius:999px;color:var(--ink);background:transparent;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .18s ease,border-color .18s ease}
     .theme-toggle:hover{background:var(--soft)}
     .theme-icon{position:absolute;top:50%;left:12px;width:16px;height:16px;transform:translateY(-50%);opacity:0;pointer-events:none}
     .theme-icon[data-theme-icon="moon"]{opacity:1}
@@ -96,24 +96,27 @@
     .button-quiet{color:var(--ink);background:var(--soft)}
     .button-quiet:hover{background:var(--accent-soft)}
     .hero-caption{display:flex;align-items:center;gap:8px;margin:25px 0 0;color:var(--muted);font-size:12px}
+    .hero p.eyebrow{margin:0 0 20px;color:var(--accent)}
+    .hero p.hero-description{max-width:520px;margin:20px 0 25px;color:#666}
+    .hero p.hero-caption{margin:25px 0 0;color:var(--muted)}
     .caption-mark{width:18px;height:18px;display:inline-grid;place-items:center;border:1px solid var(--line-dark);border-radius:50%;color:var(--accent);font-size:10px}
     .hero-art{min-width:0;position:relative;display:grid;place-items:center;min-height:380px;background:transparent}
     .dream-artwork{display:block;width:min(100%,620px);height:auto;overflow:visible}
     .art-label{position:absolute;display:flex;align-items:center;gap:9px;color:#999;font-size:8px;font-weight:700;letter-spacing:1.1px}
-    .art-label-top{top:18%;right:4%}
-    .art-label-bottom{bottom:10%;left:2%}
+    .art-label-top{top:21%;right:4%}
+    .art-label-bottom{bottom:13%;left:2%}
     .capabilities{display:flex;min-height:130px;flex-direction:column;justify-content:center;gap:16px;padding:18px 25px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-    .capabilities>p{width:100%;margin:0;color:var(--muted);font-size:13px;text-align:center}
+    .capabilities>p{width:100%;margin:0;color:#666;font-size:13px;text-align:center}
     .capability-list{width:min(100%,1160px);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(24px,5.5vw,72px);transform:translateY(4px)}
-    .capability{display:inline-flex;align-items:center;justify-self:center;gap:10px;padding:7px 12px 7px 8px;border-radius:999px;color:var(--muted);background:var(--paper);font-size:14px;font-weight:600;letter-spacing:-.15px;transition:background .18s ease,color .18s ease,transform .18s ease}
+    .capability{display:inline-flex;align-items:center;justify-self:center;gap:10px;padding:7px 12px 7px 8px;border-radius:999px;color:#555;background:var(--paper);font-size:15px;font-weight:600;letter-spacing:-.15px;transition:background .18s ease,color .18s ease,transform .18s ease}
     .capability:hover{color:var(--ink);transform:translateY(-2px)}
     .capability-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--ink);background:var(--paper);font-size:18px}
-    .tools-section{padding:86px 0 24px}
+    .tools-section{padding:86px 0 88px}
     .section-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:27px;scroll-margin-top:24px}
     .section-heading .eyebrow{margin-bottom:13px}
     .section-heading h2{max-width:720px;margin:0;font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-1.3px}
-    .section-intro{max-width:350px;margin:0 0 2px;color:var(--muted);font-size:14px;line-height:1.7}
-    .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start}
+    .section-intro{max-width:350px;margin:0 0 2px;color:#666;font-size:14px;line-height:1.7}
+    .layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
     .panel{min-width:0;padding:29px 30px 28px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:var(--shadow)}
     .form-panel{grid-row:auto}
     .card-kicker{margin:0 0 12px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.15px}
@@ -132,7 +135,7 @@
     .field textarea{min-height:130px;resize:vertical;line-height:1.6}
     .field input:focus,.field textarea:focus,.search:focus{border-color:#777;box-shadow:0 0 0 3px rgba(0,0,0,.07)}
     .hint{margin-top:6px;color:var(--muted);font-size:11px;line-height:1.5}
-    .primary{min-height:44px;padding:0 16px;border:1px solid var(--accent);border-radius:6px;color:#fff;background:var(--accent);font-size:13px;font-weight:600;cursor:pointer;box-shadow:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+    .primary{min-height:47px;padding:0 19px;border:1px solid var(--accent);border-radius:6px;color:#fff;background:var(--accent);font-size:13px;font-weight:600;cursor:pointer;box-shadow:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
     .primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
     .primary.full,.secondary.full{width:100%}
     .secondary{min-height:42px;padding:0 14px;border:1px solid var(--line-dark);border-radius:6px;color:var(--ink);background:var(--paper);font-size:12px;font-weight:600;cursor:pointer;transition:background .18s ease,border-color .18s ease}
@@ -151,19 +154,22 @@
     .card-actions .delete{color:#8f3b44;background:transparent}
     .empty{padding:36px 14px;color:var(--muted);font-size:13px;text-align:center}
     .empty span{display:block;margin-bottom:8px;font-size:32px}
-    .site-footer{margin-top:32px;padding:48px clamp(18px,4vw,64px) 22px;color:#dedede;background:#111}
+    .site-footer{margin:0 calc(var(--shell-gutter) * -1);padding:48px var(--shell-gutter) 18px;color:#ededf0;background:#252630}
     .footer-inner{max-width:1440px;margin:0 auto}
-    .footer-top{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:28px;border-bottom:1px solid #343434}
-    .footer-brand{color:#fff}
-    .footer-brand .brand-light{color:#c9c9c9}
-    .footer-identity>p{margin:10px 0 0;color:#999;font-size:12px}
-    .footer-nav{display:flex;flex-wrap:wrap;gap:24px}
-    .footer-nav a,.footer-nav button{color:#c5c5c5;font-size:12px}
-    .footer-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:25px 0 22px}
-    .footer-column h2{margin:0 0 10px;color:#fff;font-size:12px;font-weight:600}
-    .footer-column p,.footer-column a,.footer-column button{display:block;margin:0 0 7px;padding:0;border:0;color:#999;background:transparent;font-size:11px;line-height:1.7;text-align:left}
-    .footer-column a:hover,.footer-column button:hover{color:#fff;cursor:pointer}
-    .footer-note{margin:0;padding-top:16px;border-top:1px solid #343434;color:#777;font-size:10px}
+    .footer-top{display:flex;justify-content:space-between;align-items:center;gap:28px;padding-bottom:25px;border-bottom:1px solid rgba(255,255,255,.14)}
+    .footer-brand{color:#f4f4f6;font-size:16px}
+    .footer-brand .brand-mark{width:22px;height:22px}
+    .footer-brand .brand-light{color:#c8c8cf}
+    .footer-identity>p{margin:9px 0 0 32px;color:#bfc0c8;font-size:12px}
+    .footer-nav{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(16px,3vw,38px)}
+    .footer-nav a,.footer-nav button{color:#e9e2b1;font-size:12px}
+    .footer-columns{display:grid;grid-template-columns:1fr 1fr 1.3fr 1.3fr;gap:clamp(22px,4vw,58px);padding:30px 0 34px}
+    .footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+    .footer-column h2{margin:0 0 5px;color:#e9e2b1;font-size:12px;font-weight:600;letter-spacing:.45px}
+    .footer-column p,.footer-column a,.footer-column button{max-width:290px;margin:0;padding:0;border:0;color:#c1c1c9;background:transparent;font-size:12px;line-height:1.65;text-align:left}
+    .footer-column a,.footer-column button{color:#d1d1d7;cursor:pointer;transition:color .18s ease}
+    .footer-column a:hover,.footer-column button:hover{color:#fff}
+    .footer-note{margin:0;padding:22px 0 4px;border-top:1px solid rgba(255,255,255,.14);color:#bfc0c8;font-size:11px}
     .toast{position:fixed;z-index:40;bottom:22px;left:50%;padding:11px 17px;border-radius:6px;color:#fff;background:#222;box-shadow:0 12px 28px rgba(0,0,0,.2);pointer-events:none;opacity:0;transform:translate(-50%,20px);transition:opacity .2s ease,transform .2s ease}
     .toast.show{opacity:1;transform:translate(-50%,0)}
     dialog{width:min(520px,calc(100% - 28px));padding:0;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--paper);box-shadow:0 24px 90px rgba(0,0,0,.2)}
@@ -192,9 +198,8 @@
     html[data-theme="dark"] .site-footer{background:#0d0f13}
     html[data-theme="dark"] .close{border-color:var(--line);background:#242730}
     html[data-theme="dark"] ::selection{color:#121419;background:#c1c8d5}
-    @media(max-width:1050px){.site-header{grid-template-columns:minmax(0,1fr) auto}.main-nav{grid-column:1/-1;grid-row:2;padding:0 0 13px}.header-actions{grid-column:2;grid-row:1}.hero{grid-template-columns:1.05fr .95fr}.hero h1{font-size:clamp(42px,6vw,56px)}.layout{grid-template-columns:1fr 1fr}.panel{padding:24px}}
-    @media(max-width:760px){.app{padding-inline:20px}.site-header{min-height:0;padding:16px 0 0;grid-template-columns:minmax(0,1fr) auto;gap:12px}.main-nav{grid-column:1/-1;grid-row:2;justify-self:start;gap:25px;padding:3px 0 14px}.header-actions{grid-column:2;grid-row:1;gap:6px}.icon-btn{padding:0 9px}.icon-btn .label{display:none}.theme-toggle{width:40px;min-height:38px;padding:0}.theme-icon{left:11px}.theme-toggle-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.hero{min-height:0;grid-template-columns:1fr;gap:0;padding:54px 0 30px}.hero-copy{padding:0}.hero h1{max-width:600px;font-size:clamp(43px,10vw,58px);letter-spacing:-2.8px}.hero-description{max-width:560px;margin:18px 0 22px;font-size:15px}.hero-art{min-height:300px;grid-row:2}.dream-artwork{width:min(100%,470px)}.art-label-top{top:13%;right:5%}.art-label-bottom{bottom:8%;left:6%}.capabilities{padding:18px 16px}.capability-list{grid-template-columns:1fr;gap:5px;transform:none}.capability{justify-self:start;font-size:13px}.capability-icon{width:30px;height:30px;flex-basis:30px}.tools-section{padding:62px 0 20px}.section-heading{display:block;margin-bottom:20px}.section-heading h2{font-size:30px}.section-intro{margin-top:12px}.layout{grid-template-columns:1fr;gap:14px}.panel{padding:22px}.list-panel{grid-row:auto}.footer-top{align-items:flex-start;flex-direction:column}.footer-nav{gap:18px}.footer-columns{grid-template-columns:1fr 1fr;gap:20px}}
-    @media(max-width:480px){.app{padding-inline:16px}.brand{font-size:15px;gap:7px}.brand-mark{width:22px;height:22px}.header-actions{gap:5px}.icon-btn{min-height:34px;padding:0 8px;font-size:11px}.theme-toggle{width:36px;min-height:34px}.theme-icon{left:9px}.main-nav{gap:19px}.main-nav a,.main-nav button{font-size:12px}.hero{padding-top:42px}.hero h1{font-size:43px}.hero-actions{align-items:stretch;flex-wrap:wrap}.button{min-height:44px;padding:0 14px;gap:10px;font-size:12px}.hero-art{min-height:250px}.capabilities>p{font-size:12px}.capability-list{gap:3px}.tools-section{padding-top:50px}.section-heading h2{font-size:27px}.panel{padding:18px}.section-head{align-items:flex-start}.form-panel h2,.section-head h2{font-size:19px}.footer-columns{grid-template-columns:1fr}.site-footer{padding:35px 18px 20px}.footer-nav{display:grid;gap:10px}}
+    @media(max-width:800px){:root{--shell-gutter:22px}.hero{grid-template-columns:1fr 1fr;min-height:390px;gap:0}.hero h1{font-size:clamp(39px,6vw,52px);letter-spacing:-2.8px}.hero-art{min-height:310px;margin-right:-12px}.art-label-top{right:0}.section-heading{align-items:start}.section-intro{max-width:250px}.panel{padding:22px 20px}.capability-list{grid-template-columns:1fr;gap:12px}.footer-columns{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){:root{--shell-gutter:16px}.site-header{min-height:67px}.main-nav{display:none}.theme-toggle{width:40px;min-height:36px;padding:0}.theme-toggle-label{display:none}.theme-icon{left:50%;transform:translate(-50%,-50%)}.hero{display:flex;min-height:0;flex-direction:column;align-items:stretch;gap:0;padding:48px 0 28px}.hero-copy{padding:0}.hero h1{max-width:440px;font-size:clamp(43px,12vw,58px);letter-spacing:-3.1px}.hero p.hero-description{max-width:390px;margin:20px 0 25px;font-size:15px}.hero p.hero-caption{margin:18px 0 0}.hero-art,.capabilities{display:none}.tools-section{padding:56px 0 59px}.section-heading{display:block;margin-bottom:22px}.section-heading h2{font-size:29px}.section-intro{max-width:360px;margin-top:12px;font-size:13px}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:24px 20px}.footer-top{align-items:flex-start;flex-direction:column;gap:20px}.footer-identity>p{margin-left:0}.footer-nav{gap:14px 20px}.footer-columns{gap:25px 20px;padding:25px 0}.footer-note{padding-top:18px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.icon-btn,.theme-toggle,.dream-card{transition:none}}
   </style>
 </head>
@@ -218,7 +223,7 @@
   <main class="app" id="beranda">
     <header class="site-header">
       <a class="brand" href="#beranda" aria-label="Memory of Dreams, beranda">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M21.8 5.4a11 11 0 1 0 5 20.3A12.8 12.8 0 0 1 21.8 5.4Z" stroke="currentColor" stroke-width="1.8"/><path d="m10 8 .8 2.2L13 11l-2.2.8L10 14l-.8-2.2L7 11l2.2-.8L10 8Zm14 9 .6 1.5 1.4.5-1.4.6L24 21l-.6-1.4L22 19l1.4-.5L24 17Z" fill="currentColor"/></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
         <span>Memory <span class="brand-light">of Dreams</span></span>
       </a>
       <nav class="main-nav" aria-label="Navigasi utama">
@@ -232,15 +237,12 @@
           <svg class="theme-icon" data-theme-icon="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <span class="theme-toggle-label" data-theme-label>Mode gelap</span>
         </button>
-        <button class="icon-btn" id="exportBtn" type="button" title="Unduh salinan jurnal"><span aria-hidden="true">↓</span><span class="label">Ekspor</span></button>
-        <button class="icon-btn" id="importBtn" type="button" title="Pulihkan jurnal dari file"><span aria-hidden="true">↑</span><span class="label">Impor</span></button>
-        <input id="importFile" type="file" accept="application/json,.json" hidden>
       </div>
     </header>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> RUANG KECIL UNTUK CERITA BESARMU</p>
-        <h1 id="hero-title">Setiap mimpi<br>punya ceritanya.</h1>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> JURNAL MIMPI PRIBADI</p>
+        <h1 id="hero-title">Simpan mimpimu,<br>kenali dirimu.</h1>
         <p class="hero-description">Simpan potongan cerita dari tidurmu, temukan kembali kapan saja, dan kenali hal-hal yang terasa penting bagimu.</p>
         <div class="hero-actions">
           <button class="button button-dark" id="startBtn" type="button">Tulis mimpi <span aria-hidden="true">→</span></button>
@@ -304,13 +306,14 @@
   <footer class="site-footer" id="tentang">
     <div class="footer-inner">
       <div class="footer-top">
-        <div class="footer-identity"><a class="brand footer-brand" href="#beranda"><span class="brand-mark" aria-hidden="true">☾</span><span>Memory <span class="brand-light">of Dreams</span></span></a><p>Ruang pribadi untuk menyimpan cerita yang datang saat tidur.</p></div>
+        <div class="footer-identity"><a class="brand footer-brand" href="#beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27 9.8v12.4L16 28.5 5 22.2V9.8L16 3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m16 9 6.2 3.5v7L16 23l-6.2-3.5v-7L16 9Z" stroke="currentColor" stroke-width="1.8"/></svg></span><span>Memory <span class="brand-light">of Dreams</span></span></a><p>Ruang pribadi untuk menyimpan cerita yang datang saat tidur.</p></div>
         <nav class="footer-nav" aria-label="Navigasi footer"><a href="#alat">Tulis mimpi</a><button id="footerTourBtn" type="button">Cara kerja</button><a href="#beranda">Kembali ke atas</a></nav>
       </div>
       <div class="footer-columns">
-        <section class="footer-column"><h2>Jurnal</h2><a href="#name">Tulis cerita baru</a><a href="#search">Cari catatan lama</a><button id="footerExportBtn" type="button">Unduh salinan jurnal</button></section>
+        <section class="footer-column"><h2>Mulai</h2><a href="#name">Tulis cerita baru</a><a href="#search">Cari catatan lama</a><a href="#alat">Lihat jurnal mimpi</a></section>
+        <section class="footer-column"><h2>Panduan</h2><a href="#alat">Simpan dan kenang kembali</a><button id="exportBtn" type="button">Unduh salinan jurnal</button><a href="#tentang">Tentang Memory of Dreams</a></section>
         <section class="footer-column"><h2>Ruang tafsir</h2><p>Baca asosiasi simbol dalam mimpi sebagai bahan refleksi. Tafsir bukan makna universal.</p></section>
-        <section class="footer-column"><h2>Privasi</h2><p>Catatan disimpan di browser perangkat ini. Ekspor berkas untuk membuat salinan cadangan.</p></section>
+        <section class="footer-column"><h2>Catatan</h2><p>Jurnal tersimpan di browser perangkat ini. Impor atau ekspor berkas untuk memindahkan catatan.</p><button id="importBtn" type="button">Pulihkan jurnal dari file</button><input id="importFile" type="file" accept="application/json,.json" hidden></section>
       </div>
       <p class="footer-note">Memory of Dreams · Catat, simpan, kenang kembali.</p>
     </div>
@@ -557,7 +560,6 @@
   $('dreamList').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const d=dreams.find(x=>x.id===b.dataset.id);if(!d)return;if(b.dataset.action==='edit')beginEdit(d);if(b.dataset.action==='delete'){if(confirm('Hapus catatan mimpi ini?')){dreams=dreams.filter(x=>x.id!==d.id);persist();render();showToast('Catatan mimpi dihapus')}}if(b.dataset.action==='meaning'){const text=d.story.toLowerCase();let match=Object.keys(meanings).sort((a,b)=>b.length-a.length).find(k=>text.includes(k));const [meaning,category]=match?meanings[match]:['Belum ada kata kunci yang cocok. Kamu bisa menjadikan mimpi ini bahan refleksi tentang perasaanmu saat ini.','biasa'];$('meaningStory').textContent=d.story;$('meaningText').textContent=meaning;$('meaningCategory').textContent=category==='indah'?'🌟 Mimpi indah':category==='buruk'?'🌧️ Mimpi menantang':'☁️ Mimpi biasa';$('meaningDialog').showModal()}});
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
   $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(dreams,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='memory-of-dreams.json';a.click();URL.revokeObjectURL(a.href);showToast('Salinan jurnal berhasil diunduh')});
-  $('footerExportBtn').addEventListener('click',()=>$('exportBtn').click());
   $('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.some(d=>!d.name||!d.story||!d.date))throw Error();const normalized=data.map(d=>({id:d.id||crypto.randomUUID(),name:String(d.name),story:String(d.story),date:String(d.date)}));if(confirm(`Impor ${normalized.length} catatan? Jurnal di perangkat ini akan digantikan.`)){dreams=normalized;persist();render();showToast('Jurnal berhasil dipulihkan')}}catch{showToast('File tidak valid. Pilih file ekspor Memory of Dreams.')}e.target.value=''});
 </script>
 </body>
