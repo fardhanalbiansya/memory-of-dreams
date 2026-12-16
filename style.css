@@ -1105,6 +1105,10 @@ html {
     -ms-overflow-style: none;
 }
 
+html.custom-scroll-active {
+    scroll-behavior: auto!important;
+}
+
 html::-webkit-scrollbar {
     display: none;
     width: 0;
