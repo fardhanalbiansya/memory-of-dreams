@@ -536,17 +536,19 @@
         <p id="editStory"></p>
         <div class="field">
           <label for="editName">Nama</label
-          ><input id="editName" maxlength="60" />
+          ><input id="editName" maxlength="60" required />
         </div>
         <div class="field">
           <label for="editDate">Tanggal</label
-          ><input id="editDate" type="date" />
+          ><input id="editDate" type="date" required />
         </div>
         <div class="field">
           <label for="editText">Cerita mimpi</label
-          ><textarea id="editText" maxlength="2000"></textarea>
+          ><textarea id="editText" maxlength="2000" required></textarea>
         </div>
-        <button class="primary full" id="updateBtn">Simpan perubahan</button>
+        <button class="primary full" id="updateBtn" type="button">
+          Simpan perubahan
+        </button>
       </div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1258,8 +1260,10 @@
           'aria-label',
           nextTheme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap',
         );
-        $('[data-theme-label]').textContent =
-          nextTheme === 'dark' ? 'Mode terang' : 'Mode gelap';
+        const themeLabel = $('[data-theme-label]');
+        if (themeLabel)
+          themeLabel.textContent =
+            nextTheme === 'dark' ? 'Mode terang' : 'Mode gelap';
       }
       setTheme(document.documentElement.dataset.theme || 'light');
       themeToggle.addEventListener('click', () => {
@@ -1453,15 +1457,13 @@
         $('cancelEdit').hidden = true;
       }
       function beginEdit(d) {
-        $('dreamId').value = d.id;
-        $('name').value = d.name;
-        $('date').value = d.date;
-        $('story').value = d.story;
-        $('formTitle').textContent = 'Ubah ceritamu';
-        $('saveBtn').textContent = 'Simpan perubahan';
-        $('cancelEdit').hidden = false;
-        $('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        $('name').focus({ preventScroll: true });
+        $('editDialog').dataset.id = d.id;
+        $('editStory').textContent = d.story;
+        $('editName').value = d.name;
+        $('editDate').value = d.date;
+        $('editText').value = d.story;
+        $('editDialog').showModal();
+        $('editName').focus({ preventScroll: true });
       }
       $('date').value = localToday();
       render();
@@ -1527,6 +1529,30 @@
                 : '☁️ Mimpi biasa';
           $('meaningDialog').showModal();
         }
+      });
+      $('updateBtn').addEventListener('click', () => {
+        const dialog = $('editDialog');
+        const id = dialog.dataset.id;
+        const name = $('editName').value.trim();
+        const date = $('editDate').value;
+        const story = $('editText').value.trim();
+        if (!name || !date || !story) {
+          showToast('Lengkapi nama, tanggal, dan cerita mimpi.');
+          return;
+        }
+        const exists = dreams.some((d) => d.id === id);
+        if (!exists) {
+          dialog.close();
+          showToast('Catatan mimpi tidak ditemukan.');
+          return;
+        }
+        dreams = dreams.map((d) =>
+          d.id === id ? { ...d, name, date, story } : d,
+        );
+        persist();
+        render();
+        dialog.close();
+        showToast('Catatan berhasil diperbarui ✨');
       });
       document
         .querySelectorAll('[data-close]')
