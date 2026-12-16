@@ -330,22 +330,6 @@ button {
     width: 100%;
 }
 
-.privacy {
-    display: flex;
-    gap: 9px;
-    align-items: flex-start;
-    padding: 13px;
-    background: #f7f5fc;
-    border-radius: 13px;
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 15px;
-}
-
-.privacy b {
-    color: var(--ink);
-}
-
 .toast {
     position: fixed;
     bottom: 22px;
@@ -1762,23 +1746,6 @@ html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
     background: var(--soft);
 }
 
-.privacy {
-    display: flex;
-    gap: 9px;
-    align-items: flex-start;
-    margin-top: 17px;
-    padding: 13px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    color: var(--muted);
-    background: var(--soft);
-    font-size: 12px;
-}
-
-.privacy>b,.privacy b {
-    color: var(--ink);
-}
-
 .dream-list {
     display: grid;
     gap: 10px;
@@ -2094,11 +2061,6 @@ html[data-theme="dark"] .field input,html[data-theme="dark"] .field textarea,htm
 html[data-theme="dark"] .field input:focus,html[data-theme="dark"] .field textarea:focus,html[data-theme="dark"] .search:focus {
     border-color: #8a8f9c;
     box-shadow: 0 0 0 3px rgba(255,255,255,.08);
-}
-
-html[data-theme="dark"] .privacy {
-    border-color: var(--line);
-    background: #20232a;
 }
 
 html[data-theme="dark"] .count,html[data-theme="dark"] .card-actions button,html[data-theme="dark"] .secondary {
