@@ -86,7 +86,7 @@
                 <h2>Tulis mimpimu.</h2>
                 <p>
                   Tambahkan nama, tanggal, dan ceritanya. Jurnalmu akan
-                  tersimpan di browser pada perangkat ini.
+                  tersimpan di server aplikasi ini.
                 </p>
               </div>
               <div class="tour-art" aria-hidden="true">
@@ -271,7 +271,7 @@
           </div>
           <p class="hero-caption">
             <span class="caption-mark" aria-hidden="true">✓</span> Jurnal
-            tersimpan di browser pada perangkatmu.
+            tersimpan di server aplikasi ini.
           </p>
         </div>
         <div
@@ -362,7 +362,7 @@
           </div>
           <p class="section-intro">
             Tulis yang kamu ingat, lalu simpan untuk dibaca kembali. Catatan
-            tetap ada di browser perangkat ini.
+            tersimpan melalui server aplikasi ini.
           </p>
         </div>
         <div class="layout" id="jurnal">
@@ -483,7 +483,7 @@
           <section class="footer-column">
             <h2>Catatan</h2>
             <p>
-              Jurnal tersimpan di browser perangkat ini. Impor atau ekspor
+              Jurnal tersimpan di server aplikasi ini. Impor atau ekspor
               berkas untuk memindahkan catatan.
             </p>
             <button id="importBtn" type="button">
@@ -544,695 +544,6 @@
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
-      const STORAGE_KEY = 'memory-of-dreams-v1';
-      const meanings = {
-        bayi: ['Awal yang baru dan menyenangkan.', 'indah'],
-        menikah: ['Kebahagiaan dan keharmonisan.', 'indah'],
-        uang: ['Rezeki atau peluang tak terduga.', 'indah'],
-        terbang: ['Ambisi dan keinginan meraih impian.', 'indah'],
-        bunga: ['Perhatian, kasih sayang, atau hal yang tumbuh.', 'indah'],
-        laut: ['Ketenangan batin dan kedamaian.', 'indah'],
-        pelangi: ['Harapan setelah melewati masa sulit.', 'indah'],
-        makan: ['Kepuasan dan kebersamaan.', 'indah'],
-        matahari: ['Harapan baru dan semangat yang cerah.', 'indah'],
-        pelukan: ['Kehangatan dari orang terdekat.', 'indah'],
-        pohon: ['Pertumbuhan dan kestabilan.', 'indah'],
-        burung: ['Kebebasan dan harapan.', 'indah'],
-        emas: ['Keberuntungan atau sesuatu yang kamu hargai.', 'indah'],
-        air: ['Ketenangan dan keseimbangan batin.', 'indah'],
-        senyum: ['Kebahagiaan sederhana.', 'indah'],
-        berdoa: ['Ketenangan batin dan harapan baru.', 'indah'],
-        menangis: ['Pelepasan beban dan kelegaan.', 'indah'],
-        tertawa: ['Keceriaan dan energi positif.', 'indah'],
-        pesawat: ['Perjalanan atau perubahan besar.', 'indah'],
-        berenang: ['Upaya mengelola emosi dan situasi.', 'indah'],
-        tenggelam: ['Mungkin sedang merasa kewalahan.', 'buruk'],
-        hantu: ['Ketakutan atau kekhawatiran yang belum selesai.', 'buruk'],
-        ular: ['Rasa waspada atau tidak percaya.', 'buruk'],
-        jatuh: ['Kecemasan tentang kegagalan atau kendali.', 'buruk'],
-        gelap: ['Kebingungan atau rasa tidak aman.', 'buruk'],
-        darah: ['Kelelahan atau kehilangan semangat.', 'buruk'],
-        kematian: [
-          'Akhir dari suatu fase; tidak selalu berarti buruk.',
-          'buruk',
-        ],
-        dikejar: ['Tekanan atau urusan yang terasa belum selesai.', 'buruk'],
-        banjir: ['Emosi yang terasa meluap.', 'buruk'],
-        kecelakaan: ['Pengingat untuk berhati-hati.', 'buruk'],
-        kebakaran: ['Emosi kuat atau perubahan yang terasa mendesak.', 'buruk'],
-        disakiti: ['Luka batin yang mungkin perlu diperhatikan.', 'buruk'],
-        'gigi copot': ['Kecemasan tentang perubahan atau kehilangan.', 'buruk'],
-        kendaraan: ['Arah hidup atau perjalanan yang sedang berubah.', 'biasa'],
-        sekolah: ['Tanggung jawab atau proses belajar.', 'biasa'],
-        teman: ['Kebutuhan akan dukungan dan koneksi.', 'biasa'],
-        rumah: ['Kenyamanan dan kehidupan pribadi.', 'biasa'],
-        jalan: ['Pencarian arah atau tujuan.', 'biasa'],
-        hujan: ['Pembaruan emosi dan perasaan.', 'biasa'],
-        gunung: ['Tantangan yang sedang kamu hadapi.', 'biasa'],
-        kucing: ['Intuisi dan kelembutan.', 'biasa'],
-        anjing: ['Kesetiaan dan perlindungan.', 'biasa'],
-        cermin: ['Refleksi diri dan pencarian jati diri.', 'biasa'],
-        api: ['Semangat atau emosi yang kuat.', 'biasa'],
-        tidur: ['Tubuh atau pikiran mungkin butuh istirahat.', 'biasa'],
-        berlari: [
-          'Keinginan menghindari sesuatu atau mencapai tujuan.',
-          'biasa',
-        ],
-        kapal: ['Perjalanan hidup atau perubahan.', 'biasa'],
-        kereta: ['Proses menuju perubahan.', 'biasa'],
-        motor: ['Ambisi dan arah tujuan.', 'biasa'],
-        'mendengar musik': [
-          'Suasana hati dan kebutuhan akan ketenangan.',
-          'biasa',
-        ],
-      };
-      // Kata kunci tambahan dan variasinya. Tafsir ini bahan refleksi, bukan ramalan.
-      const extraMeaningGroups = [
-        [
-          'bunuh|membunuh|dibunuh|pembunuhan|membantai',
-          'Bisa menggambarkan konflik, kemarahan, atau keinginan mengakhiri suatu situasi. Ingat kembali emosi dalam mimpi.',
-          'biasa',
-        ],
-        [
-          'mati|meninggal|wafat|mayat|jenazah|pemakaman|kuburan|makam|dikubur',
-          'Dapat berkaitan dengan kehilangan, perubahan, kenangan, atau penutupan suatu fase. Tidak berarti seseorang akan meninggal.',
-          'biasa',
-        ],
-        [
-          'luka|terluka|terpotong|teriris|ditusuk|ditikam|berdarah',
-          'Mungkin mencerminkan rasa rentan, lelah, atau ada hal yang terasa menyakitkan.',
-          'buruk',
-        ],
-        [
-          'mengejar|dikejar|kabur dari|melarikan diri|bersembunyi|diburu',
-          'Sering terasa seperti tekanan atau urusan yang ingin dihindari. Apa yang sedang membebani pikiranmu?',
-          'buruk',
-        ],
-        [
-          'jatuh dari|terjatuh|tergelincir|tersandung|jatuh bebas|jatuh ke jurang',
-          'Bisa berhubungan dengan rasa kehilangan kendali, ketidakpastian, atau takut gagal.',
-          'buruk',
-        ],
-        [
-          'melayang|terbang tinggi|sayap|melompat tinggi',
-          'Dapat terasa seperti kebebasan, harapan, atau ingin mengambil jarak dari rutinitas.',
-          'indah',
-        ],
-        [
-          'gigi tanggal|gigi patah|gigi rontok|gigi ompong',
-          'Mungkin berkaitan dengan rasa percaya diri, perubahan, atau kekhawatiran tentang penampilan dan komunikasi.',
-          'biasa',
-        ],
-        [
-          'rambut|rambut rontok|rambut dipotong|botak|beruban|menyisir rambut',
-          'Bisa mengingatkan pada identitas diri, perubahan, atau cara ingin dilihat orang lain.',
-          'biasa',
-        ],
-        [
-          'telanjang|tanpa baju|tidak berpakaian|pakaian hilang|salah kostum',
-          'Mungkin mencerminkan rasa terekspos, malu, atau takut dinilai.',
-          'biasa',
-        ],
-        [
-          'tersesat|kehilangan arah|salah jalan|jalan buntu|tidak tahu jalan|nyasar',
-          'Dapat berkaitan dengan pilihan atau arah hidup yang sedang terasa belum jelas.',
-          'biasa',
-        ],
-        [
-          'ujian|ujian sekolah|ujian kuliah|terlambat ujian|tidak siap ujian|lupa belajar',
-          'Sering berkaitan dengan tekanan, penilaian, atau merasa belum siap menghadapi tanggung jawab.',
-          'biasa',
-        ],
-        [
-          'terlambat|ketinggalan|melewatkan kereta|melewatkan pesawat|janji terlambat',
-          'Bisa mencerminkan kekhawatiran kehilangan kesempatan atau sulit mengejar jadwal.',
-          'biasa',
-        ],
-        [
-          'rumah lama|rumah masa kecil|rumah baru|pindah rumah|rumah rusak|rumah terbakar|rumah kosong',
-          'Rumah dapat mengingatkan pada rasa aman, keluarga, kenangan, atau keadaan diri.',
-          'biasa',
-        ],
-        [
-          'kamar|kamar tidur|ruang rahasia|loteng|ruang bawah tanah|pintu tersembunyi',
-          'Mungkin menggambarkan bagian kehidupan pribadi atau hal yang ingin kamu pahami.',
-          'biasa',
-        ],
-        [
-          'pintu|pintu terkunci|pintu terbuka|jendela|jendela pecah|kunci|gembok',
-          'Dapat berkaitan dengan batas pribadi, peluang, atau rasa ingin tahu.',
-          'biasa',
-        ],
-        [
-          'naik tangga|turun tangga|lift|elevator|eskalator',
-          'Bisa terasa seperti kemajuan, perubahan tahap, atau naik-turunnya semangat.',
-          'biasa',
-        ],
-        [
-          'menyeberang|menyebrangi sungai|terowongan|lorong|jalan setapak',
-          'Mungkin berkaitan dengan masa peralihan atau langkah menuju situasi baru.',
-          'biasa',
-        ],
-        [
-          'mobil|menyetir|mengemudi|supir|rem blong|mobil rusak|mobil hilang|tabrakan mobil',
-          'Kendaraan dapat mengingatkan pada kendali, tujuan, dan kecepatan perjalanan hidupmu.',
-          'biasa',
-        ],
-        [
-          'sepeda motor|naik motor|helm|sepeda|bersepeda|ban bocor',
-          'Bisa mencerminkan kemandirian, keseimbangan, atau cara mencapai tujuan.',
-          'biasa',
-        ],
-        [
-          'bus|naik bus|halte|terminal|angkot|taksi|ojek|perahu|perahu bocor',
-          'Mungkin berkaitan dengan perjalanan bersama orang lain atau arah yang sedang ditempuh.',
-          'biasa',
-        ],
-        [
-          'stasiun|kereta api|rel kereta|kereta terlambat|kereta melaju',
-          'Dapat menggambarkan rutinitas, ritme hidup, atau perjalanan menuju tujuan.',
-          'biasa',
-        ],
-        [
-          'bandara|pesawat jatuh|naik pesawat|pesawat lepas landas|tiket pesawat|koper hilang',
-          'Bisa berhubungan dengan rencana, perubahan, atau harapan untuk memulai sesuatu.',
-          'biasa',
-        ],
-        [
-          'samudra|ombak|gelombang|pantai|pasir pantai|kapal tenggelam',
-          'Air luas dapat mengingatkan pada emosi, ketenangan, atau perasaan yang sulit diukur.',
-          'biasa',
-        ],
-        [
-          'sungai|arus sungai|danau|kolam|air terjun|mata air',
-          'Mungkin mencerminkan aliran emosi, perubahan, atau kebutuhan untuk berhenti sejenak.',
-          'biasa',
-        ],
-        [
-          'air keruh|air jernih|air kotor|air meluap|kehausan|minum air|air minum',
-          'Keadaan air dalam mimpi dapat menjadi bahan refleksi tentang suasana hati dan kebutuhan diri.',
-          'biasa',
-        ],
-        [
-          'hujan deras|hujan badai|kehujanan|berteduh|payung|banjir bandang|tsunami',
-          'Bisa berkaitan dengan perasaan intens, perubahan, atau kebutuhan mencari perlindungan.',
-          'biasa',
-        ],
-        [
-          'salju|es|membeku|gunung es|hujan es|kedinginan',
-          'Mungkin mencerminkan jarak emosional, suasana dingin, atau kebutuhan akan jeda.',
-          'biasa',
-        ],
-        [
-          'angin kencang|badai|topan|puting beliung|tornado|bencana alam',
-          'Dapat menggambarkan perubahan besar atau keadaan yang terasa di luar kendali.',
-          'biasa',
-        ],
-        [
-          'gempa|gempa bumi|tanah longsor|gunung meletus|letusan gunung|abu vulkanik',
-          'Mungkin berkaitan dengan perubahan mendadak atau rasa aman yang sedang terguncang.',
-          'biasa',
-        ],
-        [
-          'rumah terbakar|hutan terbakar|asap|asap tebal|lilin menyala',
-          'Api dapat terasa sebagai semangat, amarah, bahaya, atau energi kuat; perasaanmu membantu memberi konteks.',
-          'biasa',
-        ],
-        [
-          'petir|kilat|guntur|langit gelap|awan hitam|pelangi muncul',
-          'Cuaca dalam mimpi bisa mencerminkan suasana hati atau harapan akan perubahan.',
-          'biasa',
-        ],
-        [
-          'matahari terbit|matahari terbenam|gerhana|bulan purnama|bulan sabit|bintang jatuh|langit malam',
-          'Langit dan benda langit dapat menjadi simbol harapan, kekaguman, atau siklus perubahan pribadi.',
-          'biasa',
-        ],
-        [
-          'kebun|taman|hutan|pohon tumbang|pohon berbuah|daun gugur|daun hijau',
-          'Alam dapat mengingatkan pada pertumbuhan, kebutuhan beristirahat, atau hubungan dengan lingkungan.',
-          'biasa',
-        ],
-        [
-          'bunga mawar|bunga layu|bunga mekar|memetik bunga|bunga putih|bunga merah',
-          'Bunga bisa menghubungkan mimpi dengan kasih sayang, keindahan, atau sesuatu yang sedang berkembang.',
-          'biasa',
-        ],
-        [
-          'rumput|ladang|sawah|panen|menanam|menyiram tanaman|benih',
-          'Dapat menjadi bahan refleksi tentang kesabaran, usaha, dan hal yang sedang kamu rawat.',
-          'biasa',
-        ],
-        [
-          'ular besar|ular kecil|ular menggigit|digigit ular|ular masuk rumah|ular hijau|ular hitam|ular putih',
-          'Ular bisa memiliki arti berbeda antarorang dan budaya; perhatikan apakah kamu merasa takut, tenang, atau penasaran.',
-          'biasa',
-        ],
-        [
-          'buaya|buaya mengejar|harimau|singa|macan|serigala|rubah|beruang',
-          'Hewan buas dapat mencerminkan rasa terancam, kekuatan, atau sifat yang sedang kamu hadapi.',
-          'biasa',
-        ],
-        [
-          'gajah|kuda|naik kuda|sapi|kerbau|kambing|domba|babi|monyet|gorila',
-          'Hewan dapat mengingatkan pada sifat, pengalaman, atau hubungan tertentu yang kamu kaitkan dengannya.',
-          'biasa',
-        ],
-        [
-          'tikus|kecoak|kutu|lalat|nyamuk|semut|disengat lebah|sarang lebah',
-          'Serangga dapat mencerminkan gangguan kecil, kerja sama, atau sesuatu yang terus menarik perhatian.',
-          'biasa',
-        ],
-        [
-          'kupu-kupu|ulat|laba-laba|jaring laba-laba|kalajengking|cacing|belalang|jangkrik',
-          'Makhluk kecil bisa menjadi simbol perubahan, rasa tidak nyaman, atau detail yang terasa penting bagimu.',
-          'biasa',
-        ],
-        [
-          'ikan besar|ikan mati|memancing|memancing ikan|akuarium|ikan berenang|ikan mas',
-          'Ikan dan air dapat dikaitkan dengan emosi, ide yang muncul, atau sesuatu yang terasa penting.',
-          'biasa',
-        ],
-        [
-          'burung hantu|elang|merpati|gagak|ayam berkokok|telur ayam|sarang burung|burung terbang',
-          'Burung bisa terasa sebagai kebebasan, pengamatan, kabar, atau hubungan dengan alam.',
-          'biasa',
-        ],
-        [
-          'kucing hitam|anak kucing|kucing hilang|kucing menggigit|anjing menggonggong|anjing menggigit|anjing hilang|anak anjing',
-          'Kucing dan anjing sering terhubung dengan intuisi, kedekatan, kesetiaan, atau pengalamanmu dengan hewan.',
-          'biasa',
-        ],
-        [
-          'hewan peliharaan|hewan mati|hewan berbicara|kebun binatang|sirkus|hewan lepas',
-          'Hewan dalam mimpi bisa mewakili hubungan, naluri, atau tanggung jawab yang terasa dekat.',
-          'biasa',
-        ],
-        [
-          'bayi lahir|melahirkan|hamil|kehamilan|menggendong bayi|bayi menangis|bayi hilang',
-          'Dapat mengingatkan pada awal baru, tanggung jawab, harapan, atau sesuatu yang sedang tumbuh.',
-          'biasa',
-        ],
-        [
-          'anak hilang|anak menangis|bermain dengan anak|anak sendiri|anak sekolah',
-          'Mungkin berkaitan dengan tanggung jawab, kenangan masa kecil, atau sisi diri yang perlu diperhatikan.',
-          'biasa',
-        ],
-        [
-          'ibu|ayah|orang tua|nenek|kakek|saudara|kakak|adik|keluarga berkumpul|keluarga bertengkar',
-          'Mimpi keluarga bisa mengangkat kenangan, kebutuhan akan kedekatan, atau dinamika hubungan.',
-          'biasa',
-        ],
-        [
-          'mantan|pacar|pasangan|suami|istri|kekasih|putus cinta|menikah lagi|pernikahan',
-          'Bisa mencerminkan perasaan, kenangan, harapan, atau kebutuhan dalam hubungan; bukan ramalan masa depan.',
-          'biasa',
-        ],
-        [
-          'teman lama|sahabat|teman meninggal|teman bertengkar|bertemu teman|teman mengkhianati',
-          'Mungkin terkait rasa terhubung, konflik, dukungan, atau kenangan bersama seseorang.',
-          'biasa',
-        ],
-        [
-          'orang asing|orang tak dikenal|kerumunan|orang banyak|berbicara di depan umum|dilihat orang',
-          'Dapat mencerminkan rasa percaya diri, kebutuhan diterima, atau kekhawatiran tentang penilaian.',
-          'biasa',
-        ],
-        [
-          'artis|penyanyi|aktor|presiden|raja|ratu|tokoh terkenal|bertemu idola',
-          'Tokoh terkenal dapat mewakili kualitas yang kamu kagumi atau ingin kamu kembangkan.',
-          'biasa',
-        ],
-        [
-          'setan|iblis|jin|monster|zombie|vampir|makhluk aneh|dikejar monster',
-          'Sosok menakutkan bisa menjadi gambaran rasa takut atau tekanan; bukan bukti adanya sesuatu yang gaib.',
-          'biasa',
-        ],
-        [
-          'malaikat|peri|naga|raksasa|makhluk mitologi|burung phoenix|unicorn',
-          'Makhluk fantasi bisa menghubungkan imajinasi, kekuatan, harapan, atau cerita yang kamu kenal.',
-          'biasa',
-        ],
-        [
-          'dokter|rumah sakit|operasi|suntik|obat|sakit|demam|sembuh|ambulans',
-          'Mungkin berkaitan dengan perhatian pada kesehatan, kebutuhan merawat diri, atau rasa cemas.',
-          'biasa',
-        ],
-        [
-          'dokter gigi|gigi sakit|sakit kepala|pingsan|lumpuh|tidak bisa bergerak|sulit bernapas',
-          'Sensasi tubuh saat tidur dapat memengaruhi mimpi; perhatikan juga kondisi tubuh setelah bangun.',
-          'biasa',
-        ],
-        [
-          'polisi|ditangkap|penjara|dipenjara|pengadilan|hakim|dihukum|melanggar hukum',
-          'Bisa mencerminkan aturan, batas, rasa bersalah, atau takut kehilangan kebebasan.',
-          'biasa',
-        ],
-        [
-          'pencuri|kemalingan|dirampok|perampokan|tas hilang|dompet hilang|uang dicuri|barang hilang',
-          'Mungkin terkait rasa aman, privasi, kehilangan, atau khawatir sesuatu yang penting terlepas.',
-          'biasa',
-        ],
-        [
-          'perang|berkelahi|bertengkar|memukul|dipukul|menampar|menendang|menyerang|diserang',
-          'Dapat mencerminkan konflik atau frustrasi; konteks hubungan dan perasaan dalam mimpi penting.',
-          'biasa',
-        ],
-        [
-          'pisau|pedang|senjata|pistol|senapan|bom|ledakan|panah|perisai',
-          'Benda berbahaya bisa terasa sebagai perlindungan, ancaman, atau konflik yang perlu dihadapi.',
-          'biasa',
-        ],
-        [
-          'menyelamatkan orang|menolong orang|menolong teman|menyelamatkan anak|menjadi pahlawan',
-          'Bisa mencerminkan kepedulian, rasa tanggung jawab, atau keinginan membantu seseorang.',
-          'indah',
-        ],
-        [
-          'air mata|sedih|kesepian|ditinggalkan|merasa sendirian|rindu',
-          'Mimpi dapat memberi ruang bagi emosi yang belum sempat kamu perhatikan saat terjaga.',
-          'biasa',
-        ],
-        [
-          'bahagia|gembira|pesta|perayaan|ulang tahun|hadiah|kejutan',
-          'Dapat menggambarkan kebutuhan akan kegembiraan, kedekatan, atau apresiasi.',
-          'indah',
-        ],
-        [
-          'marah|berteriak|menjerit|takut|panik|cemas|malu|gugup|bingung',
-          'Emosi yang muncul bisa menjadi petunjuk refleksi tentang hal yang sedang memenuhi pikiran.',
-          'biasa',
-        ],
-        [
-          'masjid|gereja|pura|vihara|kuil|azan|salat|sembahyang|kitab suci',
-          'Makna spiritual sangat personal dan dipengaruhi keyakinan; mimpi ini bisa mengingatkan pada nilai dan sumber ketenanganmu.',
-          'biasa',
-        ],
-        [
-          'haji|umrah|ziarah|berpuasa|beribadah|bertemu guru spiritual|pemuka agama',
-          'Bisa berkaitan dengan pencarian makna, nilai hidup, atau kebutuhan akan ketenangan.',
-          'biasa',
-        ],
-        [
-          'uang kertas|uang koin|menemukan uang|kehilangan uang|membayar|utang|menang lotre',
-          'Dapat mencerminkan rasa aman, penghargaan diri, pilihan, atau kekhawatiran tentang sumber daya.',
-          'biasa',
-        ],
-        [
-          'berlian|permata|cincin|kalung|perhiasan|harta karun|menemukan harta',
-          'Mungkin mewakili sesuatu yang kamu anggap bernilai, pencapaian, atau rasa percaya diri.',
-          'biasa',
-        ],
-        [
-          'makan nasi|makan bersama|makan sendirian|kelaparan|memasak|dapur|restoran|kue|roti',
-          'Makanan dapat terhubung dengan kenyamanan, kebutuhan, kebersamaan, atau kebiasaan sehari-hari.',
-          'biasa',
-        ],
-        [
-          'apel|pisang|mangga|durian|jeruk|anggur|semangka|sayur|cabai|garam|gula',
-          'Makanan tertentu mungkin punya kenangan atau asosiasi pribadi; pikirkan pengalamanmu dengannya.',
-          'biasa',
-        ],
-        [
-          'minum kopi|minum teh|kopi|teh|susu|minuman|keracunan makanan|makanan basi',
-          'Bisa mengingatkan pada rutinitas, kebutuhan energi, atau sesuatu yang terasa tidak nyaman.',
-          'biasa',
-        ],
-        [
-          'kelas|guru|dosen|murid|belajar|buku|membaca buku|perpustakaan|lulus|wisuda',
-          'Dapat berkaitan dengan proses belajar, evaluasi diri, rasa ingin tahu, atau tanggung jawab.',
-          'biasa',
-        ],
-        [
-          'kantor|pekerjaan|bos|rekan kerja|rapat|dipecat|promosi kerja|wawancara kerja|gaji',
-          'Mungkin mencerminkan tekanan, ambisi, hubungan kerja, atau kebutuhan akan keseimbangan.',
-          'biasa',
-        ],
-        [
-          'menulis|menggambar|melukis|bernyanyi|menari|bermain musik|panggung|konser|bermain gitar',
-          'Bisa mewakili kreativitas, ekspresi diri, atau keinginan untuk didengar dan dilihat.',
-          'biasa',
-        ],
-        [
-          'ponsel|telepon|telepon rusak|pesan|pesan tidak terkirim|internet|komputer|laptop|kamera|foto',
-          'Teknologi dalam mimpi bisa berkaitan dengan komunikasi, privasi, atau kebiasaan sehari-hari.',
-          'biasa',
-        ],
-        [
-          'jam tangan|waktu|waktu berhenti|jam rusak|jam terlambat|kalender|tanggal',
-          'Mungkin mengingatkan pada tenggat, perubahan, atau perhatianmu terhadap waktu.',
-          'biasa',
-        ],
-        [
-          'kartu kredit|kartu identitas|paspor|dokumen|surat|tanda tangan',
-          'Dokumen dan benda pribadi bisa berkaitan dengan identitas, tanggung jawab, atau urusan yang belum selesai.',
-          'biasa',
-        ],
-        [
-          'bayangan diri|wajah berubah|tidak punya wajah|wajah asing|bercermin|foto diri',
-          'Dapat mengajak refleksi tentang identitas, kepercayaan diri, dan cara memandang diri sendiri.',
-          'biasa',
-        ],
-        [
-          'berubah bentuk|berubah menjadi hewan|menjadi orang lain|tidak dikenal diri sendiri|menyamar',
-          'Mungkin berhubungan dengan perubahan peran atau sisi diri yang sedang kamu eksplorasi.',
-          'biasa',
-        ],
-        [
-          'warna merah|warna biru|warna putih|warna hitam|warna hijau|warna kuning|warna ungu|warna emas',
-          'Warna tidak punya arti universal; asosiasi pribadi dan suasana mimpi lebih membantu untuk refleksi.',
-          'biasa',
-        ],
-        [
-          'ombak besar|air pasang|air surut|berenang di laut|menyelam|snorkeling',
-          'Bisa menjadi bahan refleksi tentang kedalaman emosi dan rasa nyaman menghadapi perubahan.',
-          'biasa',
-        ],
-        [
-          'berjalan tanpa alas kaki|sepatu hilang|sepatu baru|sandal|kaus kaki|pakaian baru|baju putih|seragam',
-          'Pakaian dan alas kaki dapat berkaitan dengan kesiapan, identitas, atau kenyamanan dalam suatu peran.',
-          'biasa',
-        ],
-        [
-          'mencari sesuatu|menemukan barang|kehilangan barang|membuka hadiah|mengemas barang|pindah kota',
-          'Dapat mencerminkan perubahan, prioritas, atau sesuatu yang ingin kamu temukan dalam hidup.',
-          'biasa',
-        ],
-        [
-          'bertemu almarhum|berbicara dengan orang meninggal|orang meninggal hidup lagi',
-          'Bisa mengangkat rasa rindu, kenangan, atau hal yang belum sempat disampaikan.',
-          'biasa',
-        ],
-        [
-          'melihat angka|angka berulang|nomor rumah|nomor telepon|angka togel|angka 7|angka 13',
-          'Angka dapat berasal dari ingatan dan asosiasi pribadi; jangan anggap sebagai prediksi keberuntungan.',
-          'biasa',
-        ],
-        [
-          'kiamat|akhir dunia|dunia hancur|serangan alien|alien|piring terbang|meteor jatuh|komet',
-          'Mungkin mencerminkan kekhawatiran besar atau perubahan yang terasa sulit dibayangkan.',
-          'biasa',
-        ],
-        [
-          'terjebak|terkurung|terkunci di ruangan|tidak bisa keluar|terperangkap|ruangan sempit',
-          'Bisa berkaitan dengan merasa terbatas atau membutuhkan lebih banyak ruang dan pilihan.',
-          'buruk',
-        ],
-        [
-          'dilamar|lamaran|mencium|berciuman|berpelukan|berpisah|bercerai',
-          'Dapat mencerminkan kebutuhan akan kedekatan, rasa aman, atau pikiran tentang hubungan.',
-          'biasa',
-        ],
-        [
-          'mendaki gunung|menyeberang|bersepeda jauh|berjalan jauh|berlari jauh',
-          'Perjalanan fisik bisa menjadi refleksi tentang usaha, tujuan, dan energi yang kamu miliki.',
-          'biasa',
-        ],
-        [
-          'menyelam ke laut|menyelam dalam air|hampir tenggelam|menyelamatkan orang tenggelam',
-          'Mungkin menggambarkan cara menghadapi emosi intens atau meminta bantuan ketika kewalahan.',
-          'biasa',
-        ],
-        [
-          'mencuci baju|mandi di sungai|keramas|membersihkan rumah|menyapu|mengepel',
-          'Kegiatan membersihkan dapat mengingatkan pada kebutuhan menyegarkan diri atau merapikan sesuatu.',
-          'biasa',
-        ],
-        [
-          'berkemah|mendaki hutan|tersesat di hutan|berada di pantai|berada di gunung|berada di gua',
-          'Tempat alam dapat menjadi cermin kebutuhan akan petualangan, perlindungan, atau waktu sendiri.',
-          'biasa',
-        ],
-        [
-          'gua|goa|terowongan gelap|sumur|lubang|jurang|tebing|puncak gunung',
-          'Tempat tersembunyi atau tinggi bisa berkaitan dengan rasa ingin tahu, tantangan, atau ketidakpastian.',
-          'biasa',
-        ],
-        [
-          'pengantin|gaun pengantin|menikah dengan mantan|menikah dengan orang asing',
-          'Pernikahan dalam mimpi dapat melambangkan komitmen atau perubahan peran, bukan ramalan jodoh.',
-          'biasa',
-        ],
-        [
-          'diputuskan|ditinggal pasangan|pasangan selingkuh|perselingkuhan|cemburu',
-          'Mungkin mencerminkan kekhawatiran, kebutuhan berkomunikasi, atau pengalaman hubungan.',
-          'biasa',
-        ],
-        [
-          'mencari orang|mencari jalan pulang|tidak menemukan rumah|kehilangan keluarga',
-          'Dapat berkaitan dengan kebutuhan akan arah, rasa aman, atau hubungan dengan orang terdekat.',
-          'biasa',
-        ],
-        [
-          'bertepuk tangan|mendapat penghargaan|menang lomba|kalah lomba|pertandingan|bermain sepak bola|bermain basket',
-          'Mungkin mencerminkan kompetisi, kerja sama, keinginan diakui, atau rasa percaya diri.',
-          'biasa',
-        ],
-        [
-          'menang|juara|kalah|gagal|berhasil|mencapai tujuan|mendapat nilai bagus|nilai buruk',
-          'Mimpi ini bisa mengangkat harapan dan kekhawatiran tentang pencapaian atau penilaian.',
-          'biasa',
-        ],
-        [
-          'mencuri|mencopet|menculik|diculik|disandera|menyandera|ditipu|berbohong',
-          'Dapat berhubungan dengan rasa percaya, batas pribadi, atau takut kehilangan kendali.',
-          'biasa',
-        ],
-        [
-          'ditilang|pemadam kebakaran|evakuasi',
-          'Mungkin mencerminkan kebutuhan akan keselamatan atau perhatian pada aturan dan risiko.',
-          'biasa',
-        ],
-        [
-          'menjadi terkenal|masuk televisi|menjadi viral|berpidato|berbicara di panggung|lupa dialog',
-          'Bisa terkait keinginan mengekspresikan diri atau kecemasan menjadi pusat perhatian.',
-          'biasa',
-        ],
-        [
-          'membaca surat|menerima surat|mengirim surat|surat hilang|membaca pesan rahasia|rahasia terbongkar',
-          'Mungkin berkaitan dengan komunikasi, informasi yang ditunggu, atau hal yang belum terungkap.',
-          'biasa',
-        ],
-        [
-          'bertemu guru|bertemu teman lama|bertemu orang asing|bertemu keluarga|bertemu mantan',
-          'Pertemuan dapat membangkitkan kenangan atau kualitas yang kamu hubungkan dengan orang itu.',
-          'biasa',
-        ],
-        [
-          'mainan|boneka|boneka hidup|bermain ayunan|taman bermain',
-          'Bisa mengingatkan pada kenangan masa kecil, kreativitas, atau kebutuhan akan keceriaan.',
-          'biasa',
-        ],
-        [
-          'bermain game|video game|menonton film|bioskop|menonton berita',
-          'Mimpi dapat mengolah cerita, tontonan, atau pengalaman yang baru saja kamu temui.',
-          'biasa',
-        ],
-        [
-          'berkemas|koper|ransel|tas tertinggal|barang bawaan|perjalanan jauh',
-          'Mungkin berkaitan dengan kesiapan, perubahan, atau hal yang kamu bawa dari masa lalu.',
-          'biasa',
-        ],
-        [
-          'rumah banjir|atap bocor|rumah roboh|renovasi rumah',
-          'Rumah dapat menghubungkan mimpi dengan rasa aman, keluarga, atau perubahan dalam kehidupan pribadi.',
-          'biasa',
-        ],
-        [
-          'membuka pintu|kunci hilang|jendela terbuka|jendela tertutup|masuk rumah',
-          'Bisa menjadi bahan refleksi tentang kesempatan, privasi, dan batas yang kamu rasakan.',
-          'biasa',
-        ],
-        [
-          'berjalan di atas air|air mendidih|air membeku|air berubah warna|minum air laut',
-          'Keadaan air yang tidak biasa bisa mencerminkan emosi atau situasi yang terasa berbeda dari biasanya.',
-          'biasa',
-        ],
-        [
-          'memasak nasi|memasak makanan|makanan gosong|makanan enak|makanan tidak enak|makan buah',
-          'Makanan dalam mimpi dapat terkait kenyamanan, kebutuhan tubuh, atau kenangan bersama seseorang.',
-          'biasa',
-        ],
-        [
-          'musik keras|lagu sedih|lagu bahagia|menari sendiri|menari bersama',
-          'Suara dan musik bisa membawa suasana hati atau kenangan yang ingin kamu perhatikan.',
-          'biasa',
-        ],
-        [
-          'suara tanpa orang|mendengar bisikan|tidak bisa bicara|kehilangan suara|berteriak tanpa suara',
-          'Mungkin mencerminkan kesulitan mengungkapkan sesuatu atau kebutuhan untuk didengarkan.',
-          'biasa',
-        ],
-        [
-          'berjalan di sekolah|kembali ke sekolah|sekolah lama|lupa pelajaran|lupa jawaban|tidak lulus',
-          'Dapat berkaitan dengan evaluasi diri, tekanan belajar, atau pengalaman yang masih membekas.',
-          'biasa',
-        ],
-        [
-          'alarm berbunyi|alarm tidak berbunyi|bangun kesiangan',
-          'Bisa mengangkat kekhawatiran tentang waktu, tanggung jawab, atau perubahan rutinitas.',
-          'biasa',
-        ],
-        [
-          'menjadi kaya|miskin|kehilangan pekerjaan|mendapat pekerjaan|menerima gaji|membayar tagihan',
-          'Mungkin mencerminkan rasa aman, tekanan finansial, atau harapan terkait pekerjaan dan masa depan.',
-          'biasa',
-        ],
-        [
-          'langit cerah|langit merah',
-          'Pemandangan langit dapat membawa rasa kagum, harapan, atau suasana yang kamu alami belakangan.',
-          'biasa',
-        ],
-        [
-          'terbangun di dalam mimpi|mimpi di dalam mimpi|mimpi buruk berulang|mimpi yang sama|mimpi sadar|lucid dream',
-          'Mimpi berulang atau sadar bisa menarik untuk dicatat bersama suasana hati dan kejadian sehari-hari.',
-          'biasa',
-        ],
-        [
-          'tidak bisa bergerak saat tidur|ketindihan|sleep paralysis|terbangun ketakutan',
-          'Pengalaman ini dapat terjadi saat transisi tidur-bangun. Jika sering mengganggu, catat polanya dan pertimbangkan berkonsultasi dengan tenaga kesehatan.',
-          'biasa',
-        ],
-        [
-          'bertemu orang yang sudah meninggal|almarhum tersenyum|almarhum berbicara|mimpi tentang orang tercinta',
-          'Bisa menjadi cara pikiran mengingat dan merindukan seseorang; maknanya sangat personal.',
-          'biasa',
-        ],
-        [
-          'angka tiga|angka sembilan|angka 11|angka 111|angka 222',
-          'Angka mungkin terkait tanggal atau pengalaman pribadi; tidak ada arti universal yang dapat dipastikan.',
-          'biasa',
-        ],
-        [
-          'bayi kembar|anak kembar|dua matahari|dua bulan|dua orang yang sama',
-          'Kemunculan ganda dapat mengingatkan pada pilihan, keseimbangan, atau dua hal yang sedang kamu pikirkan.',
-          'biasa',
-        ],
-        [
-          'makanan basi|makanan beracun|makanan tumpah|minuman tumpah|piring pecah',
-          'Benda rusak atau makanan tidak layak dapat mencerminkan kekecewaan atau rasa tidak nyaman.',
-          'biasa',
-        ],
-        [
-          'membersihkan darah|membuang sampah|sampah menumpuk|rumah berantakan|rumah bersih',
-          'Keadaan ruang dapat menjadi refleksi tentang beban, keteraturan, dan kebutuhan menyegarkan suasana.',
-          'biasa',
-        ],
-        [
-          'mendaki tangga|turun dari gunung|jatuh dari tangga|lift macet|lift jatuh|pintu lift tertutup',
-          'Pergerakan naik-turun dapat mencerminkan proses, hambatan, atau perubahan tanggung jawab.',
-          'biasa',
-        ],
-        [
-          'membunuh ular|membunuh hantu|membunuh monster|membunuh orang jahat|membela diri',
-          'Mungkin menggambarkan usaha menghadapi rasa takut atau mengakhiri konflik; bukan petunjuk untuk bertindak.',
-          'biasa',
-        ],
-      ];
-      for (const [keywords, meaning, category] of extraMeaningGroups) {
-        for (const keyword of keywords.split('|'))
-          meanings[keyword] = [meaning, category];
-      }
       const $ = (id) => document.getElementById(id);
       let scrollAnimationFrame = 0;
       let scrollController;
@@ -1452,17 +763,15 @@
         if (e.key === 'Escape') closeFeatureTour();
       });
       window.addEventListener('resize', () => goToTourPage(tourIndex, true));
-      let dreams = loadDreams();
-      function loadDreams() {
-        try {
-          const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-          return Array.isArray(d) ? d.filter((x) => x && x.id && x.story) : [];
-        } catch {
-          return [];
-        }
-      }
-      function persist() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(dreams));
+      let dreams = [];
+      async function api(path, options = {}) {
+        const response = await fetch(path, {
+          ...options,
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Terjadi kesalahan pada server.');
+        return data;
       }
       function localToday() {
         const d = new Date();
@@ -1535,33 +844,50 @@
       }
       $('date').value = localToday();
       render();
-      $('dreamForm').addEventListener('submit', (e) => {
+      async function initializeJournal() {
+        try {
+          let saved = await api('/api/dreams');
+          if (!saved.length) {
+            let legacy = [];
+            try {
+              const old = JSON.parse(localStorage.getItem('memory-of-dreams-v1') || '[]');
+              if (Array.isArray(old)) legacy = old.filter((d) => d && d.name && d.date && d.story);
+            } catch { /* No readable browser journal to migrate. */ }
+            if (legacy.length) {
+              saved = await api('/api/dreams/import', { method: 'POST', body: JSON.stringify(legacy) });
+              try { localStorage.removeItem('memory-of-dreams-v1'); } catch { /* Keep the server copy. */ }
+              showToast('Jurnal lama berhasil dipindahkan ke server ✨');
+            }
+          }
+          dreams = saved;
+          render();
+        } catch { showToast('Server belum terhubung. Jalankan aplikasi Python terlebih dahulu.'); }
+      }
+      initializeJournal();
+      $('dreamForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const id = $('dreamId').value;
         const item = {
-          id: id || crypto.randomUUID(),
           name: $('name').value.trim(),
           date: $('date').value,
           story: $('story').value.trim(),
         };
         if (!item.name || !item.date || !item.story) return;
-        if (id) {
-          dreams = dreams.map((d) => (d.id === id ? item : d));
-          showToast('Catatan berhasil diperbarui ✨');
-        } else {
-          dreams.push(item);
-          showToast('Mimpi tersimpan di jurnal ✨');
-        }
-        persist();
-        render();
-        resetForm();
+        try {
+          const saved = await api(id ? `/api/dreams/${encodeURIComponent(id)}` : '/api/dreams', {
+            method: id ? 'PUT' : 'POST', body: JSON.stringify(item),
+          });
+          dreams = id ? dreams.map((d) => d.id === id ? saved : d) : [...dreams, saved];
+          render(); resetForm();
+          showToast(id ? 'Catatan berhasil diperbarui ✨' : 'Mimpi tersimpan di jurnal ✨');
+        } catch (error) { showToast(error.message); }
       });
       $('cancelEdit').addEventListener('click', resetForm);
       $('search').addEventListener('input', render);
       $('startBtn').addEventListener('click', () => {
         scrollToTarget($('alat'), $('name'));
       });
-      $('dreamList').addEventListener('click', (e) => {
+      $('dreamList').addEventListener('click', async (e) => {
         const b = e.target.closest('button[data-action]');
         if (!b) return;
         const d = dreams.find((x) => x.id === b.dataset.id);
@@ -1569,35 +895,29 @@
         if (b.dataset.action === 'edit') beginEdit(d);
         if (b.dataset.action === 'delete') {
           if (confirm('Hapus catatan mimpi ini?')) {
-            dreams = dreams.filter((x) => x.id !== d.id);
-            persist();
-            render();
-            showToast('Catatan mimpi dihapus');
+            try {
+              await api(`/api/dreams/${encodeURIComponent(d.id)}`, { method: 'DELETE' });
+              dreams = dreams.filter((x) => x.id !== d.id);
+              render(); showToast('Catatan mimpi dihapus');
+            } catch (error) { showToast(error.message); }
           }
         }
         if (b.dataset.action === 'meaning') {
-          const text = d.story.toLowerCase();
-          let match = Object.keys(meanings)
-            .sort((a, b) => b.length - a.length)
-            .find((k) => text.includes(k));
-          const [meaning, category] = match
-            ? meanings[match]
-            : [
-                'Belum ada kata kunci yang cocok. Kamu bisa menjadikan mimpi ini bahan refleksi tentang perasaanmu saat ini.',
-                'biasa',
-              ];
+          let result;
+          try { result = await api('/api/meaning', { method: 'POST', body: JSON.stringify({ story: d.story }) }); }
+          catch (error) { showToast(error.message); return; }
           $('meaningStory').textContent = d.story;
-          $('meaningText').textContent = meaning;
+          $('meaningText').textContent = result.meaning;
           $('meaningCategory').textContent =
-            category === 'indah'
+            result.category === 'indah'
               ? '🌟 Mimpi indah'
-              : category === 'buruk'
+              : result.category === 'buruk'
                 ? '🌧️ Mimpi menantang'
                 : '☁️ Mimpi biasa';
           $('meaningDialog').showModal();
         }
       });
-      $('updateBtn').addEventListener('click', () => {
+      $('updateBtn').addEventListener('click', async () => {
         const dialog = $('editDialog');
         const id = dialog.dataset.id;
         const name = $('editName').value.trim();
@@ -1613,13 +933,13 @@
           showToast('Catatan mimpi tidak ditemukan.');
           return;
         }
-        dreams = dreams.map((d) =>
-          d.id === id ? { ...d, name, date, story } : d,
-        );
-        persist();
-        render();
-        dialog.close();
-        showToast('Catatan berhasil diperbarui ✨');
+        try {
+          const saved = await api(`/api/dreams/${encodeURIComponent(id)}`, {
+            method: 'PUT', body: JSON.stringify({ name, date, story }),
+          });
+          dreams = dreams.map((d) => d.id === id ? saved : d);
+          render(); dialog.close(); showToast('Catatan berhasil diperbarui ✨');
+        } catch (error) { showToast(error.message); }
       });
       document
         .querySelectorAll('[data-close]')
@@ -1661,13 +981,11 @@
           }));
           if (
             confirm(
-              `Impor ${normalized.length} catatan? Jurnal di perangkat ini akan digantikan.`,
+              `Impor ${normalized.length} catatan? Jurnal di server akan digantikan.`,
             )
           ) {
-            dreams = normalized;
-            persist();
-            render();
-            showToast('Jurnal berhasil dipulihkan');
+            dreams = await api('/api/dreams/import', { method: 'POST', body: JSON.stringify(normalized) });
+            render(); showToast('Jurnal berhasil dipulihkan');
           }
         } catch {
           showToast('File tidak valid. Pilih file ekspor Memory of Dreams.');
