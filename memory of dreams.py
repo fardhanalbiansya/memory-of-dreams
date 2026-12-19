@@ -530,7 +530,7 @@ def create_dream():
         return jsonify({"error": "Nama, tanggal, dan cerita wajib diisi."}), 400
     records = load_dreams()
     saved = {"id": str(uuid.uuid4()), "name": str(item["name"]).strip(),
-             "date": str(item["date"]).strip(), "story": str(item["story"]).strip()}
+            "date": str(item["date"]).strip(), "story": str(item["story"]).strip()}
     records.append(saved)
     save_dreams(records)
     return jsonify(saved), 201
