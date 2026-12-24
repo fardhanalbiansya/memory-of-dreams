@@ -6,7 +6,9 @@ Memory of Dreams adalah website jurnal mimpi. Kamu bisa mencatat cerita mimpi be
 
 Website ini juga menyediakan ruang tafsir yang mencocokkan kata kunci dalam cerita dengan asosiasi simbol. Tafsir tersebut adalah referensi dari aplikasi, bukan penjelasan pasti atau ramalan tentang masa depan.
 
-Memory of Dreams merupakan proyek akhir mata kuliah **Dasar Pemrograman** yang dikembangkan dari proyek original berbasis Python dengan fokus pada pencatatan dan penafsiran mimpi. Proyek original tersebut menjadi fondasi pengembangan aplikasi menjadi website dengan antarmuka berbasis web dan fitur pengelolaan jurnal yang lebih lengkap. Repositori proyek original dapat dilihat di [memory-of-dreams-original](https://github.com/fardhanalbiansya/memory-of-dreams-original).
+Memory of Dreams merupakan proyek akhir mata kuliah **Dasar Pemrograman** yang dikembangkan dari proyek original berbasis Python dengan fokus pada pencatatan dan penafsiran mimpi. Proyek original tersebut menjadi fondasi pengembangan aplikasi menjadi website dengan antarmuka berbasis web dan fitur pengelolaan jurnal yang lebih lengkap. 
+
+Repositori proyek original dapat dilihat di [memory-of-dreams-original](https://github.com/fardhanalbiansya/memory-of-dreams-original).
 
 ## Tujuan
 
