@@ -6,6 +6,12 @@ Memory of Dreams adalah website jurnal mimpi. Kamu bisa mencatat cerita mimpi be
 
 Website ini juga menyediakan ruang tafsir yang mencocokkan kata kunci dalam cerita dengan asosiasi simbol. Tafsir tersebut adalah referensi dari aplikasi, bukan penjelasan pasti atau ramalan tentang masa depan.
 
+## Asal Pengembangan
+
+Memory of Dreams merupakan pengembangan dari proyek original yang berfokus pada pencatatan dan penafsiran mimpi berbasis Python. Proyek original tersebut menjadi dasar pengembangan aplikasi menjadi website dengan antarmuka berbasis web dan fitur pengelolaan jurnal yang lebih lengkap.
+
+Repositori proyek original: [memory-of-dreams-original](https://github.com/fardhanalbiansya/memory-of-dreams-original).
+
 ## Tujuan
 
 Website ini dibuat agar cerita mimpi lebih mudah dicatat sebelum terlupa dan dapat dikenang kembali kapan saja. Catatan juga bisa menjadi bahan untuk mengenali hal-hal yang terasa penting bagimu.
@@ -42,7 +48,7 @@ Website ini dibuat agar cerita mimpi lebih mudah dicatat sebelum terlupa dan dap
 
 API internal yang digunakan antara lain `GET /api/dreams` untuk membaca jurnal, `POST /api/dreams` untuk menyimpan catatan, `PUT` dan `DELETE /api/dreams/<id>` untuk mengubah atau menghapus catatan, serta `POST /api/dreams/import` dan `POST /api/meaning` untuk impor jurnal dan meminta tafsir.
 
-Secara bawaan, server hanya dibuka di komputer yang menjalankannya. Catatan jurnal disimpan di komputer tersebut, bukan otomatis di layanan cloud. Jika folder proyek dipindah atau jurnal ingin dipindahkan, gunakan fitur ekspor dan impor.
+Secara bawaan, server hanya dibuka di komputer yang menjalankan server. Catatan jurnal disimpan di komputer tersebut, bukan otomatis di layanan cloud. Jika folder proyek dipindah atau jurnal ingin dipindahkan, gunakan fitur ekspor dan impor.
 
 ## Cara membuka website
 
@@ -62,7 +68,7 @@ Langkah berikut untuk Windows:
    python "memory of dreams.py"
    ```
 
-5. Saat server berjalan, buka <http://127.0.0.1:5000> di browser.
+5. Saat server berjalan, buka http://127.0.0.1:5000 di browser.
 
 Biarkan jendela PowerShell tetap terbuka selama menggunakan website. Untuk menghentikan server, tekan `Ctrl+C` di jendela tersebut. Jangan membuka `index.html` langsung dari File Explorer karena fitur jurnal perlu terhubung ke server Flask.
 
