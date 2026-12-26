@@ -20,162 +20,6 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <section
-      class="feature-tour"
-      id="featureTour"
-      aria-label="Perkenalan fitur Memory of Dreams"
-      aria-hidden="true"
-    >
-      <div class="tour-stage" id="tourStage">
-        <div class="tour-strip" id="tourStrip">
-          <div class="tour-sky" aria-hidden="true">
-            <svg viewBox="0 0 4000 1000" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="dreamSky" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#b9dcf8" />
-                  <stop offset=".22" stop-color="#b9dcf8" />
-                  <stop offset=".28" stop-color="#6671ad" />
-                  <stop offset=".48" stop-color="#4c559a" />
-                  <stop offset=".53" stop-color="#9c9ca0" />
-                  <stop offset=".57" stop-color="#f4ed9f" />
-                  <stop offset=".72" stop-color="#f4ed9f" />
-                  <stop offset=".78" stop-color="#f0d6bc" />
-                  <stop offset=".82" stop-color="#f4c9bc" />
-                  <stop offset="1" stop-color="#f4c9bc" />
-                </linearGradient>
-              </defs>
-              <rect width="4000" height="1000" fill="url(#dreamSky)" />
-              <path
-                d="M0 730C280 620 480 850 770 710s455-160 700-4 420 210 700 38 470-174 732-18 680 134 1098-46v320H0Z"
-                fill="#fff"
-                opacity=".22"
-              />
-              <g fill="#fff" opacity=".8">
-                <path d="m465 332 9 20 21 8-21 9-9 20-8-20-21-9 21-8z" />
-                <path d="m1450 277 8 17 18 8-18 7-8 18-7-18-18-7 18-8z" />
-                <path d="m2460 302 10 22 22 9-22 9-10 22-9-22-22-9 22-9z" />
-                <path d="m3450 265 8 19 19 8-19 8-8 19-8-19-19-8 19-8z" />
-                <circle cx="880" cy="400" r="5" />
-                <circle cx="1960" cy="420" r="5" />
-                <circle cx="2910" cy="394" r="5" />
-              </g>
-            </svg>
-          </div>
-          <article class="tour-slide" aria-label="Halaman 1 dari 4">
-            <div class="tour-inner">
-              <div class="tour-copy">
-                <div class="tour-kicker">Selamat datang di dunia mimpimu</div>
-                <h2>Setiap mimpi punya ceritanya.</h2>
-                <p>
-                  Yuk, simpan potongan cerita dari tidurmu dan temukan kembali
-                  saat kamu ingin mengingatnya.
-                </p>
-              </div>
-              <div class="tour-art" aria-hidden="true">
-                <div class="tour-orbit"></div>
-                <div class="tour-emoji">🌙</div>
-                <div class="tour-chip top">✨</div>
-                <div class="tour-chip bottom">☁️</div>
-              </div>
-            </div>
-          </article>
-          <article class="tour-slide" aria-label="Halaman 2 dari 4">
-            <div class="tour-inner">
-              <div class="tour-copy">
-                <div class="tour-kicker">Sebelum terlupa...</div>
-                <h2>Tulis mimpimu.</h2>
-                <p>
-                  Tambahkan nama, tanggal, dan ceritanya. Jurnalmu akan
-                  tersimpan di server aplikasi ini.
-                </p>
-              </div>
-              <div class="tour-art" aria-hidden="true">
-                <div class="tour-orbit"></div>
-                <div class="tour-emoji">📔</div>
-                <div class="tour-chip top">✍️</div>
-                <div class="tour-chip bottom">💭</div>
-              </div>
-            </div>
-          </article>
-          <article class="tour-slide" aria-label="Halaman 3 dari 4">
-            <div class="tour-inner">
-              <div class="tour-copy">
-                <div class="tour-kicker">Penasaran dengan simbolnya?</div>
-                <h2>Temukan ruang tafsir.</h2>
-                <p>
-                  Pilih tombol “Tafsir” di catatanmu untuk membaca asosiasi
-                  simbol sebagai bahan refleksi.
-                </p>
-              </div>
-              <div class="tour-art" aria-hidden="true">
-                <div class="tour-orbit"></div>
-                <div class="tour-emoji">🔮</div>
-                <div class="tour-chip top">⭐</div>
-                <div class="tour-chip bottom">💫</div>
-              </div>
-            </div>
-          </article>
-          <article class="tour-slide" aria-label="Halaman 4 dari 4">
-            <div class="tour-inner">
-              <div class="tour-copy">
-                <div class="tour-kicker">Jurnal kecilmu, kapan saja</div>
-                <h2>Simpan. Cari. Kenang lagi.</h2>
-                <p>
-                  Cari catatan lama, ubah, atau hapus kapan pun. Ekspor jurnal
-                  sebagai cadangan agar mudah dipindahkan.
-                </p>
-                <button class="tour-start" data-tour-close>
-                  Mulai menulis
-                </button>
-              </div>
-              <div class="tour-art" aria-hidden="true">
-                <div class="tour-orbit"></div>
-                <div class="tour-emoji">📚</div>
-                <div class="tour-chip top">🔎</div>
-                <div class="tour-chip bottom">💜</div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <button class="tour-skip" data-tour-close>Lewati ×</button>
-      <button
-        class="tour-arrow prev"
-        id="tourPrev"
-        aria-label="Slide sebelumnya"
-        disabled
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-        >
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-      </button>
-      <button
-        class="tour-arrow next"
-        id="tourNext"
-        aria-label="Slide berikutnya"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-        >
-          <path d="m9 18 6-6-6-6" />
-        </svg>
-      </button>
-      <div class="tour-dots" id="tourDots" aria-label="Pilih halaman">
-        <button class="tour-dot active" aria-label="Halaman 1"></button
-        ><button class="tour-dot" aria-label="Halaman 2"></button
-        ><button class="tour-dot" aria-label="Halaman 3"></button
-        ><button class="tour-dot" aria-label="Halaman 4"></button>
-      </div>
-      <div class="tour-help">Geser, scroll, atau tekan tombol panah</div>
-    </section>
     <main class="app" id="beranda">
       <header class="site-header">
         <a class="brand" href="#beranda" aria-label="Memory of Dreams, beranda">
@@ -196,14 +40,6 @@
         </a>
         <nav class="main-nav" aria-label="Navigasi utama">
           <a href="#alat">Jurnal</a>
-          <button
-            id="tourBtn"
-            type="button"
-            aria-haspopup="dialog"
-            aria-controls="featureTour"
-          >
-            Cara kerja
-          </button>
           <a href="#tentang">Tentang</a>
         </nav>
         <div class="header-actions">
@@ -264,9 +100,6 @@
           <div class="hero-actions">
             <button class="button button-dark" id="startBtn" type="button">
               Tulis mimpi
-            </button>
-            <button class="button button-quiet" id="heroTourBtn" type="button">
-              Pelajari caranya
             </button>
           </div>
           <p class="hero-caption">
@@ -471,7 +304,6 @@
           </div>
           <nav class="footer-nav" aria-label="Navigasi footer">
             <a href="#alat">Tulis mimpi</a
-            ><button id="footerTourBtn" type="button">Cara kerja</button
             ><a href="#beranda">Kembali ke atas</a>
           </nav>
         </div>
@@ -637,147 +469,6 @@
         };
         scrollAnimationFrame = requestAnimationFrame(animate);
       }
-      const featureTour = $('featureTour');
-      const tourStage = $('tourStage');
-      const tourStrip = $('tourStrip');
-      const tourSlides = [...tourStrip.querySelectorAll('.tour-slide')];
-      const tourDots = [...document.querySelectorAll('#tourDots .tour-dot')];
-      const themeToggle = $('theme-toggle');
-      function setTheme(theme) {
-        const nextTheme = theme === 'dark' ? 'dark' : 'light';
-        document.documentElement.dataset.theme = nextTheme;
-        themeToggle.setAttribute(
-          'aria-pressed',
-          nextTheme === 'dark' ? 'true' : 'false',
-        );
-        themeToggle.setAttribute(
-          'aria-label',
-          nextTheme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap',
-        );
-        const themeLabel = $('[data-theme-label]');
-        if (themeLabel)
-          themeLabel.textContent =
-            nextTheme === 'dark' ? 'Mode terang' : 'Mode gelap';
-      }
-      setTheme(document.documentElement.dataset.theme || 'light');
-      themeToggle.addEventListener('click', () => {
-        const nextTheme =
-          document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        setTheme(nextTheme);
-        try {
-          localStorage.setItem('memory-of-dreams-theme', nextTheme);
-        } catch {}
-      });
-      let tourIndex = 0;
-      let tourTargetIndex = 0;
-      let tourWheelDelta = 0;
-      let tourWheelTimer;
-      let tourScrollTimer;
-      function updateTour() {
-        const width = tourStage.clientWidth || window.innerWidth;
-        tourIndex = Math.max(
-          0,
-          Math.min(
-            tourSlides.length - 1,
-            Math.round(tourStrip.scrollLeft / width),
-          ),
-        );
-        tourSlides.forEach((slide, i) =>
-          slide.classList.toggle('active', i === tourIndex),
-        );
-        $('tourPrev').disabled = tourTargetIndex === 0;
-        $('tourNext').disabled = tourTargetIndex === tourSlides.length - 1;
-        tourDots.forEach((dot, i) => {
-          dot.classList.toggle('active', i === tourIndex);
-          dot.setAttribute('aria-current', i === tourIndex ? 'step' : 'false');
-        });
-      }
-      function goToTourPage(index, instant = false) {
-        const next = Math.max(0, Math.min(tourSlides.length - 1, index));
-        const width = tourStage.clientWidth || window.innerWidth;
-        tourTargetIndex = next;
-        if (instant) {
-          tourStrip.scrollLeft = next * width;
-          updateTour();
-        } else {
-          tourStrip.scrollTo({ left: next * width, behavior: 'smooth' });
-        }
-      }
-      function openFeatureTour() {
-        featureTour.classList.add('open');
-        featureTour.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        goToTourPage(0, true);
-        tourStrip.focus({ preventScroll: true });
-      }
-      function closeFeatureTour() {
-        featureTour.classList.remove('open');
-        featureTour.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        try {
-          localStorage.setItem('memory-of-dreams-intro-v5', 'seen');
-        } catch {}
-        $('tourBtn').focus({ preventScroll: true });
-      }
-      tourStrip.addEventListener(
-        'scroll',
-        () => {
-          requestAnimationFrame(updateTour);
-          clearTimeout(tourScrollTimer);
-          tourScrollTimer = setTimeout(() => {
-            tourTargetIndex = tourIndex;
-            updateTour();
-          }, 140);
-        },
-        { passive: true },
-      );
-      $('tourPrev').addEventListener('click', () =>
-        goToTourPage(tourTargetIndex - 1),
-      );
-      $('tourNext').addEventListener('click', () =>
-        goToTourPage(tourTargetIndex + 1),
-      );
-      tourDots.forEach((dot, i) =>
-        dot.addEventListener('click', () => goToTourPage(i)),
-      );
-      featureTour
-        .querySelectorAll('[data-tour-close]')
-        .forEach((button) =>
-          button.addEventListener('click', closeFeatureTour),
-        );
-      $('tourBtn').addEventListener('click', openFeatureTour);
-      $('heroTourBtn').addEventListener('click', openFeatureTour);
-      $('footerTourBtn').addEventListener('click', openFeatureTour);
-      featureTour.addEventListener(
-        'wheel',
-        (e) => {
-          const delta =
-            Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-          if (!delta) return;
-          e.preventDefault();
-          tourWheelDelta += delta;
-          clearTimeout(tourWheelTimer);
-          tourWheelTimer = setTimeout(() => {
-            const gesture = tourWheelDelta;
-            tourWheelDelta = 0;
-            if (Math.abs(gesture) >= 12)
-              goToTourPage(tourTargetIndex + (gesture > 0 ? 1 : -1));
-          }, 120);
-        },
-        { passive: false },
-      );
-      featureTour.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-          e.preventDefault();
-          goToTourPage(tourTargetIndex + 1);
-        }
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          goToTourPage(tourTargetIndex - 1);
-        }
-        if (e.key === 'Escape') closeFeatureTour();
-      });
-      window.addEventListener('resize', () => goToTourPage(tourIndex, true));
       let dreams = [];
       async function api(path, options = {}) {
         const response = await fetch(path, {
@@ -901,6 +592,15 @@
       $('search').addEventListener('input', render);
       $('startBtn').addEventListener('click', () => {
         scrollToTarget($('alat'), $('name'));
+      });
+      document.querySelectorAll('a[href="#alat"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          if (window.location.hash !== '#alat') {
+            history.pushState(null, '', '#alat');
+          }
+          scrollToTarget($('alat'));
+        });
       });
       $('dreamList').addEventListener('click', async (e) => {
         const b = e.target.closest('button[data-action]');
