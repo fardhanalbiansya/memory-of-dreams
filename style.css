@@ -1614,7 +1614,7 @@ dialog::backdrop {
 .howto-dialog {
     position: fixed;
     inset: 0 0 0 auto;
-    width: min(580px,100vw);
+    width: clamp(380px,31vw,590px);
     height: 100vh;
     height: 100dvh;
     max-height: 100dvh;
@@ -1885,6 +1885,10 @@ html[data-theme="dark"] ::selection {
 
     .hero-art {
         display: none;
+    }
+
+    .howto-dialog {
+        width: 100vw;
     }
 
     .tools-section {
