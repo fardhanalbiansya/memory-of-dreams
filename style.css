@@ -1438,6 +1438,7 @@ html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
 .footer-brand .brand-mark {
     width: 22px;
     height: 22px;
+    color: #f4f4f6;
 }
 
 .footer-brand .brand-light {
@@ -1453,7 +1454,6 @@ html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
 .footer-nav {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: clamp(16px,3vw,38px);
 }
 
@@ -2084,6 +2084,7 @@ html[data-theme="dark"] ::selection {
     }
 
     .footer-nav {
+        flex-wrap: wrap;
         gap: 14px 20px;
     }
 
