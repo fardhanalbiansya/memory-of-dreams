@@ -1048,14 +1048,24 @@ html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
     border: 1px solid var(--line);
     border-radius: 12px;
     background: var(--soft);
+    scroll-margin-top: 24px;
 }
 
-.capabilities>p {
+.capabilities-copy {
     width: 100%;
-    margin: 0;
-    color: #666;
-    font-size: 13px;
     text-align: center;
+}
+
+.capabilities-copy h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+}
+
+.capabilities-copy p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .capability-list {
@@ -1775,7 +1785,7 @@ html[data-theme="dark"] ::selection {
         margin: 18px 0 0;
     }
 
-    .hero-art,.capabilities {
+    .hero-art {
         display: none;
     }
 
