@@ -22,7 +22,6 @@ Website ini dibuat agar cerita mimpi lebih mudah dicatat sebelum terlupa dan dap
 - Melihat asosiasi tafsir berdasarkan kata kunci dalam cerita.
 - Mengunduh jurnal sebagai file cadangan JSON dan memulihkannya dari file tersebut.
 - Mengganti tampilan terang atau gelap.
-- Melihat pengenalan singkat fitur melalui tombol **Cara kerja**.
 
 ## Cara menggunakan website
 
