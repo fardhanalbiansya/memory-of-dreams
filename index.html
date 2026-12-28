@@ -40,7 +40,15 @@
         </a>
         <nav class="main-nav" aria-label="Navigasi utama">
           <a href="#alat">Jurnal</a>
-          <a href="#cara-kerja">Cara Kerja</a>
+          <button
+            class="nav-panel-trigger"
+            type="button"
+            data-open-tutorial
+            aria-haspopup="dialog"
+            aria-controls="tutorial-panel"
+          >
+            Cara Kerja
+          </button>
           <a href="#tentang">Tentang</a>
         </nav>
         <div class="header-actions">
@@ -101,6 +109,15 @@
           <div class="hero-actions">
             <button class="button button-dark" id="startBtn" type="button">
               Tulis mimpi
+            </button>
+            <button
+              class="button button-quiet"
+              type="button"
+              data-open-tutorial
+              aria-haspopup="dialog"
+              aria-controls="tutorial-panel"
+            >
+              Pelajari caranya
             </button>
           </div>
           <p class="hero-caption">
@@ -315,7 +332,14 @@
           </div>
           <nav class="footer-nav" aria-label="Navigasi footer">
             <a href="#alat">Tulis mimpi</a
-            ><a href="#cara-kerja">Cara Kerja</a
+            ><button
+              type="button"
+              data-open-tutorial
+              aria-haspopup="dialog"
+              aria-controls="tutorial-panel"
+            >
+              Cara Kerja
+            </button
             ><a href="#beranda">Kembali ke atas</a>
           </nav>
         </div>
@@ -328,7 +352,15 @@
           </section>
           <section class="footer-column">
             <h2>Panduan</h2>
-            <a href="#alat">Simpan dan kenang kembali</a
+            <button
+              type="button"
+              data-open-tutorial
+              aria-haspopup="dialog"
+              aria-controls="tutorial-panel"
+            >
+              Langkah penggunaan
+            </button
+            ><a href="#alat">Simpan dan kenang kembali</a
             ><button id="exportBtn" type="button">Unduh salinan jurnal</button
             ><a href="#tentang">Tentang Memory of Dreams</a>
           </section>
@@ -361,46 +393,55 @@
       </div>
     </footer>
     <dialog
-      class="howto-dialog"
-      id="howItWorksDialog"
-      aria-labelledby="howItWorksTitle"
-      aria-describedby="howItWorksIntro"
+      class="tutorial-panel"
+      id="tutorial-panel"
+      aria-labelledby="how-title"
+      aria-describedby="how-intro"
     >
-      <div class="howto-content">
-        <button class="close howto-close" data-close aria-label="Tutup">
-          ×
-        </button>
-        <h2 id="howItWorksTitle">Tiga langkah untuk mengelola jurnal mimpimu.</h2>
-        <p class="howto-intro" id="howItWorksIntro">
+      <div class="tutorial-panel-inner">
+        <div class="tutorial-panel-top">
+          <button
+            class="tutorial-close"
+            type="button"
+            data-close-tutorial
+            aria-label="Tutup panduan"
+          >
+            ×
+          </button>
+        </div>
+        <div class="how-heading">
+          <h2 id="how-title">Tiga langkah untuk mengelola jurnal mimpimu.</h2>
+        </div>
+        <p class="tutorial-intro" id="how-intro">
           Catat cerita yang kamu ingat, temukan kembali kapan saja, dan gunakan
           tafsir sebagai bahan refleksi.
         </p>
-        <ol class="howto-steps">
-          <li class="howto-step">
-            <span class="howto-number">01</span>
+        <div class="how-grid">
+          <div class="how-step">
+            <span>01</span>
             <h3>Catat mimpi</h3>
             <p>
               Pilih Tulis mimpi, isi nama, tanggal, dan cerita, lalu simpan ke
               jurnal.
             </p>
-          </li>
-          <li class="howto-step">
-            <span class="howto-number">02</span>
+          </div>
+          <div class="how-step">
+            <span>02</span>
             <h3>Cari dan kelola catatan</h3>
             <p>
               Gunakan kolom pencarian untuk menemukan catatan. Kamu juga bisa
               mengubah atau menghapusnya.
             </p>
-          </li>
-          <li class="howto-step">
-            <span class="howto-number">03</span>
+          </div>
+          <div class="how-step">
+            <span>03</span>
             <h3>Renungkan dan buat cadangan</h3>
             <p>
               Pilih Tafsir untuk melihat asosiasi simbol, atau unduh jurnal
               sebagai file JSON.
             </p>
-          </li>
-        </ol>
+          </div>
+        </div>
       </div>
     </dialog>
     <dialog id="meaningDialog">
@@ -657,11 +698,49 @@
           scrollToTarget($('alat'));
         });
       });
-      document.querySelectorAll('a[href="#cara-kerja"]').forEach((link) => {
-        link.addEventListener('click', (event) => {
-          event.preventDefault();
-          $('howItWorksDialog').showModal();
+      const tutorialPanel = $('tutorial-panel');
+      const closeTutorial = () => {
+        if (!tutorialPanel.open || tutorialPanel.classList.contains('is-closing'))
+          return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          tutorialPanel.close();
+          return;
+        }
+        tutorialPanel.classList.add('is-closing');
+      };
+      document.querySelectorAll('[data-open-tutorial]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          if (tutorialPanel.open) return;
+          tutorialPanel.classList.remove('is-closing');
+          document.body.classList.add('tutorial-open');
+          tutorialPanel.showModal();
         });
+      });
+      document
+        .querySelector('[data-close-tutorial]')
+        .addEventListener('click', closeTutorial);
+      tutorialPanel.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeTutorial();
+      });
+      tutorialPanel.addEventListener('animationend', (event) => {
+        if (event.target === tutorialPanel && event.animationName === 'tutorial-panel-exit') {
+          tutorialPanel.classList.remove('is-closing');
+          tutorialPanel.close();
+        }
+      });
+      tutorialPanel.addEventListener('close', () => {
+        tutorialPanel.classList.remove('is-closing');
+        document.body.classList.remove('tutorial-open');
+      });
+      tutorialPanel.addEventListener('click', (event) => {
+        const bounds = tutorialPanel.getBoundingClientRect();
+        const clickedOutsidePanel =
+          event.clientX < bounds.left ||
+          event.clientX > bounds.right ||
+          event.clientY < bounds.top ||
+          event.clientY > bounds.bottom;
+        if (clickedOutsidePanel) closeTutorial();
       });
       $('dreamList').addEventListener('click', async (e) => {
         const b = e.target.closest('button[data-action]');
@@ -724,6 +803,7 @@
         );
       document.querySelectorAll('dialog').forEach((d) =>
         d.addEventListener('click', (e) => {
+          if (d === tutorialPanel) return;
           if (e.target === d) d.close();
         }),
       );
