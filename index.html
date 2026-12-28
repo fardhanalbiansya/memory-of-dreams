@@ -360,6 +360,49 @@
         </p>
       </div>
     </footer>
+    <dialog
+      class="howto-dialog"
+      id="howItWorksDialog"
+      aria-labelledby="howItWorksTitle"
+      aria-describedby="howItWorksIntro"
+    >
+      <div class="howto-content">
+        <button class="close howto-close" data-close aria-label="Tutup">
+          ×
+        </button>
+        <h2 id="howItWorksTitle">Tiga langkah untuk mengelola jurnal mimpimu.</h2>
+        <p class="howto-intro" id="howItWorksIntro">
+          Catat cerita yang kamu ingat, temukan kembali kapan saja, dan gunakan
+          tafsir sebagai bahan refleksi.
+        </p>
+        <ol class="howto-steps">
+          <li class="howto-step">
+            <span class="howto-number">01</span>
+            <h3>Catat mimpi</h3>
+            <p>
+              Pilih Tulis mimpi, isi nama, tanggal, dan cerita, lalu simpan ke
+              jurnal.
+            </p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-number">02</span>
+            <h3>Cari dan kelola catatan</h3>
+            <p>
+              Gunakan kolom pencarian untuk menemukan catatan. Kamu juga bisa
+              mengubah atau menghapusnya.
+            </p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-number">03</span>
+            <h3>Renungkan dan buat cadangan</h3>
+            <p>
+              Pilih Tafsir untuk melihat asosiasi simbol, atau unduh jurnal
+              sebagai file JSON.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </dialog>
     <dialog id="meaningDialog">
       <div class="modal">
         <div class="modal-head">
@@ -612,6 +655,12 @@
             history.pushState(null, '', '#alat');
           }
           scrollToTarget($('alat'));
+        });
+      });
+      document.querySelectorAll('a[href="#cara-kerja"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          $('howItWorksDialog').showModal();
         });
       });
       $('dreamList').addEventListener('click', async (e) => {

@@ -1611,6 +1611,104 @@ dialog::backdrop {
     font-size: 12px;
 }
 
+.howto-dialog {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(580px,100vw);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0;
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: -12px 0 48px rgba(0,0,0,.12);
+}
+
+.howto-dialog::backdrop {
+    background: rgba(15,15,18,.28);
+    backdrop-filter: blur(5px);
+}
+
+.howto-dialog[open] {
+    animation: howto-slide-in .24s ease-out both;
+}
+
+.howto-content {
+    padding: 40px clamp(24px,3.5vw,42px) 52px;
+}
+
+.howto-close {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    place-items: center;
+    margin: 0 0 44px;
+    border-radius: 14px;
+    background: transparent;
+    font-size: 25px;
+}
+
+.howto-content h2 {
+    max-width: 460px;
+    margin: 0 0 18px;
+    font-size: clamp(32px,4vw,43px);
+    line-height: 1.06;
+    letter-spacing: -.045em;
+}
+
+.howto-intro {
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.howto-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.howto-step {
+    padding: 27px 0;
+    border-top: 1px solid var(--line);
+}
+
+.howto-number {
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.howto-step h3 {
+    margin: 13px 0 8px;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.howto-step p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@keyframes howto-slide-in {
+    from {
+        opacity: .7;
+        transform: translateX(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
 html[data-theme="dark"] body,html[data-theme="dark"] .app {
     background: var(--bg);
 }
@@ -1849,6 +1947,10 @@ html[data-theme="dark"] ::selection {
 
     .button,.icon-btn,.theme-toggle,.dream-card {
         transition: none;
+    }
+
+    .howto-dialog[open] {
+        animation: none;
     }
 
 }
