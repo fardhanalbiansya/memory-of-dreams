@@ -462,6 +462,22 @@ dialog[open] .modal {
         transition-duration: .01ms!important;
     }
 
+    .tutorial-panel[open] {
+        animation-duration: .9s!important;
+    }
+
+    .tutorial-panel[open].is-closing {
+        animation-duration: .45s!important;
+    }
+
+    .tutorial-panel[open]::backdrop {
+        animation-duration: .9s!important;
+    }
+
+    .tutorial-panel[open].is-closing::backdrop {
+        animation-duration: .45s!important;
+    }
+
 }
 
 dialog {
