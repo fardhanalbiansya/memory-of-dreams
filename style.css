@@ -1909,6 +1909,10 @@ html[data-theme="dark"] .primary {
     background: #e5e7eb;
 }
 
+html[data-theme="dark"] .button-dark {
+    color: #171717;
+}
+
 html[data-theme="dark"] .primary:hover {
     background: #fff;
 }
