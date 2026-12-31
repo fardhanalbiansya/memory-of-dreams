@@ -12,7 +12,11 @@
           '(prefers-color-scheme: dark)',
         ).matches;
         document.documentElement.dataset.theme =
-          savedTheme || (prefersDark ? 'dark' : 'light');
+          savedTheme === 'dark' || savedTheme === 'light'
+            ? savedTheme
+            : prefersDark
+              ? 'dark'
+              : 'light';
       } catch {
         document.documentElement.dataset.theme = 'light';
       }
@@ -508,6 +512,34 @@
     <script>
       const $ = (id) => document.getElementById(id);
       $('footerYear').textContent = new Date().getFullYear();
+      const themeToggle = $('theme-toggle');
+      const themeToggleLabel = themeToggle.querySelector('[data-theme-label]');
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      const applyTheme = (theme, save = false) => {
+        const isDark = theme === 'dark';
+        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute(
+          'aria-label',
+          isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap',
+        );
+        themeToggleLabel.textContent = isDark ? 'Mode terang' : 'Mode gelap';
+        themeColorMeta?.setAttribute('content', isDark ? '#111318' : '#ffffff');
+        if (save) {
+          try {
+            localStorage.setItem('memory-of-dreams-theme', isDark ? 'dark' : 'light');
+          } catch {
+            // Theme still changes for this page when storage is unavailable.
+          }
+        }
+      };
+      applyTheme(document.documentElement.dataset.theme);
+      themeToggle.addEventListener('click', () => {
+        applyTheme(
+          document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark',
+          true,
+        );
+      });
       let scrollAnimationFrame = 0;
       let scrollController;
       function cancelSmoothScroll() {
