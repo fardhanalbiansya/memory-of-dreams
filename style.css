@@ -1591,6 +1591,21 @@ html[data-theme="dark"] .theme-icon[data-theme-icon="sun"] {
     margin: 0;
 }
 
+html.has-footer-reveal .site-footer [data-footer-reveal] {
+    opacity: 0;
+    transform: translate3d(0,34px,0);
+}
+
+html.has-footer-reveal .site-footer [data-footer-reveal].is-footer-visible {
+    animation: footer-content-reveal 1.1s cubic-bezier(.22,1,.36,1)
+        var(--footer-reveal-delay,0ms) both;
+}
+
+@keyframes footer-content-reveal {
+    from { opacity: 0; transform: translate3d(0,34px,0); }
+    to { opacity: 1; transform: translate3d(0,0,0); }
+}
+
 .back-top {
     color: #f0f0f2;
     font-size: 11px;

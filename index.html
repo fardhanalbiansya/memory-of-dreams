@@ -718,6 +718,41 @@
           scrollToTarget($('alat'));
         });
       });
+      document.querySelectorAll('a[href="#tentang"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          if (window.location.hash !== '#tentang') {
+            history.pushState(null, '', '#tentang');
+          }
+          scrollToTarget($('tentang'));
+        });
+      });
+      if ('IntersectionObserver' in window) {
+        const footerRevealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-footer-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
+        const footerRevealGroups = [
+          document.querySelectorAll('.footer-top > *'),
+          document.querySelectorAll('.footer-column > *'),
+          document.querySelectorAll('.footer-community > *'),
+          document.querySelectorAll('.footer-bottom > *'),
+        ];
+        footerRevealGroups.forEach((group) => {
+          group.forEach((target, index) => {
+            target.dataset.footerReveal = '';
+            target.style.setProperty(
+              '--footer-reveal-delay',
+              `${Math.min(index, 3) * 110}ms`,
+            );
+            footerRevealObserver.observe(target);
+          });
+        });
+        document.documentElement.classList.add('has-footer-reveal');
+      }
       const tutorialPanel = $('tutorial-panel');
       const closeTutorial = () => {
         if (!tutorialPanel.open || tutorialPanel.classList.contains('is-closing'))
